@@ -33,7 +33,9 @@ async function replaceLinks(ctx: WorkspaceContext, serviceId: string, addonIds: 
   if (addonIds.length === 0) return null;
   const ins = await supabase
     .from("service_addon_links")
-    .insert([...new Set(addonIds)].map((addon_id) => ({ workspace_id: ctx.workspace.id, service_id: serviceId, addon_id })));
+    .insert(
+      [...new Set(addonIds)].map((addon_id) => ({ workspace_id: ctx.workspace.id, service_id: serviceId, addon_id })),
+    );
   return ins.error;
 }
 

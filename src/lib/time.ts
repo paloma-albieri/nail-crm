@@ -116,3 +116,20 @@ export function startOfZonedDay(key: string, timeZone: string): Date {
   if (!d) throw new RangeError(`invalid date key: ${key}`);
   return zonedWallTimeToUtc({ ...d, hour: 0, minute: 0 }, timeZone);
 }
+
+/** "14:30" style time of an instant in a timezone, in the viewer locale. */
+export function formatTimeOfDay(instant: Date | string, locale: string, timeZone: string): string {
+  const date = typeof instant === "string" ? new Date(instant) : instant;
+  return new Intl.DateTimeFormat(locale, { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(
+    date,
+  );
+}
+
+/** Long weekday + date of a "YYYY-MM-DD" key (calendar date, rendered without timezone shifts). */
+export function formatDateKey(key: string, locale: string, style: "full" | "long" | "medium" = "full"): string {
+  const d = parseDateKey(key);
+  if (!d) throw new RangeError(`invalid date key: ${key}`);
+  return new Intl.DateTimeFormat(locale, { timeZone: "UTC", dateStyle: style }).format(
+    new Date(Date.UTC(d.year, d.month - 1, d.day, 12)),
+  );
+}

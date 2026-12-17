@@ -23,9 +23,7 @@ export const serviceSchema = z
     requiresManualQuote: z.boolean(),
     durationMinutes: int(5, 600),
     bufferMinutes: int(0, 240),
-    maintenanceIntervalDays: z
-      .union([z.literal(""), z.null(), int(1, 365)])
-      .transform((v) => (v === "" ? null : v)),
+    maintenanceIntervalDays: z.union([z.literal(""), z.null(), int(1, 365)]).transform((v) => (v === "" ? null : v)),
     isActive: z.boolean(),
     addonIds: z.array(z.uuid()).max(50),
     expectedVersion: z.number().int().positive().optional(),

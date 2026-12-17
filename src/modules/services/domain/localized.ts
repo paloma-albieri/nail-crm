@@ -11,7 +11,10 @@ export function toLocalizedText(pt: string | null | undefined, ja: string | null
 export function asLocalizedText(value: unknown): LocalizedText {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   const v = value as Record<string, unknown>;
-  return toLocalizedText(typeof v["pt-BR"] === "string" ? v["pt-BR"] : null, typeof v["ja-JP"] === "string" ? v["ja-JP"] : null);
+  return toLocalizedText(
+    typeof v["pt-BR"] === "string" ? v["pt-BR"] : null,
+    typeof v["ja-JP"] === "string" ? v["ja-JP"] : null,
+  );
 }
 
 /** Picks the viewer's locale, then the other locale, so a name is never blank. */

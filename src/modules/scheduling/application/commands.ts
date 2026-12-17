@@ -58,7 +58,10 @@ export async function transitionAppointment(
 }
 
 /** Creates the new appointment and cancels the old one atomically (T-SCH-03); returns the new id. */
-export async function rescheduleAppointment(ctx: WorkspaceContext, input: unknown): Promise<ActionResult<{ id: string }>> {
+export async function rescheduleAppointment(
+  ctx: WorkspaceContext,
+  input: unknown,
+): Promise<ActionResult<{ id: string }>> {
   if (!ctx.canWrite) return fail("WORKSPACE_READ_ONLY");
   const parsed = rescheduleSchema.safeParse(input);
   if (!parsed.success) return fail("VALIDATION_FAILED", { fieldErrors: toFieldErrors(parsed.error) });
@@ -76,7 +79,10 @@ export async function rescheduleAppointment(ctx: WorkspaceContext, input: unknow
 }
 
 /** Wall-clock inputs are interpreted in the workspace timezone (BR-032). */
-export async function createCalendarBlock(ctx: WorkspaceContext, input: unknown): Promise<ActionResult<{ id: string }>> {
+export async function createCalendarBlock(
+  ctx: WorkspaceContext,
+  input: unknown,
+): Promise<ActionResult<{ id: string }>> {
   if (!ctx.canWrite) return fail("WORKSPACE_READ_ONLY");
   const parsed = blockSchema.safeParse(input);
   if (!parsed.success) return fail("VALIDATION_FAILED", { fieldErrors: toFieldErrors(parsed.error) });

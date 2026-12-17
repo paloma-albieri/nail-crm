@@ -68,7 +68,10 @@ function toService(r: ServiceRow): Service {
 }
 
 /** Catalog of the active workspace. RLS scopes rows to the member's workspaces; we also filter explicitly. */
-export async function listServices(ctx: WorkspaceContext, opts: { includeArchived?: boolean } = {}): Promise<Service[]> {
+export async function listServices(
+  ctx: WorkspaceContext,
+  opts: { includeArchived?: boolean } = {},
+): Promise<Service[]> {
   const supabase = await createSupabaseServerClient();
   let query = supabase
     .from("services")

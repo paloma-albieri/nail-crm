@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardTitle } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { ProfileForm } from "@/modules/auth";
+import { ServiceForm, listAddons, listServices, pickLocalized, serviceDefaults } from "@/modules/services";
 import {
   AppointmentRulesForm,
   BusinessInfoForm,
@@ -22,6 +23,7 @@ import {
   saveBusinessInfoStep,
   savePersonalInfoStep,
   saveRegionalSettingsStep,
+  saveServiceStep,
   saveWorkingHoursStep,
 } from "../application/actions";
 import { getOnboardingProgress } from "../application/state";
@@ -89,6 +91,38 @@ export async function OnboardingStepView({ step }: { step: OnboardingStep }) {
         />
       );
       break;
+    case "services": {
+      const [services, addons] = await Promise.all([listServices(ctx!), listAddons(ctx!)]);
+      const active = services.filter((s) => s.isActive);
+      body = (
+        <div className="space-y-6">
+          {active.length > 0 ? (
+            <div className="space-y-3">
+              <p className="text-sm font-medium">{t("onboarding.servicesSoFar")}</p>
+              <ul className="text-muted-foreground list-inside list-disc text-sm">
+                {active.map((s) => (
+                  <li key={s.id}>{pickLocalized(s.name, locale)}</li>
+                ))}
+              </ul>
+              <SkipStepButton step={step} mode="continue" />
+              <p className="text-muted-foreground border-border border-t pt-4 text-sm">
+                {t("onboarding.addAnotherService")}
+              </p>
+            </div>
+          ) : null}
+          <ServiceForm
+            action={saveServiceStep}
+            submitLabel={continueLabel}
+            disabled={readOnly}
+            currency={ctx!.workspace.currency}
+            defaults={serviceDefaults(null, locale, ctx!.workspace.currency)}
+            addons={addons.map((a) => ({ id: a.id, label: pickLocalized(a.name, locale), detail: "" }))}
+            footer={active.length === 0 ? skip : undefined}
+          />
+        </div>
+      );
+      break;
+    }
     case "working_hours": {
       const rules = await getAvailabilityRules(ctx!);
       body = (

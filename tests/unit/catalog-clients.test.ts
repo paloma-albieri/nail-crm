@@ -56,12 +56,24 @@ describe("serviceSchema", () => {
 describe("clientSchema", () => {
   it("accepts optional fields as empty strings", () => {
     expect(
-      clientSchema.safeParse({ fullName: "Yui", preferredName: "", phone: "", email: "", preferredLocale: "", extraMinutesDefault: 0 })
-        .success,
+      clientSchema.safeParse({
+        fullName: "Yui",
+        preferredName: "",
+        phone: "",
+        email: "",
+        preferredLocale: "",
+        extraMinutesDefault: 0,
+      }).success,
     ).toBe(true);
     expect(
-      clientSchema.safeParse({ fullName: "", preferredName: "", phone: "", email: "x", preferredLocale: "", extraMinutesDefault: 0 })
-        .success,
+      clientSchema.safeParse({
+        fullName: "",
+        preferredName: "",
+        phone: "",
+        email: "x",
+        preferredLocale: "",
+        extraMinutesDefault: 0,
+      }).success,
     ).toBe(false);
   });
 });

@@ -41,10 +41,10 @@ describe("onboarding steps", () => {
     expect(nextStep({ ...progress })).toBe("regional_settings");
     expect(
       nextStep({ completedSteps: ["personal_info", "business_info", "regional_settings"], skippedSteps: [] }),
-    ).toBe("working_hours");
+    ).toBe("services");
     expect(
       nextStep({
-        completedSteps: ["personal_info", "business_info", "regional_settings"],
+        completedSteps: ["personal_info", "business_info", "regional_settings", "services"],
         skippedSteps: ["working_hours"],
       }),
     ).toBe("appointment_rules");
@@ -53,7 +53,7 @@ describe("onboarding steps", () => {
   it("returns null once every available step is completed or skipped", () => {
     expect(
       nextStep({
-        completedSteps: ["personal_info", "business_info", "regional_settings", "appointment_rules"],
+        completedSteps: ["personal_info", "business_info", "regional_settings", "services", "appointment_rules"],
         skippedSteps: ["working_hours"],
       }),
     ).toBeNull();
@@ -65,7 +65,8 @@ describe("onboarding steps", () => {
     expect(stepState("working_hours", progress)).toBe("skipped");
     expect(stepState("business_info", progress)).toBe("pending");
     expect(stepState("channels", progress)).toBe("unavailable");
-    expect(stepState("services", null)).toBe("unavailable");
+    expect(stepState("ai_assistant", null)).toBe("unavailable");
+    expect(stepState("services", null)).toBe("pending");
   });
 
   it("summarises progress over available steps only", () => {

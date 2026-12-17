@@ -56,7 +56,11 @@ export async function searchClients(ctx: WorkspaceContext, term = "", limit = 50
     const p = likePattern(t);
     const digits = t.replace(/\D/g, "");
     query = query.or(
-      [`full_name.ilike.${p}`, `preferred_name.ilike.${p}`, ...(digits.length >= 3 ? [`phone_e164.ilike.%${digits}%`] : [])].join(","),
+      [
+        `full_name.ilike.${p}`,
+        `preferred_name.ilike.${p}`,
+        ...(digits.length >= 3 ? [`phone_e164.ilike.%${digits}%`] : []),
+      ].join(","),
     );
   }
   const { data, error } = await query;

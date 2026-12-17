@@ -31,7 +31,10 @@ export async function saveClient(
   const supabase = await createSupabaseServerClient();
   const result =
     clientId === null
-      ? await supabase.from("clients").insert({ ...row, workspace_id: ctx.workspace.id }).select("id, version")
+      ? await supabase
+          .from("clients")
+          .insert({ ...row, workspace_id: ctx.workspace.id })
+          .select("id, version")
       : await supabase
           .from("clients")
           .update(row)

@@ -2,7 +2,12 @@
  * Booking totals (BR-033). Mirrors `_book_appointment()`: the database recomputes these on insert,
  * so this is only for previews and slot search.
  */
-export type CatalogItem = { durationMinutes: number; priceMinor: number | null; bufferMinutes?: number; requiresManualQuote?: boolean };
+export type CatalogItem = {
+  durationMinutes: number;
+  priceMinor: number | null;
+  bufferMinutes?: number;
+  requiresManualQuote?: boolean;
+};
 
 export type BookingTotals = {
   durationMinutes: number;
@@ -23,5 +28,10 @@ export function computeBookingTotals(
     Math.max(0, clientExtraMinutes);
   const buffer = services.reduce((max, s) => Math.max(max, s.bufferMinutes ?? 0), 0);
   const price = [...services, ...addons].reduce((sum, i) => sum + (i.priceMinor ?? 0), 0);
-  return { durationMinutes: duration, bufferMinutes: buffer, priceMinor: manual ? null : price, priceIsEstimate: manual };
+  return {
+    durationMinutes: duration,
+    bufferMinutes: buffer,
+    priceMinor: manual ? null : price,
+    priceIsEstimate: manual,
+  };
 }

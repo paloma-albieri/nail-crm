@@ -4,6 +4,7 @@ import { logger } from "@/lib/logger";
 import { fail, ok, type ActionResult } from "@/lib/result";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { updateProfile } from "@/modules/auth";
+import { saveService } from "@/modules/services";
 import {
   createWorkspace,
   getWorkspaceContext,
@@ -94,6 +95,22 @@ export async function saveAppointmentRulesStep(input: unknown): Promise<StepResu
   const saved = await updateAppointmentRules(ctx, input);
   if (!saved.ok) return saved;
   return complete(ctx, "appointment_rules");
+}
+
+/** Step 4: creates a service, then completes the step (the database requires one active service). */
+export async function saveServiceStep(input: unknown): Promise<StepResult> {
+  const ctx = await requireContext();
+  if (isFailure(ctx)) return ctx;
+  const saved = await saveService(ctx, null, input);
+  if (!saved.ok) return saved;
+  return complete(ctx, "services");
+}
+
+/** Step 4 when services already exist. */
+export async function continueServicesStep(): Promise<StepResult> {
+  const ctx = await requireContext();
+  if (isFailure(ctx)) return ctx;
+  return complete(ctx, "services");
 }
 
 /** "Do this later": only optional steps; they stay editable in Settings. */

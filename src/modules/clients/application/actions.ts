@@ -18,7 +18,9 @@ export async function saveClientAction(clientId: string | null, input: unknown) 
   return withContext<{ redirectTo?: string; version?: number; id?: string }>(async (ctx) => {
     const result = await saveClient(ctx, clientId, input);
     if (!result.ok) return result;
-    return clientId === null ? ok({ redirectTo: "/app/clients", id: result.data.id }) : ok({ version: result.data.version });
+    return clientId === null
+      ? ok({ redirectTo: "/app/clients", id: result.data.id })
+      : ok({ version: result.data.version });
   });
 }
 

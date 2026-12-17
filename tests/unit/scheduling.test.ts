@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { findAvailableSlots, timeToMinute, type SlotQuery } from "@/modules/scheduling/domain/availability";
 import { isOverridable, schedulingErrorCode } from "@/modules/scheduling/domain/errors";
-import { APPOINTMENT_STATUSES, availableActions, blocksTime, canTransition, isTerminal } from "@/modules/scheduling/domain/status";
+import {
+  APPOINTMENT_STATUSES,
+  availableActions,
+  blocksTime,
+  canTransition,
+  isTerminal,
+} from "@/modules/scheduling/domain/status";
 import { computeBookingTotals } from "@/modules/scheduling/domain/totals";
 import { bookingSchema, blockSchema } from "@/modules/scheduling/schemas";
 import { addDaysToKey, parseDateKey, startOfZonedDay, weekdayOfKey, zonedDateKey, zonedParts } from "@/lib/time";
@@ -70,14 +76,20 @@ describe("findAvailableSlots across DST (America/Sao_Paulo, 2018)", () => {
     base({ timeZone: "America/Sao_Paulo", now: new Date("2018-10-01T00:00:00Z"), maxLeadDays: 365, ...over });
 
   it("uses the new offset after DST starts (2018-11-04, -03 → -02)", () => {
-    const before = iso(findAvailableSlots(sp({ date: "2018-11-03", rules: [{ weekday: 6, startMinute: 600, endMinute: 660 }] })));
-    const after = iso(findAvailableSlots(sp({ date: "2018-11-04", rules: [{ weekday: 0, startMinute: 600, endMinute: 660 }] })));
+    const before = iso(
+      findAvailableSlots(sp({ date: "2018-11-03", rules: [{ weekday: 6, startMinute: 600, endMinute: 660 }] })),
+    );
+    const after = iso(
+      findAvailableSlots(sp({ date: "2018-11-04", rules: [{ weekday: 0, startMinute: 600, endMinute: 660 }] })),
+    );
     expect(before).toEqual(["2018-11-03T13:00:00.000Z"]);
     expect(after).toEqual(["2018-11-04T12:00:00.000Z"]);
   });
 
   it("skips wall times that do not exist (00:00-01:00 on 2018-11-04)", () => {
-    const slots = findAvailableSlots(sp({ date: "2018-11-04", rules: [{ weekday: 0, startMinute: 0, endMinute: 180 }] }));
+    const slots = findAvailableSlots(
+      sp({ date: "2018-11-04", rules: [{ weekday: 0, startMinute: 0, endMinute: 180 }] }),
+    );
     const local = slots.map((d) => {
       const p = zonedParts(d, "America/Sao_Paulo");
       return `${p.hour}:${String(p.minute).padStart(2, "0")}`;
@@ -88,7 +100,9 @@ describe("findAvailableSlots across DST (America/Sao_Paulo, 2018)", () => {
   });
 
   it("uses the old offset after DST ends (2019-02-17, -02 → -03)", () => {
-    const slots = iso(findAvailableSlots(sp({ date: "2019-02-17", rules: [{ weekday: 0, startMinute: 600, endMinute: 660 }] })));
+    const slots = iso(
+      findAvailableSlots(sp({ date: "2019-02-17", rules: [{ weekday: 0, startMinute: 600, endMinute: 660 }] })),
+    );
     expect(slots).toEqual(["2019-02-17T13:00:00.000Z"]);
   });
 });
@@ -154,7 +168,9 @@ describe("computeBookingTotals (BR-033)", () => {
     ).toEqual({ durationMinutes: 135, bufferMinutes: 15, priceMinor: 8000, priceIsEstimate: false });
   });
   it("has no price when a service needs a manual quote", () => {
-    expect(computeBookingTotals([{ durationMinutes: 60, priceMinor: null, requiresManualQuote: true }], [])).toMatchObject({
+    expect(
+      computeBookingTotals([{ durationMinutes: 60, priceMinor: null, requiresManualQuote: true }], []),
+    ).toMatchObject({
       priceMinor: null,
       priceIsEstimate: true,
     });
@@ -190,7 +206,14 @@ describe("scheduling schemas", () => {
     expect(bookingSchema.safeParse({ ...ok, idempotencyKey: "x" }).success).toBe(false);
   });
   it("rejects a block that ends before it starts", () => {
-    const r = blockSchema.safeParse({ kind: "break", startDate: "2026-12-22", startTime: "13:00", endDate: "2026-12-22", endTime: "12:00", reason: "" });
+    const r = blockSchema.safeParse({
+      kind: "break",
+      startDate: "2026-12-22",
+      startTime: "13:00",
+      endDate: "2026-12-22",
+      endTime: "12:00",
+      reason: "",
+    });
     expect(r.success).toBe(false);
   });
 });

@@ -29,7 +29,16 @@ export type AppointmentDetail = AppointmentListItem & {
   source: string;
   rescheduledFromId: string | null;
   items: { type: "service" | "addon"; name: unknown; priceMinor: number | null; durationMinutes: number }[];
-  history: { from: AppointmentStatus | null; to: AppointmentStatus; at: string; actor: string; reason: string | null }[];
+  /** Catalog ids of the items (slot search for reschedule uses the same services/add-ons). */
+  serviceIds: string[];
+  addonIds: string[];
+  history: {
+    from: AppointmentStatus | null;
+    to: AppointmentStatus;
+    at: string;
+    actor: string;
+    reason: string | null;
+  }[];
 };
 
 export type CalendarBlock = { id: string; kind: string; startAt: string; endAt: string; reason: string | null };
@@ -99,7 +108,7 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
   const { data, error } = await supabase
     .from("appointments")
     .select(
-      `${LIST_COLUMNS}, notes, cancel_reason, source, rescheduled_from_id, full_items:appointment_items(item_type, name_snapshot, price_minor, duration_minutes, position), history:appointment_status_history(from_status, to_status, created_at, actor_type, reason)`,
+      `${LIST_COLUMNS}, notes, cancel_reason, source, rescheduled_from_id, full_items:appointment_items(item_type, service_id, addon_id, name_snapshot, price_minor, duration_minutes, position), history:appointment_status_history(from_status, to_status, created_at, actor_type, reason)`,
     )
     .eq("workspace_id", ctx.workspace.id)
     .eq("id", id)
@@ -114,8 +123,22 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
     cancel_reason: string | null;
     source: string;
     rescheduled_from_id: string | null;
-    full_items: { item_type: "service" | "addon"; name_snapshot: unknown; price_minor: number | null; duration_minutes: number; position: number }[];
-    history: { from_status: AppointmentStatus | null; to_status: AppointmentStatus; created_at: string; actor_type: string; reason: string | null }[];
+    full_items: {
+      item_type: "service" | "addon";
+      service_id: string | null;
+      addon_id: string | null;
+      name_snapshot: unknown;
+      price_minor: number | null;
+      duration_minutes: number;
+      position: number;
+    }[];
+    history: {
+      from_status: AppointmentStatus | null;
+      to_status: AppointmentStatus;
+      created_at: string;
+      actor_type: string;
+      reason: string | null;
+    }[];
   };
   return {
     ...toListItem(row),
@@ -125,14 +148,24 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
     rescheduledFromId: row.rescheduled_from_id,
     items: [...row.full_items]
       .sort((a, b) => a.position - b.position)
-      .map((i) => ({ type: i.item_type, name: i.name_snapshot, priceMinor: i.price_minor, durationMinutes: i.duration_minutes })),
+      .map((i) => ({
+        type: i.item_type,
+        name: i.name_snapshot,
+        priceMinor: i.price_minor,
+        durationMinutes: i.duration_minutes,
+      })),
+    serviceIds: row.full_items.flatMap((i) => (i.service_id ? [i.service_id] : [])),
+    addonIds: row.full_items.flatMap((i) => (i.addon_id ? [i.addon_id] : [])),
     history: [...row.history]
       .sort((a, b) => a.created_at.localeCompare(b.created_at))
       .map((h) => ({ from: h.from_status, to: h.to_status, at: h.created_at, actor: h.actor_type, reason: h.reason })),
   };
 }
 
-export async function listCalendarBlocks(ctx: WorkspaceContext, range: { from: Date; to: Date }): Promise<CalendarBlock[]> {
+export async function listCalendarBlocks(
+  ctx: WorkspaceContext,
+  range: { from: Date; to: Date },
+): Promise<CalendarBlock[]> {
   const supabase = await createSupabaseServerClient();
   const { data, error } = await supabase
     .from("calendar_blocks")
@@ -153,7 +186,10 @@ export async function listCalendarBlocks(ctx: WorkspaceContext, range: { from: D
 export function parseRange(literal: string): [string, string] {
   const inner = literal.slice(1, -1);
   const [a = "", b = ""] = inner.split(",").map((s) => s.trim().replace(/^"|"$/g, ""));
-  return [new Date(a.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00")).toISOString(), new Date(b.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00")).toISOString()];
+  return [
+    new Date(a.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00")).toISOString(),
+    new Date(b.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00")).toISOString(),
+  ];
 }
 
 /**
@@ -162,7 +198,13 @@ export function parseRange(literal: string): [string, string] {
  */
 export async function getAvailableSlots(
   ctx: WorkspaceContext,
-  q: { date: string; serviceIds: string[]; addonIds: string[]; clientId: string | null; excludeAppointmentId: string | null },
+  q: {
+    date: string;
+    serviceIds: string[];
+    addonIds: string[];
+    clientId: string | null;
+    excludeAppointmentId: string | null;
+  },
   now: Date = new Date(),
 ): Promise<{ slots: string[]; durationMinutes: number; bufferMinutes: number }> {
   const supabase = await createSupabaseServerClient();
@@ -181,10 +223,19 @@ export async function getAvailableSlots(
       .eq("workspace_id", ctx.workspace.id)
       .in("id", q.serviceIds),
     q.addonIds.length
-      ? supabase.from("service_addons").select("id, duration_minutes, price_minor").eq("workspace_id", ctx.workspace.id).in("id", q.addonIds)
+      ? supabase
+          .from("service_addons")
+          .select("id, duration_minutes, price_minor")
+          .eq("workspace_id", ctx.workspace.id)
+          .in("id", q.addonIds)
       : Promise.resolve({ data: [], error: null }),
     q.clientId
-      ? supabase.from("clients").select("extra_minutes_default").eq("workspace_id", ctx.workspace.id).eq("id", q.clientId).maybeSingle()
+      ? supabase
+          .from("clients")
+          .select("extra_minutes_default")
+          .eq("workspace_id", ctx.workspace.id)
+          .eq("id", q.clientId)
+          .maybeSingle()
       : Promise.resolve({ data: null, error: null }),
     listAppointments(ctx, window),
     listCalendarBlocks(ctx, window),
@@ -210,7 +261,11 @@ export async function getAvailableSlots(
   const slots = findAvailableSlots({
     date: q.date,
     timeZone: tz,
-    rules: rules.map((r) => ({ weekday: r.weekday, startMinute: timeToMinute(r.start_time), endMinute: timeToMinute(r.end_time) })),
+    rules: rules.map((r) => ({
+      weekday: r.weekday,
+      startMinute: timeToMinute(r.start_time),
+      endMinute: timeToMinute(r.end_time),
+    })),
     busy,
     durationMinutes: totals.durationMinutes,
     bufferMinutes: totals.bufferMinutes,
@@ -220,5 +275,27 @@ export async function getAvailableSlots(
     minLeadMinutes: 0,
     maxLeadDays: settings.maxLeadDays,
   });
-  return { slots: slots.map((s) => s.toISOString()), durationMinutes: totals.durationMinutes, bufferMinutes: totals.bufferMinutes };
+  return {
+    slots: slots.map((s) => s.toISOString()),
+    durationMinutes: totals.durationMinutes,
+    bufferMinutes: totals.bufferMinutes,
+  };
+}
+
+/** Most recent first; includes cancelled and past appointments (client history). */
+export async function listClientAppointments(
+  ctx: WorkspaceContext,
+  clientId: string,
+  limit = 50,
+): Promise<AppointmentListItem[]> {
+  const supabase = await createSupabaseServerClient();
+  const { data, error } = await supabase
+    .from("appointments")
+    .select(LIST_COLUMNS)
+    .eq("workspace_id", ctx.workspace.id)
+    .eq("client_id", clientId)
+    .order("start_at", { ascending: false })
+    .limit(limit);
+  if (error) throw new Error(`failed to load client appointments: ${error.code}`);
+  return (data as unknown as ListRow[]).map(toListItem);
 }

@@ -62,10 +62,7 @@ export function findAvailableSlots(q: SlotQuery): Date[] {
     if (!ruleApplies(rule, q.date, weekday)) continue;
     const first = Math.ceil(rule.startMinute / granularity) * granularity;
     for (let m = first; m + q.durationMinutes <= rule.endMinute; m += granularity) {
-      const start = zonedWallTimeToUtc(
-        { ...day, hour: Math.floor(m / 60), minute: m % 60 },
-        q.timeZone,
-      );
+      const start = zonedWallTimeToUtc({ ...day, hour: Math.floor(m / 60), minute: m % 60 }, q.timeZone);
       // Skip wall times that do not exist on this date (DST gap): the round trip lands elsewhere.
       if (localMinuteOn(start, q.date, q.timeZone, false) !== m) continue;
       const end = new Date(start.getTime() + q.durationMinutes * MINUTE);
