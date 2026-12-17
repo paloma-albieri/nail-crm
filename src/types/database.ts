@@ -187,20 +187,194 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"clients": {
+                },"client_duplicate_dismissals": {
                   Row: {
-                    "created_at": string,"deleted_at": string | null,"email": string | null,"extra_minutes_default": number,"full_name": string,"id": string,"phone_e164": string | null,"preferred_locale": string | null,"preferred_name": string | null,"updated_at": string,"version": number,"workspace_id": string
+                    "client_a": string,"client_b": string,"created_at": string,"dismissed_by": string | null,"workspace_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"deleted_at"?: string | null,"email"?: string | null,"extra_minutes_default"?: number,"full_name": string,"id"?: string,"phone_e164"?: string | null,"preferred_locale"?: string | null,"preferred_name"?: string | null,"updated_at"?: string,"version"?: number,"workspace_id": string
+                    "client_a": string,"client_b": string,"created_at"?: string,"dismissed_by"?: string | null,"workspace_id": string
                   }
                   Update: {
-                    "created_at"?: string,"deleted_at"?: string | null,"email"?: string | null,"extra_minutes_default"?: number,"full_name"?: string,"id"?: string,"phone_e164"?: string | null,"preferred_locale"?: string | null,"preferred_name"?: string | null,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                    "client_a"?: string,"client_b"?: string,"created_at"?: string,"dismissed_by"?: string | null,"workspace_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "client_duplicate_dismissals_workspace_id_client_a_fkey"
+      columns: ["workspace_id","client_a"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_duplicate_dismissals_workspace_id_client_b_fkey"
+      columns: ["workspace_id","client_b"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_duplicate_dismissals_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_identities": {
+                  Row: {
+                    "channel": Database["public"]['Enums']["channel_type"],"channel_connection_id": string | null,"client_id": string,"created_at": string,"display_name": string | null,"external_user_id": string,"id": string,"linked_at": string,"linked_by": string | null,"updated_at": string,"verification_status": Database["public"]['Enums']["identity_verification"],"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel": Database["public"]['Enums']["channel_type"],"channel_connection_id"?: string | null,"client_id": string,"created_at"?: string,"display_name"?: string | null,"external_user_id": string,"id"?: string,"linked_at"?: string,"linked_by"?: string | null,"updated_at"?: string,"verification_status"?: Database["public"]['Enums']["identity_verification"],"workspace_id": string
+                  }
+                  Update: {
+                    "channel"?: Database["public"]['Enums']["channel_type"],"channel_connection_id"?: string | null,"client_id"?: string,"created_at"?: string,"display_name"?: string | null,"external_user_id"?: string,"id"?: string,"linked_at"?: string,"linked_by"?: string | null,"updated_at"?: string,"verification_status"?: Database["public"]['Enums']["identity_verification"],"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_identities_client_fk"
+      columns: ["workspace_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_identities_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_memory": {
+                  Row: {
+                    "approval_status": Database["public"]['Enums']["memory_approval_status"],"category": Database["public"]['Enums']["memory_category"],"client_id": string,"confidence": number | null,"content": string | null,"created_at": string,"created_by": string | null,"evidence_message_id": string | null,"expires_at": string | null,"id": string,"last_confirmed_at": string | null,"locale": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"source": Database["public"]['Enums']["memory_source"],"structured_value": Json | null,"supersedes_id": string | null,"title": string,"updated_at": string,"version": number,"visibility": Database["public"]['Enums']["memory_visibility"],"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "approval_status": Database["public"]['Enums']["memory_approval_status"],"category": Database["public"]['Enums']["memory_category"],"client_id": string,"confidence"?: number | null,"content"?: string | null,"created_at"?: string,"created_by"?: string | null,"evidence_message_id"?: string | null,"expires_at"?: string | null,"id"?: string,"last_confirmed_at"?: string | null,"locale"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"source": Database["public"]['Enums']["memory_source"],"structured_value"?: Json | null,"supersedes_id"?: string | null,"title": string,"updated_at"?: string,"version"?: number,"visibility": Database["public"]['Enums']["memory_visibility"],"workspace_id": string
+                  }
+                  Update: {
+                    "approval_status"?: Database["public"]['Enums']["memory_approval_status"],"category"?: Database["public"]['Enums']["memory_category"],"client_id"?: string,"confidence"?: number | null,"content"?: string | null,"created_at"?: string,"created_by"?: string | null,"evidence_message_id"?: string | null,"expires_at"?: string | null,"id"?: string,"last_confirmed_at"?: string | null,"locale"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"source"?: Database["public"]['Enums']["memory_source"],"structured_value"?: Json | null,"supersedes_id"?: string | null,"title"?: string,"updated_at"?: string,"version"?: number,"visibility"?: Database["public"]['Enums']["memory_visibility"],"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_memory_client_fk"
+      columns: ["workspace_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_memory_supersedes_fk"
+      columns: ["workspace_id","supersedes_id"]
+isOneToOne: false
+      referencedRelation: "client_memory"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_memory_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"client_memory_restricted": {
+                  Row: {
+                    "content": string,"memory_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "content": string,"memory_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "content"?: string,"memory_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_memory_restricted_memory_fk"
+      columns: ["workspace_id","memory_id"]
+isOneToOne: false
+      referencedRelation: "client_memory"
+      referencedColumns: ["workspace_id","id"]
+    }
+                  ]
+                },"client_merge_events": {
+                  Row: {
+                    "created_at": string,"id": string,"performed_by": string | null,"reverted_at": string | null,"reverted_by": string | null,"snapshot": NonNullable<Json>,"source_client_id": string,"target_client_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"performed_by"?: string | null,"reverted_at"?: string | null,"reverted_by"?: string | null,"snapshot": NonNullable<Json>,"source_client_id": string,"target_client_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"performed_by"?: string | null,"reverted_at"?: string | null,"reverted_by"?: string | null,"snapshot"?: NonNullable<Json>,"source_client_id"?: string,"target_client_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "client_merge_events_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "client_merge_events_workspace_id_source_client_id_fkey"
+      columns: ["workspace_id","source_client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_merge_events_workspace_id_target_client_id_fkey"
+      columns: ["workspace_id","target_client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "birth_date": string | null,"created_at": string,"deleted_at": string | null,"email": string | null,"extra_minutes_default": number,"first_visit_on": string | null,"full_name": string,"id": string,"merged_into_client_id": string | null,"next_recommended_visit_on": string | null,"phone_e164": string | null,"preferred_locale": string | null,"preferred_name": string | null,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "birth_date"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"email"?: string | null,"extra_minutes_default"?: number,"first_visit_on"?: string | null,"full_name": string,"id"?: string,"merged_into_client_id"?: string | null,"next_recommended_visit_on"?: string | null,"phone_e164"?: string | null,"preferred_locale"?: string | null,"preferred_name"?: string | null,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "birth_date"?: string | null,"created_at"?: string,"deleted_at"?: string | null,"email"?: string | null,"extra_minutes_default"?: number,"first_visit_on"?: string | null,"full_name"?: string,"id"?: string,"merged_into_client_id"?: string | null,"next_recommended_visit_on"?: string | null,"phone_e164"?: string | null,"preferred_locale"?: string | null,"preferred_name"?: string | null,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_merged_into_fk"
+      columns: ["workspace_id","merged_into_client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
       foreignKeyName: "clients_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"consent_records": {
+                  Row: {
+                    "client_id": string,"evidence": NonNullable<Json>,"granted": boolean,"id": string,"purpose": Database["public"]['Enums']["consent_purpose"],"recorded_at": string,"recorded_by": string | null,"source": Database["public"]['Enums']["consent_source"],"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "client_id": string,"evidence"?: NonNullable<Json>,"granted": boolean,"id"?: string,"purpose": Database["public"]['Enums']["consent_purpose"],"recorded_at"?: string,"recorded_by"?: string | null,"source": Database["public"]['Enums']["consent_source"],"workspace_id": string
+                  }
+                  Update: {
+                    "client_id"?: string,"evidence"?: NonNullable<Json>,"granted"?: boolean,"id"?: string,"purpose"?: Database["public"]['Enums']["consent_purpose"],"recorded_at"?: string,"recorded_by"?: string | null,"source"?: Database["public"]['Enums']["consent_source"],"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "consent_records_client_fk"
+      columns: ["workspace_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "consent_records_workspace_id_fkey"
       columns: ["workspace_id"]
 isOneToOne: false
       referencedRelation: "workspaces"
@@ -418,7 +592,27 @@ isOneToOne: false
                 }
           }
           Views: {
-            [_ in never]: never
+            "current_consents": {
+                  Row: {
+                    "client_id": string,"granted": boolean,"purpose": Database["public"]['Enums']["consent_purpose"],"recorded_at": string,"source": Database["public"]['Enums']["consent_source"],"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "consent_records_client_fk"
+      columns: ["workspace_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "consent_records_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                }
           }
           Functions: {
             "_book_appointment":
@@ -464,6 +658,37 @@ isOneToOne: false
 "appointment_transition_allowed":
 { Args: { "p_from": Database["public"]['Enums']["appointment_status"],"p_to": Database["public"]['Enums']["appointment_status"] }; Returns: boolean
                            },
+"archive_client_memory":
+{ Args: { "p_memory_id": string }; Returns: {
+              "approval_status": Database["public"]['Enums']["memory_approval_status"],
+"category": Database["public"]['Enums']["memory_category"],
+"client_id": string,
+"confidence": number | null,
+"content": string | null,
+"created_at": string,
+"created_by": string | null,
+"evidence_message_id": string | null,
+"expires_at": string | null,
+"id": string,
+"last_confirmed_at": string | null,
+"locale": string | null,
+"reviewed_at": string | null,
+"reviewed_by": string | null,
+"source": Database["public"]['Enums']["memory_source"],
+"structured_value": Json | null,
+"supersedes_id": string | null,
+"title": string,
+"updated_at": string,
+"version": number,
+"visibility": Database["public"]['Enums']["memory_visibility"],
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "client_memory"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "book_appointment":
 { Args: { "p_addon_ids": (string)[],"p_client_id": string,"p_idempotency_key": string,"p_notes"?: string,"p_override"?: boolean,"p_service_ids": (string)[],"p_start_at": string,"p_status"?: Database["public"]['Enums']["appointment_status"],"p_workspace_id": string }; Returns: {
               "attendance_status": Database["public"]['Enums']["attendance_status"],
@@ -524,6 +749,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"client_operational_rules":
+{ Args: { "p_client_id": string,"p_workspace_id": string }; Returns: Json[]
+                           },
 "complete_onboarding_step":
 { Args: { "p_skip"?: boolean,"p_step": Database["public"]['Enums']["onboarding_step"],"p_workspace_id": string }; Returns: {
               "completed_at": string | null,
@@ -559,8 +787,22 @@ isOneToOne: false
 "create_workspace":
 { Args: { "p_country_code": string,"p_currency": string,"p_description"?: string,"p_locale": string,"p_name": string,"p_timezone": string }; Returns: string
                            },
+"erase_client":
+{ Args: { "p_client_id": string }; Returns: undefined
+                           },
 "expire_stale_holds":
 { Args: Record<PropertyKey, never>; Returns: number
+                           },
+"export_client_data":
+{ Args: { "p_client_id": string }; Returns: Json
+                           },
+"find_client_duplicates":
+{ Args: { "p_workspace_id": string }; Returns: {
+              "client_a": string,"client_b": string,"reason": string,"score": number
+            }[]
+                           },
+"has_consent":
+{ Args: { "p_client_id": string,"p_purpose": Database["public"]['Enums']["consent_purpose"],"p_workspace_id": string }; Returns: boolean
                            },
 "has_workspace_role":
 { Args: { "required": Database["public"]['Enums']["member_role"],"ws": string }; Returns: boolean
@@ -571,15 +813,54 @@ isOneToOne: false
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"is_valid_operational_rule":
+{ Args: { "v": Json }; Returns: boolean
+                           },
 "is_workspace_member":
 { Args: { "ws": string }; Returns: boolean
                            },
+"merge_clients":
+{ Args: { "p_source_client_id": string,"p_target_client_id": string }; Returns: {
+              "created_at": string,
+"id": string,
+"performed_by": string | null,
+"reverted_at": string | null,
+"reverted_by": string | null,
+"snapshot": NonNullable<Json>,
+"source_client_id": string,
+"target_client_id": string,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "client_merge_events"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "next_onboarding_step":
 { Args: { "p_completed": (Database["public"]['Enums']["onboarding_step"])[],"p_skipped": (Database["public"]['Enums']["onboarding_step"])[] }; Returns: Database["public"]['Enums']["onboarding_step"]
                            },
 "purge_due_account_deletions":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"record_consent":
+{ Args: { "p_client_id": string,"p_granted": boolean,"p_note"?: string,"p_purpose": Database["public"]['Enums']["consent_purpose"] }; Returns: {
+              "client_id": string,
+"evidence": NonNullable<Json>,
+"granted": boolean,
+"id": string,
+"purpose": Database["public"]['Enums']["consent_purpose"],
+"recorded_at": string,
+"recorded_by": string | null,
+"source": Database["public"]['Enums']["consent_source"],
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "consent_records"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "request_account_deletion":
 { Args: Record<PropertyKey, never>; Returns: {
               "cancelled_at": string | null,
@@ -637,6 +918,89 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"reveal_restricted_memory":
+{ Args: { "p_memory_id": string }; Returns: string
+                           },
+"revert_client_merge":
+{ Args: { "p_event_id": string }; Returns: {
+              "created_at": string,
+"id": string,
+"performed_by": string | null,
+"reverted_at": string | null,
+"reverted_by": string | null,
+"snapshot": NonNullable<Json>,
+"source_client_id": string,
+"target_client_id": string,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "client_merge_events"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"review_client_memory":
+{ Args: { "p_approve": boolean,"p_content"?: string,"p_memory_id": string,"p_title"?: string }; Returns: {
+              "approval_status": Database["public"]['Enums']["memory_approval_status"],
+"category": Database["public"]['Enums']["memory_category"],
+"client_id": string,
+"confidence": number | null,
+"content": string | null,
+"created_at": string,
+"created_by": string | null,
+"evidence_message_id": string | null,
+"expires_at": string | null,
+"id": string,
+"last_confirmed_at": string | null,
+"locale": string | null,
+"reviewed_at": string | null,
+"reviewed_by": string | null,
+"source": Database["public"]['Enums']["memory_source"],
+"structured_value": Json | null,
+"supersedes_id": string | null,
+"title": string,
+"updated_at": string,
+"version": number,
+"visibility": Database["public"]['Enums']["memory_visibility"],
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "client_memory"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"save_client_memory":
+{ Args: { "p_category": Database["public"]['Enums']["memory_category"],"p_client_id": string,"p_content": string,"p_expected_version"?: number,"p_expires_at"?: string,"p_memory_id": string,"p_structured_value"?: Json,"p_title": string,"p_visibility": Database["public"]['Enums']["memory_visibility"] }; Returns: {
+              "approval_status": Database["public"]['Enums']["memory_approval_status"],
+"category": Database["public"]['Enums']["memory_category"],
+"client_id": string,
+"confidence": number | null,
+"content": string | null,
+"created_at": string,
+"created_by": string | null,
+"evidence_message_id": string | null,
+"expires_at": string | null,
+"id": string,
+"last_confirmed_at": string | null,
+"locale": string | null,
+"reviewed_at": string | null,
+"reviewed_by": string | null,
+"source": Database["public"]['Enums']["memory_source"],
+"structured_value": Json | null,
+"supersedes_id": string | null,
+"title": string,
+"updated_at": string,
+"version": number,
+"visibility": Database["public"]['Enums']["memory_visibility"],
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "client_memory"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "set_availability_rules":
 { Args: { "p_rules": Json,"p_workspace_id": string }; Returns: number
                            },
@@ -679,7 +1043,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "appointment_source": "professional"|"ai"|"client_link"|"import","appointment_status": "requested"|"pending_approval"|"confirmed"|"completed"|"cancelled"|"no_show"|"rejected"|"expired","attendance_status": "not_requested"|"requested"|"confirmed"|"declined"|"no_response","audit_actor_type": "user"|"platform_admin"|"system"|"ai","block_kind": "holiday"|"day_off"|"break"|"manual","item_type": "service"|"addon","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","status_actor": "professional"|"ai"|"system"|"client","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
+            "appointment_source": "professional"|"ai"|"client_link"|"import","appointment_status": "requested"|"pending_approval"|"confirmed"|"completed"|"cancelled"|"no_show"|"rejected"|"expired","attendance_status": "not_requested"|"requested"|"confirmed"|"declined"|"no_response","audit_actor_type": "user"|"platform_admin"|"system"|"ai","block_kind": "holiday"|"day_off"|"break"|"manual","channel_type": "whatsapp"|"instagram"|"line"|"sandbox","consent_purpose": "messaging_transactional"|"messaging_marketing"|"ai_processing"|"photo_storage"|"sensitive_data"|"cross_border_transfer","consent_source": "channel"|"form"|"professional_attested","identity_verification": "unverified"|"channel_verified"|"professional_verified","item_type": "service"|"addon","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","memory_approval_status": "pending"|"approved"|"rejected"|"archived","memory_category": "aesthetic_preference"|"color_preference"|"shape_preference"|"service_preference"|"schedule_preference"|"communication_preference"|"product_restriction"|"operational_instruction"|"commercial_preference"|"personal_preference"|"administrative_note"|"other","memory_source": "professional"|"client"|"ai_suggestion"|"appointment_history","memory_visibility": "personalization"|"operational"|"private"|"restricted","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","status_actor": "professional"|"ai"|"system"|"client","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -799,7 +1163,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "appointment_source": ["professional", "ai", "client_link", "import"],"appointment_status": ["requested", "pending_approval", "confirmed", "completed", "cancelled", "no_show", "rejected", "expired"],"attendance_status": ["not_requested", "requested", "confirmed", "declined", "no_response"],"audit_actor_type": ["user", "platform_admin", "system", "ai"],"block_kind": ["holiday", "day_off", "break", "manual"],"item_type": ["service", "addon"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"status_actor": ["professional", "ai", "system", "client"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
+            "appointment_source": ["professional", "ai", "client_link", "import"],"appointment_status": ["requested", "pending_approval", "confirmed", "completed", "cancelled", "no_show", "rejected", "expired"],"attendance_status": ["not_requested", "requested", "confirmed", "declined", "no_response"],"audit_actor_type": ["user", "platform_admin", "system", "ai"],"block_kind": ["holiday", "day_off", "break", "manual"],"channel_type": ["whatsapp", "instagram", "line", "sandbox"],"consent_purpose": ["messaging_transactional", "messaging_marketing", "ai_processing", "photo_storage", "sensitive_data", "cross_border_transfer"],"consent_source": ["channel", "form", "professional_attested"],"identity_verification": ["unverified", "channel_verified", "professional_verified"],"item_type": ["service", "addon"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"memory_approval_status": ["pending", "approved", "rejected", "archived"],"memory_category": ["aesthetic_preference", "color_preference", "shape_preference", "service_preference", "schedule_preference", "communication_preference", "product_restriction", "operational_instruction", "commercial_preference", "personal_preference", "administrative_note", "other"],"memory_source": ["professional", "client", "ai_suggestion", "appointment_history"],"memory_visibility": ["personalization", "operational", "private", "restricted"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"status_actor": ["professional", "ai", "system", "client"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
           }
         }
 } as const
