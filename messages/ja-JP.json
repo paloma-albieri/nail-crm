@@ -108,7 +108,8 @@
     "date": "正しい日付を入力してください。",
     "pickService": "メニューを1つ以上選んでください。",
     "pickClient": "お客様を選んでください。",
-    "pickTime": "時間を選んでください。"
+    "pickTime": "時間を選んでください。",
+    "identityTaken": "この連絡先はすでに別のお客様に紐づいています。"
   },
   "errors": {
     "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません。",
@@ -135,7 +136,10 @@
     "SERVICE_INACTIVE": "受付停止中のメニューが含まれています。",
     "APPOINTMENTS_IN_PERIOD": "この期間に予約があります。先にキャンセルまたは変更してください。",
     "INVALID_TRANSITION": "現在の予約状態ではこの操作はできません。",
-    "CURRENCY_LOCKED": "メニュー登録後は通貨を変更できません。"
+    "CURRENCY_LOCKED": "メニュー登録後は通貨を変更できません。",
+    "CONSENT_REQUIRED": "この情報を保存する前に、お客様の同意を記録してください。",
+    "MERGE_NOT_REVERTIBLE": "この統合は取り消せません（30日を過ぎたか、すでに取り消し済みです）。",
+    "CLIENT_HAS_UPCOMING": "今後の予約があります。削除する前に予約をキャンセルしてください。"
   },
   "dashboard": {
     "greeting": "こんにちは、{name}さん",
@@ -361,7 +365,7 @@
     "archiveAddonBody": "今後は選べなくなります。既存の予約は変わりません。"
   },
   "clients": {
-    "description": "お客様の基本情報です。来店履歴や好みは次のフェーズで追加されます。",
+    "description": "お客様の情報、好み、連絡チャネル、同意を管理します。",
     "new": "新しいお客様",
     "create": "登録",
     "save": "変更を保存",
@@ -382,7 +386,86 @@
     "emptyBody": "ここ、または新規予約の画面から登録できます。",
     "noResults": "該当するお客様はいません。",
     "appointments": "予約",
-    "noAppointments": "予約はまだありません。"
+    "noAppointments": "予約はまだありません。",
+    "birthDate": "生年月日（任意）",
+    "cancel": "キャンセル",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "line": "LINE",
+      "sandbox": "テスト"
+    },
+    "identities": {
+      "title": "連絡チャネル",
+      "empty": "まだチャネルが紐づいていません。接続済みのチャネルからメッセージが届くとここに表示されます。",
+      "add": "チャネルを紐づける",
+      "channel": "チャネル",
+      "externalUserId": "番号またはユーザー名",
+      "externalUserIdHint": "例：WhatsAppの番号、Instagramの@、LINEのID",
+      "displayName": "チャネル上の名前（任意）",
+      "remove": "解除",
+      "removeTitle": "このチャネルを解除しますか？",
+      "removeDescription": "このチャネルの会話はこのお客様に紐づかなくなります。",
+      "verification": {
+        "unverified": "未確認",
+        "channel_verified": "チャネルで確認済み",
+        "professional_verified": "あなたが確認"
+      }
+    },
+    "consents": {
+      "title": "同意",
+      "attestedHint": "お客様が同意した内容を記録します。変更はすべて日時と記録者とともに履歴に残ります。",
+      "purposes": {
+        "messaging_transactional": "予約に関する連絡",
+        "messaging_marketing": "キャンペーンのお知らせ",
+        "ai_processing": "AIによる好みを使った対応",
+        "photo_storage": "ネイル写真の保存",
+        "sensitive_data": "健康・アレルギー情報",
+        "cross_border_transfer": "国外へのデータ移転"
+      },
+      "granted": "同意あり",
+      "withdrawn": "撤回",
+      "none": "未記録",
+      "grant": "同意を記録",
+      "withdraw": "撤回",
+      "withdrawTitle": "この同意を撤回しますか？",
+      "withdrawDescription": "すぐに反映されます。以前の履歴は残ります。"
+    },
+    "merge": {
+      "history": "統合履歴",
+      "mergedFrom": "{date}に{name}をここへ統合",
+      "reverted": "取り消し済み",
+      "undo": "取り消す",
+      "undoTitle": "この統合を取り消しますか？",
+      "undoDescription": "予約、チャネル、メモ、同意が元のお客様に戻ります。"
+    },
+    "privacy": {
+      "section": "お客様のデータ",
+      "title": "プライバシー",
+      "hint": "お客様からデータのコピーや削除を求められたときに使います。",
+      "export": "データをダウンロード（JSON）",
+      "erase": "お客様のデータを削除",
+      "eraseTitle": "このお客様のデータを削除しますか？",
+      "eraseDescription": "メモ、チャネル、同意が削除され、登録情報は匿名化されます。元に戻せません。",
+      "eraseConfirm": "完全に削除"
+    },
+    "duplicates": {
+      "title": "重複の可能性",
+      "description": "同じ人と思われる登録です。あなたが確認するまで統合されません。",
+      "empty": "重複の可能性はありません。",
+      "reasons": {
+        "phone": "同じ電話番号",
+        "email": "同じメール",
+        "name": "似た名前"
+      },
+      "keep": "こちらを残す",
+      "merge": "統合",
+      "mergeTitle": "登録を統合しますか？",
+      "mergeDescription": "{merge}の情報がすべて{keep}に移ります。30日以内なら取り消せます。",
+      "dismiss": "別人です",
+      "dismissTitle": "別人として記録しますか？",
+      "dismissDescription": "この組み合わせは今後表示されません。"
+    }
   },
   "scheduling": {
     "newAppointment": "新規予約",
@@ -488,5 +571,75 @@
       "no_showTitle": "無断キャンセルとして記録しますか？",
       "no_showBody": "お客様の履歴に残り、元に戻せません。"
     }
+  },
+  "memory": {
+    "title": "お客様メモ",
+    "description": "あなたとAIがより良く対応するための好みや指示です。AIが見るのは「パーソナライズ」と「運用」だけです。",
+    "empty": "まだ記録はありません。",
+    "add": "メモを追加",
+    "save": "保存",
+    "saving": "保存中…",
+    "cancel": "キャンセル",
+    "edit": "編集",
+    "archive": "アーカイブ",
+    "archiveTitle": "このメモをアーカイブしますか？",
+    "archiveDescription": "AIに使われなくなり、一覧から消えます。",
+    "category": "カテゴリー",
+    "visibility": "公開範囲",
+    "itemTitle": "タイトル",
+    "content": "詳細",
+    "categories": {
+      "aesthetic_preference": "デザインの好み",
+      "color_preference": "色の好み",
+      "shape_preference": "形の好み",
+      "service_preference": "メニューの好み",
+      "schedule_preference": "時間帯の好み",
+      "communication_preference": "連絡の好み",
+      "product_restriction": "使えない商材",
+      "operational_instruction": "運用ルール",
+      "commercial_preference": "料金・支払い",
+      "personal_preference": "個人的なこと",
+      "administrative_note": "管理メモ",
+      "other": "その他"
+    },
+    "visibilities": {
+      "personalization": "パーソナライズ（AIが参照）",
+      "operational": "運用（AIが従う）",
+      "private": "非公開（あなたのみ）",
+      "restricted": "制限付き（健康・アレルギー）"
+    },
+    "visibilityHints": {
+      "personalization": "AIが会話を個別化するために使います。",
+      "operational": "AIが対応ルールとして従います。",
+      "private": "あなただけが見られます。AIには送られません。",
+      "restricted": "確認後にあなただけが見られます。AIには送られません。同意が必要です。"
+    },
+    "restrictedHint": "制限付きの情報を変更するには、全文をもう一度入力してください。",
+    "restrictedNeedsConsent": "健康やアレルギーの情報を保存するには、先にお客様の同意を記録してください。",
+    "rule": "対応ルール",
+    "ruleType": "ルールの種類",
+    "ruleNone": "ルールを選択",
+    "ruleTypes": {
+      "additional_appointment_duration": "施術時間を追加",
+      "requires_manual_approval": "予約にはあなたの承認が必要",
+      "do_not_contact_proactively": "こちらから連絡しない"
+    },
+    "ruleMinutes": "追加する時間（分）",
+    "ruleServices": "対象メニュー",
+    "ruleServicesHint": "選択なし＝すべてのメニュー",
+    "ruleSummary": {
+      "extraMinutes": "予約ごとに+{minutes}分",
+      "requires_manual_approval": "AIからの予約はあなたの承認待ちになります",
+      "do_not_contact_proactively": "こちらからの連絡なし",
+      "preferred_daypart": "希望の時間帯",
+      "additional_appointment_duration": "追加時間"
+    },
+    "suggestions": "確認待ちのAI提案",
+    "approve": "承認",
+    "reject": "却下",
+    "fromAi": "AIの提案",
+    "reveal": "制限付き情報を表示",
+    "revealAudited": "表示はすべて記録されます。",
+    "hide": "隠す"
   }
 }

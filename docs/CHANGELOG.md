@@ -4,6 +4,18 @@ All notable changes to this project. Format based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added — 2026-12-17 (Phase 4)
+- Migrations 1400–1900: clients CRM fields and duplicates, client identities, append-only consent records, single
+  `client_memory` with restricted text and operational rules, merge/revert, client export and erasure, memory rules in
+  booking.
+- Memory module with the server-side authorised context builder for the AI; clients CRM operations.
+- Screens: client memory, channels, consents, merge history with undo, export and erasure; possible duplicates page.
+- Tests: pgTAP 04 (64), integration memory suite, unit T-MEM-01 property test, E2E CRM flows in both locales.
+
+### Changed — 2026-12-17 (Phase 4)
+- Slot search adds minutes from approved memory rules, matching the database booking total.
+- Client form gains an optional birth date.
+
 ### Added — 2026-12-17 (Phase 3)
 - Migrations 0900–1300: minimal clients, service catalog + add-ons, calendar blocks, appointments (DB-enforced no double
   booking), items with snapshots, status history, domain events outbox, booking/transition/reschedule/block RPCs.

@@ -1,8 +1,49 @@
 # Progress
 
+## 2026-12-17 — Phase 4 (CRM & Customer Memory Engine)
+
+**Status:** implemented and verified locally on branch `phase-4-crm-memory`; awaiting review. Phase 5 **not started**.
+
+### What was implemented
+- Database (migrations `1400`–`1900`): clients extended (birth date, first/next visit, `merged_into_client_id`,
+  trigram name index); `client_identities` (manual links are `professional_verified`; `channel_verified` reserved to
+  the service role); append-only `consent_records` + `current_consents` view + `has_consent()` + `record_consent()`;
+  single `client_memory` table (D-02) with categories, visibility, source, approval status, versioning and validated
+  operational rules; restricted text kept in `client_memory_restricted` (no grants) and only readable through the
+  owner-only, audited `reveal_restricted_memory()` (D-10); duplicates (`find_client_duplicates`, dismissals);
+  `merge_clients` / `revert_client_merge` (30 days, once); `export_client_data`; `erase_client` (refuses clients with
+  upcoming appointments; anonymises when history must be kept).
+- Scheduling integration (T-SCH-05): approved operational rules add minutes and can force manual approval for
+  non-professional bookings, inside `_book_appointment`; the slot search uses the same total.
+- Memory module: server-side `buildAuthorizedClientContext()` (explicit visibility allowlist in the query, verified
+  identity only, consent gate, ranking, 15 items / 800 tokens, typed DTO with memory ids) and
+  `renderContextForPrompt()`; memory CRUD, AI-suggestion review, archive, reveal.
+- Screens: client page with memory (add/edit, rule builder, pending suggestions, reveal restricted), channels,
+  consents, history, merge history with undo, export (JSON download) and erasure; possible duplicates page.
+
+### Test results (real, local, 2026-12-17)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck | `pnpm typecheck` | pass |
+| Lint / format | `pnpm lint`, `pnpm format:check` | pass |
+| i18n | `pnpm i18n:check` | 527 keys, parity OK |
+| Unit | `pnpm test` | 109/109 (incl. T-MEM-01 property test, 500 seeded runs) |
+| DB (pgTAP) | `pnpm test:db` | 217/217 (identity 30 + workspace 59 + scheduling 64 + CRM/memory 64) |
+| Integration (Supabase) | `pnpm test:integration` | 25/25 (context builder on the real DB, isolation, merge/revert) |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 48/48 |
+
+### Known limitations / deferred
+- **Client photos (`client_media`) deferred**: needs Supabase Storage (not running in the local stack yet), a private
+  bucket with signed URLs, EXIF stripping and the `photo_storage` consent. Tracked as P4-09.
+- AI-suggested memories can be reviewed in the UI, but nothing creates them until the AI receptionist (Phase 6).
+- Identities are linked by hand until channel webhooks exist (Phase 5); `channel_connection_id` FK arrives then.
+- Exports are a JSON download of one client; media zip comes with P4-09.
+- Health/allergy handling is a legal-review item (PRIVACY.md ⚖ 3); nothing here claims LGPD/APPI compliance.
+
 ## 2026-12-17 — Phase 3 (Services & scheduling)
 
-**Status:** implemented and verified locally on branch `phase-3-services-scheduling`; awaiting review. Phase 4 **not started**.
+**Status:** implemented and verified locally on branch `phase-3-services-scheduling`; merged (PR #8).
 
 ### What was implemented
 - Database (migrations `0900`–`1300`): minimal `clients`; `services`, `service_addons`, `service_addon_links`

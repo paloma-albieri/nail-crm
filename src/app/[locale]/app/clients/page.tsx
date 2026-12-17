@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { Copy, Plus, Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
@@ -35,13 +35,20 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
       title={t("nav.clients")}
       description={t("clients.description")}
       actions={
-        ctx.canWrite ? (
-          <Button asChild>
-            <Link href="/app/clients/new">
-              <Plus aria-hidden /> {t("clients.new")}
+        <>
+          <Button asChild variant="outline">
+            <Link href="/app/clients/duplicates">
+              <Copy aria-hidden /> {t("clients.duplicates.title")}
             </Link>
           </Button>
-        ) : undefined
+          {ctx.canWrite ? (
+            <Button asChild>
+              <Link href="/app/clients/new">
+                <Plus aria-hidden /> {t("clients.new")}
+              </Link>
+            </Button>
+          ) : null}
+        </>
       }
     >
       <form role="search" className="flex gap-2">

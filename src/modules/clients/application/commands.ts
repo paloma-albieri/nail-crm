@@ -26,6 +26,7 @@ export async function saveClient(
     phone_e164: phone,
     email: v.email || null,
     preferred_locale: v.preferredLocale || null,
+    birth_date: v.birthDate || null,
     extra_minutes_default: v.extraMinutesDefault,
   };
   const supabase = await createSupabaseServerClient();

@@ -194,6 +194,7 @@ test("authenticated app pages have no serious accessibility violations", async (
     "/pt-BR/app/services/new",
     "/pt-BR/app/clients",
     "/pt-BR/app/clients/new",
+    "/pt-BR/app/clients/duplicates",
     "/pt-BR/app/calendar",
     "/pt-BR/app/calendar?view=week",
     "/pt-BR/app/calendar/blocks",
