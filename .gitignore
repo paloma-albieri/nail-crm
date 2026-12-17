@@ -19,3 +19,10 @@ test-results/
 .DS_Store
 *.log
 .vercel
+
+# build artefacts
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# gitleaks report written by CI
+results.sarif

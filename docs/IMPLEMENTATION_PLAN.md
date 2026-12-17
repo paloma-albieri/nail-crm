@@ -6,7 +6,7 @@ phase's exit criteria are evidenced in PROGRESS.md and the product owner approve
 ## Phase 0 — Product & architecture foundation ✅ (awaiting approval)
 - Exit: docs set, ERD, risks, open decisions, Phase 1 plan; architecture approved (D-01).
 
-## Phase 1 — Project foundation (detailed)
+## Phase 1 — Project foundation (detailed) — implemented 2026-12-17, see PROGRESS.md
 
 **Entry criteria**
 - D-01 approved (architecture). D-13 interim tokens approved (or defaults accepted).
