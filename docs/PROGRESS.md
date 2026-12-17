@@ -32,10 +32,11 @@
 | E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 40/40 |
 
 ### Known limitations / deferred
-- Transactional e-mail on staging (Resend + domain) not set up: needs an external account (approval). Local uses Mailpit.
+- Resend and Sentry approved 2026-12-17. Sentry SDK is wired (off until a DSN exists, privacy filter unit-tested);
+  both accounts are created by the product owner (guide: docs/integrations/sentry-resend-setup.md). Local e-mail uses Mailpit.
 - `purge_due_account_deletions()` is not scheduled yet (Phase 5 worker/cron).
 - Workspace switcher UI not built (MVP allows one workspace per professional; resolution logic supports several).
-- Still deferred from Phase 1: Sentry (needs account), nonce CSP, toasts, literal-string lint rule, Lighthouse.
+- Still deferred from Phase 1: nonce CSP, toasts, literal-string lint rule, Lighthouse.
 - Japanese copy written by the team; native review pending (Phase 10).
 - `<input type="time">` displays in the browser's own 12/24h format.
 

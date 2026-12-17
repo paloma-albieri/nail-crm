@@ -247,7 +247,11 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
 - id: P2-07
   title: Transactional e-mail via Resend on staging
   status: blocked
-  dependencies: ['Resend account + sending domain (external service: needs approval)']
+  dependencies: ['Approved 2026-12-17; waiting for the product owner to create the Resend account and verify a domain']
+- id: P2-09
+  title: Sentry SDK (disabled without DSN) with privacy filter; Sentry/Resend setup guide
+  status: completed
+  test_evidence: ["unit scrub.test.ts; build + E2E 40/40 with Sentry disabled; docs/integrations/sentry-resend-setup.md"]
 - id: P2-08
   title: Wire purge_due_account_deletions to the maintenance worker cron
   status: todo
