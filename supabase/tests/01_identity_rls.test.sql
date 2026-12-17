@@ -53,7 +53,7 @@ select throws_ok($$ insert into public.workspaces (name, slug, country_code, loc
 select throws_ok($$ insert into public.workspace_members (workspace_id, user_id)
                     values ('bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb', '11111111-1111-1111-1111-111111111111') $$, '42501', null, 'A cannot add herself to workspace B');
 select throws_ok($$ update public.profiles set platform_role = 'platform_admin' where user_id = '11111111-1111-1111-1111-111111111111' $$, '42501', null, 'A cannot escalate to platform_admin');
-select throws_ok($$ update public.workspaces set currency = 'BRL' where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' $$, '42501', null, 'A cannot change workspace currency');
+select throws_ok($$ update public.workspaces set status = 'active' where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' $$, '42501', null, 'A cannot change workspace status');
 select throws_ok($$ delete from public.workspaces where id = 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' $$, '42501', null, 'A cannot delete workspaces');
 select throws_ok($$ insert into public.audit_logs (actor_type, action) values ('user', 'forged.entry') $$, '42501', null, 'A cannot forge audit logs');
 select throws_ok($$ select public.write_audit_log(null, 'user', null, 'forged.entry', null, null, '{}') $$, '42501', null, 'A cannot call write_audit_log');

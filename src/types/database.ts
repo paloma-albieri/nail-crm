@@ -43,6 +43,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"availability_rules": {
+                  Row: {
+                    "created_at": string,"end_time": string,"id": string,"minutes": unknown,"start_time": string,"updated_at": string,"valid_from": string | null,"valid_to": string | null,"validity": unknown,"weekday": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"end_time": string,"id"?: string,"minutes"?: never,"start_time": string,"updated_at"?: string,"valid_from"?: string | null,"valid_to"?: string | null,"validity"?: never,"weekday": number,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"end_time"?: string,"id"?: string,"minutes"?: never,"start_time"?: string,"updated_at"?: string,"valid_from"?: string | null,"valid_to"?: string | null,"validity"?: never,"weekday"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "availability_rules_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"business_settings": {
+                  Row: {
+                    "address": NonNullable<Json>,"auto_confirm": boolean,"cancellation_policy": NonNullable<Json>,"created_at": string,"description": string | null,"enabled_payment_methods": (string)[],"max_lead_days": number,"min_lead_minutes": number,"pending_hold_minutes": number,"reschedule_policy": NonNullable<Json>,"slot_granularity_minutes": number,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "address"?: NonNullable<Json>,"auto_confirm"?: boolean,"cancellation_policy"?: NonNullable<Json>,"created_at"?: string,"description"?: string | null,"enabled_payment_methods"?: (string)[],"max_lead_days"?: number,"min_lead_minutes"?: number,"pending_hold_minutes"?: number,"reschedule_policy"?: NonNullable<Json>,"slot_granularity_minutes"?: number,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "address"?: NonNullable<Json>,"auto_confirm"?: boolean,"cancellation_policy"?: NonNullable<Json>,"created_at"?: string,"description"?: string | null,"enabled_payment_methods"?: (string)[],"max_lead_days"?: number,"min_lead_minutes"?: number,"pending_hold_minutes"?: number,"reschedule_policy"?: NonNullable<Json>,"slot_granularity_minutes"?: number,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_settings_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: true
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"legal_acceptances": {
                   Row: {
                     "accepted_at": string,"id": string,"legal_document_id": string,"user_id": string
@@ -76,6 +116,46 @@ isOneToOne: false
                   }
                   Relationships: [
                     
+                  ]
+                },"onboarding_progress": {
+                  Row: {
+                    "completed_at": string | null,"completed_steps": (Database["public"]['Enums']["onboarding_step"])[],"created_at": string,"current_step": Database["public"]['Enums']["onboarding_step"],"skipped_steps": (Database["public"]['Enums']["onboarding_step"])[],"step_data": NonNullable<Json>,"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "completed_at"?: string | null,"completed_steps"?: (Database["public"]['Enums']["onboarding_step"])[],"created_at"?: string,"current_step"?: Database["public"]['Enums']["onboarding_step"],"skipped_steps"?: (Database["public"]['Enums']["onboarding_step"])[],"step_data"?: NonNullable<Json>,"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "completed_at"?: string | null,"completed_steps"?: (Database["public"]['Enums']["onboarding_step"])[],"created_at"?: string,"current_step"?: Database["public"]['Enums']["onboarding_step"],"skipped_steps"?: (Database["public"]['Enums']["onboarding_step"])[],"step_data"?: NonNullable<Json>,"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "onboarding_progress_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: true
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"privacy_requests": {
+                  Row: {
+                    "cancelled_at": string | null,"client_id": string | null,"completed_at": string | null,"created_at": string,"due_at": string | null,"id": string,"metadata": NonNullable<Json>,"requested_via": string,"status": Database["public"]['Enums']["privacy_request_status"],"subject_type": Database["public"]['Enums']["privacy_request_subject"],"type": Database["public"]['Enums']["privacy_request_type"],"updated_at": string,"user_id": string | null,"workspace_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cancelled_at"?: string | null,"client_id"?: string | null,"completed_at"?: string | null,"created_at"?: string,"due_at"?: string | null,"id"?: string,"metadata"?: NonNullable<Json>,"requested_via"?: string,"status"?: Database["public"]['Enums']["privacy_request_status"],"subject_type": Database["public"]['Enums']["privacy_request_subject"],"type": Database["public"]['Enums']["privacy_request_type"],"updated_at"?: string,"user_id"?: string | null,"workspace_id"?: string | null
+                  }
+                  Update: {
+                    "cancelled_at"?: string | null,"client_id"?: string | null,"completed_at"?: string | null,"created_at"?: string,"due_at"?: string | null,"id"?: string,"metadata"?: NonNullable<Json>,"requested_via"?: string,"status"?: Database["public"]['Enums']["privacy_request_status"],"subject_type"?: Database["public"]['Enums']["privacy_request_subject"],"type"?: Database["public"]['Enums']["privacy_request_type"],"updated_at"?: string,"user_id"?: string | null,"workspace_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "privacy_requests_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"profiles": {
                   Row: {
@@ -131,7 +211,53 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "has_workspace_role":
+            "can_write_workspace":
+{ Args: { "ws": string }; Returns: boolean
+                           },
+"cancel_account_deletion":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cancelled_at": string | null,
+"client_id": string | null,
+"completed_at": string | null,
+"created_at": string,
+"due_at": string | null,
+"id": string,
+"metadata": NonNullable<Json>,
+"requested_via": string,
+"status": Database["public"]['Enums']["privacy_request_status"],
+"subject_type": Database["public"]['Enums']["privacy_request_subject"],
+"type": Database["public"]['Enums']["privacy_request_type"],
+"updated_at": string,
+"user_id": string | null,
+"workspace_id": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "privacy_requests"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"complete_onboarding_step":
+{ Args: { "p_skip"?: boolean,"p_step": Database["public"]['Enums']["onboarding_step"],"p_workspace_id": string }; Returns: {
+              "completed_at": string | null,
+"completed_steps": (Database["public"]['Enums']["onboarding_step"])[],
+"created_at": string,
+"current_step": Database["public"]['Enums']["onboarding_step"],
+"skipped_steps": (Database["public"]['Enums']["onboarding_step"])[],
+"step_data": NonNullable<Json>,
+"updated_at": string,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "onboarding_progress"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"create_workspace":
+{ Args: { "p_country_code": string,"p_currency": string,"p_description"?: string,"p_locale": string,"p_name": string,"p_timezone": string }; Returns: string
+                           },
+"has_workspace_role":
 { Args: { "required": Database["public"]['Enums']["member_role"],"ws": string }; Returns: boolean
                            },
 "is_platform_admin":
@@ -140,12 +266,44 @@ isOneToOne: false
 "is_workspace_member":
 { Args: { "ws": string }; Returns: boolean
                            },
+"next_onboarding_step":
+{ Args: { "p_completed": (Database["public"]['Enums']["onboarding_step"])[],"p_skipped": (Database["public"]['Enums']["onboarding_step"])[] }; Returns: Database["public"]['Enums']["onboarding_step"]
+                           },
+"purge_due_account_deletions":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
+"request_account_deletion":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "cancelled_at": string | null,
+"client_id": string | null,
+"completed_at": string | null,
+"created_at": string,
+"due_at": string | null,
+"id": string,
+"metadata": NonNullable<Json>,
+"requested_via": string,
+"status": Database["public"]['Enums']["privacy_request_status"],
+"subject_type": Database["public"]['Enums']["privacy_request_subject"],
+"type": Database["public"]['Enums']["privacy_request_type"],
+"updated_at": string,
+"user_id": string | null,
+"workspace_id": string | null
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "privacy_requests"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"set_availability_rules":
+{ Args: { "p_rules": Json,"p_workspace_id": string }; Returns: number
+                           },
 "write_audit_log":
 { Args: { "p_action": string,"p_actor_id": string,"p_actor_type": Database["public"]['Enums']["audit_actor_type"],"p_metadata"?: Json,"p_target_id": string,"p_target_type": string,"p_workspace_id": string }; Returns: string
                            }
           }
           Enums: {
-            "audit_actor_type": "user"|"platform_admin"|"system"|"ai","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","platform_role": "platform_admin","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
+            "audit_actor_type": "user"|"platform_admin"|"system"|"ai","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -265,7 +423,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "audit_actor_type": ["user", "platform_admin", "system", "ai"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"platform_role": ["platform_admin"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
+            "audit_actor_type": ["user", "platform_admin", "system", "ai"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
           }
         }
 } as const

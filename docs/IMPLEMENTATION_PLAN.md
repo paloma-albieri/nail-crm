@@ -48,7 +48,7 @@ phase's exit criteria are evidenced in PROGRESS.md and the product owner approve
 **Dependencies**: GitHub repo (blocking), Docker for local Supabase (available), optional Supabase/Vercel accounts.
 **Estimated effort**: ~1.5–2 weeks of focused work for one engineer (estimate, not commitment).
 
-## Phase 2 — Workspace & onboarding
+## Phase 2 — Workspace & onboarding — implemented 2026-12-17, see PROGRESS.md
 Entry: Phase 1 exit. Scope: workspace creation, membership, active-workspace resolution, `business_settings`,
 `onboarding_progress` framework (steps 1–3, 5–6 functional; others placeholder with state), settings pages, account
 deletion request (grace), audit logging, Resend/SMTP on staging. Tests: T-TEN-01/02 for new tables, onboarding resume,

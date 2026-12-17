@@ -59,6 +59,14 @@ create_appointment, reschedule_appointment, cancel_appointment, confirm_attendan
 
 ## 3. Tables
 
+> **Phase 2 implementation notes (2026-12-17).** `business_settings` has no `business_name` (the workspace `name` is
+> used) and adds `version` (optimistic concurrency). `onboarding_progress` adds `skipped_steps` and uses the
+> `onboarding_step` enum. `availability_rules` adds generated `minutes`/`validity` ranges for the exclusion constraint.
+> `privacy_requests` adds `subject_type` (`account`/`client`), status `cancelled`, `cancelled_at`, `metadata`; the
+> `client_id` FK is added in Phase 4. MVP: one workspace per professional (`create_workspace` enforces it).
+> Writes to onboarding, working hours and deletion go through SECURITY DEFINER functions that check
+> `can_write_workspace()`; `business_settings` and `workspaces` are updated directly under RLS + column grants.
+
 Notation: **bold** = not null. Only non-obvious columns are listed; all tables have `id`, timestamps.
 
 ### 3.1 Identity & workspace

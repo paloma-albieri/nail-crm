@@ -60,3 +60,9 @@ export function safeNextPath(next: string | null | undefined, fallback: string):
   if (!maybeLocale || !(locales as readonly string[]).includes(maybeLocale)) return fallback;
   return next;
 }
+
+export const profileSchema = z.object({
+  displayName: z.string().trim().min(1, "displayNameLength").max(120, "displayNameLength"),
+  uiLocale: localeSchema,
+});
+export type ProfileInput = z.input<typeof profileSchema>;

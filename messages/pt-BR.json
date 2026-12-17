@@ -10,7 +10,8 @@
     "close": "Fechar",
     "cancel": "Cancelar",
     "confirm": "Confirmar",
-    "retry": "Tentar novamente"
+    "retry": "Tentar novamente",
+    "saved": "Alterações salvas."
   },
   "nav": {
     "features": "Recursos",
@@ -87,7 +88,18 @@
     "passwordLength": "A senha precisa ter pelo menos 10 caracteres.",
     "passwordComplexity": "A senha precisa ter letras e números.",
     "displayNameLength": "Use entre 1 e 120 caracteres.",
-    "acceptTerms": "É preciso aceitar os termos para continuar."
+    "acceptTerms": "É preciso aceitar os termos para continuar.",
+    "businessNameLength": "Use entre 1 e 120 caracteres.",
+    "tooLong": "Texto longo demais.",
+    "timezoneCountry": "Escolha um fuso horário do país selecionado.",
+    "invalidOption": "Escolha uma das opções.",
+    "numberRange": "Informe um número dentro do limite permitido.",
+    "time": "Informe um horário válido (HH:MM).",
+    "endAfterStart": "O fim precisa ser depois do início.",
+    "tooManyIntervals": "Use no máximo 4 intervalos por dia.",
+    "overlap": "Este intervalo se sobrepõe a outro no mesmo dia.",
+    "atLeastOneDay": "Ative pelo menos um dia de atendimento.",
+    "confirmEmailMismatch": "O e-mail não confere com o da sua conta."
   },
   "errors": {
     "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
@@ -99,14 +111,23 @@
     "INTERNAL": "Algo deu errado. Tente novamente em instantes.",
     "notFoundTitle": "Página não encontrada",
     "notFoundBody": "O endereço que você abriu não existe.",
-    "genericTitle": "Algo deu errado"
+    "genericTitle": "Algo deu errado",
+    "UNAUTHENTICATED": "Entre na sua conta para continuar.",
+    "FORBIDDEN": "Você não tem permissão para fazer isso.",
+    "NOT_FOUND": "Não encontramos o que você procurava.",
+    "CONFLICT": "Já existe um registro igual. Revise e tente de novo.",
+    "VERSION_CONFLICT": "Estas informações foram alteradas em outra janela. Recarregue a página e tente de novo.",
+    "WORKSPACE_LIMIT": "Sua conta já tem um espaço de trabalho.",
+    "WORKSPACE_READ_ONLY": "Sua conta está em processo de exclusão, então as configurações estão só para leitura. Cancele a exclusão para editar.",
+    "OVERLAPPING_HOURS": "Há horários sobrepostos no mesmo dia. Ajuste os intervalos e tente de novo."
   },
   "dashboard": {
     "greeting": "Olá, {name}!",
     "greetingFallback": "Olá!",
     "setupTitle": "Vamos configurar seu negócio",
     "setupBody": "A criação do seu espaço de trabalho e o cadastro guiado chegam na próxima etapa.",
-    "signedInAs": "Conectada como {email}"
+    "signedInAs": "Conectada como {email}",
+    "workspaceLine": "Espaço: {name}"
   },
   "admin": {
     "overviewTitle": "Visão geral da plataforma",
@@ -116,5 +137,158 @@
   "dev": {
     "uiTitle": "Componentes de interface",
     "sandbox": "Sandbox"
+  },
+  "workspace": {
+    "businessName": "Nome do seu negócio",
+    "businessNameHint": "É assim que suas clientes vão ver seu espaço.",
+    "description": "Descrição curta",
+    "descriptionHint": "Opcional. Ex.: especialidades, estilo, região de atendimento.",
+    "address": "Endereço de atendimento",
+    "addressLine1": "Endereço",
+    "addressLine2": "Complemento",
+    "postalCode": "CEP / código postal",
+    "city": "Cidade",
+    "region": "Estado / província",
+    "country": "País do negócio",
+    "timezone": "Fuso horário",
+    "currency": "Moeda",
+    "currencyHint": "Usada nos preços dos serviços.",
+    "clientLanguage": "Idioma padrão para clientes",
+    "clientLanguageHint": "Cada cliente pode ter seu próprio idioma depois.",
+    "saving": "Salvando…",
+    "save": "Salvar",
+    "workingHours": "Horário de atendimento",
+    "hoursTimezone": "Horários no fuso {timezone}.",
+    "intervalStart": "{day}, início do intervalo {n}",
+    "intervalEnd": "{day}, fim do intervalo {n}",
+    "removeInterval": "Remover intervalo {n} de {day}",
+    "addInterval": "Adicionar intervalo",
+    "addIntervalFor": "Adicionar intervalo em {day}",
+    "closed": "Fechado",
+    "minLead": "Antecedência mínima",
+    "minLeadHint": "Para agendamentos feitos pela IA ou pela cliente.",
+    "maxLead": "Agendar até quantos dias à frente",
+    "maxLeadHint": "Entre 1 e 365 dias.",
+    "granularity": "Intervalo entre horários oferecidos",
+    "granularityHint": "Ex.: 15 minutos oferece 9:00, 9:15, 9:30…",
+    "hold": "Reserva de pedidos pendentes",
+    "holdHint": "Por quanto tempo um pedido aguardando sua aprovação segura o horário.",
+    "cancellationNotice": "Antecedência para cancelar (horas)",
+    "rescheduleNotice": "Antecedência para remarcar (horas)",
+    "noticeHint": "Entre 0 e 168 horas.",
+    "autoConfirm": "Confirmar automaticamente clientes novas",
+    "autoConfirmHint": "Desligado: agendamentos de clientes novas feitos pela IA esperam sua aprovação.",
+    "noMinimum": "Sem mínimo",
+    "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+    "hours": "{count, plural, one {# hora} other {# horas}}"
+  },
+  "onboarding": {
+    "title": "Configuração inicial",
+    "stepsLabel": "Etapas da configuração",
+    "skip": "Fazer depois",
+    "saveAndContinue": "Salvar e continuar",
+    "stepOf": "Etapa {current} de {total}",
+    "unavailableBody": "Esta etapa estará disponível em uma próxima atualização. Você não precisa fazer nada agora.",
+    "goToNext": "Ir para a próxima etapa",
+    "goToDashboard": "Ir para o início",
+    "statusTitle": "Configuração do seu espaço",
+    "statusProgress": "{done} de {total} etapas disponíveis concluídas.",
+    "continue": "Continuar configuração",
+    "availableDone": "Você concluiu todas as etapas disponíveis por enquanto. As próximas aparecem conforme os recursos forem lançados.",
+    "state": {
+      "completed": "Concluída",
+      "skipped": "Para depois",
+      "pending": "Pendente",
+      "unavailable": "Em breve"
+    },
+    "steps": {
+      "personal_info": {
+        "title": "Seus dados",
+        "description": "Seu nome e o idioma do sistema."
+      },
+      "business_info": {
+        "title": "Seu negócio",
+        "description": "O nome e uma breve descrição do seu espaço."
+      },
+      "regional_settings": {
+        "title": "País, idioma, moeda e fuso",
+        "description": "Usados em preços, horários e mensagens."
+      },
+      "services": {
+        "title": "Serviços e preços",
+        "description": "Seu catálogo de serviços e adicionais."
+      },
+      "working_hours": {
+        "title": "Horário de atendimento",
+        "description": "Os dias e horários em que você atende."
+      },
+      "appointment_rules": {
+        "title": "Regras de agendamento",
+        "description": "Antecedência, confirmação e políticas de cancelamento."
+      },
+      "ai_assistant": {
+        "title": "Assistente de IA",
+        "description": "Tom de voz e o que a IA pode fazer sozinha."
+      },
+      "channels": {
+        "title": "Canais de mensagem",
+        "description": "WhatsApp, Instagram e LINE. Nenhum é obrigatório."
+      },
+      "automations": {
+        "title": "Automações",
+        "description": "Lembretes e mensagens automáticas."
+      },
+      "subscription": {
+        "title": "Assinatura",
+        "description": "Escolha do plano."
+      },
+      "test_conversation": {
+        "title": "Conversa de teste",
+        "description": "Teste a assistente antes de ativar."
+      },
+      "activation": {
+        "title": "Ativação",
+        "description": "Colocar o atendimento no ar."
+      }
+    }
+  },
+  "account": {
+    "profileTitle": "Seu perfil",
+    "uiLanguage": "Idioma do sistema",
+    "uiLanguageHint": "Só para você. Não muda o idioma das suas clientes.",
+    "deleteTitle": "Excluir conta",
+    "deleteBody": "Ao pedir a exclusão, seu espaço fica só para leitura por 30 dias. Depois disso, a conta e os dados são apagados definitivamente. Você pode cancelar durante esse prazo.",
+    "deleteButton": "Excluir minha conta",
+    "deleteDialogTitle": "Excluir sua conta?",
+    "deleteDialogBody": "Para confirmar, digite o e-mail da sua conta. Você terá 30 dias para cancelar.",
+    "confirmEmailLabel": "Seu e-mail",
+    "deleteConfirm": "Pedir exclusão",
+    "pendingBody": "Exclusão agendada para {date}. Até lá, seu espaço fica só para leitura.",
+    "cancelDeletion": "Cancelar exclusão",
+    "deleteLegalNote": "Alguns registros podem ser mantidos se a lei exigir (em análise jurídica).",
+    "bannerBody": "Sua conta será excluída em {date}.",
+    "bannerLink": "Cancelar exclusão"
+  },
+  "settings": {
+    "back": "Configurações",
+    "business": {
+      "title": "Negócio",
+      "description": "Nome, endereço, país, moeda e fuso horário.",
+      "profileTitle": "Dados do negócio",
+      "regionalTitle": "Região",
+      "regionalDescription": "País, idioma das clientes, moeda e fuso horário."
+    },
+    "availability": {
+      "title": "Horário de atendimento",
+      "description": "Seus dias e horários de trabalho."
+    },
+    "policies": {
+      "title": "Regras de agendamento",
+      "description": "Antecedência, confirmação, cancelamento e remarcação."
+    },
+    "account": {
+      "title": "Conta",
+      "description": "Seu perfil, idioma e exclusão da conta."
+    }
   }
 }

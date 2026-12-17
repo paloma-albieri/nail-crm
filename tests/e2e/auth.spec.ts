@@ -11,7 +11,6 @@ const copy = {
     logout: "Sair",
     forgot: "Enviar link",
     reset: "Salvar nova senha",
-    greeting: /Olá, Ana/,
     terms: /Li e aceito/,
     name: "Seu nome",
     email: "E-mail",
@@ -26,7 +25,6 @@ const copy = {
     logout: "ログアウト",
     forgot: "リンクを送信",
     reset: "パスワードを保存",
-    greeting: /こんにちは、Anaさん/,
     terms: /同意します/,
     name: "お名前",
     email: "メールアドレス",
@@ -62,8 +60,8 @@ for (const locale of ["pt-BR", "ja-JP"] as const) {
     // Confirm via e-mail link
     const confirmLink = await waitForAuthLink(email, { type: "email" });
     await page.goto(confirmLink);
-    await expect(page).toHaveURL(new RegExp(`/${locale}/app/dashboard`));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(c.greeting);
+    // A new professional has no workspace yet: the app starts onboarding at step 1.
+    await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/personal-info$`));
 
     // Logout
     await page.getByRole("button", { name: c.logout }).first().click();
@@ -80,8 +78,7 @@ for (const locale of ["pt-BR", "ja-JP"] as const) {
     // Login (returns to the protected page requested before)
     await page.getByLabel(c.password, { exact: true }).fill(PASSWORD);
     await page.getByRole("button", { name: c.login, exact: true }).click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/app/dashboard`));
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(c.greeting);
+    await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/personal-info$`));
 
     // Password reset
     await page.getByRole("button", { name: c.logout }).first().click();
@@ -94,7 +91,7 @@ for (const locale of ["pt-BR", "ja-JP"] as const) {
     await expect(page).toHaveURL(new RegExp(`/${locale}/reset-password`));
     await page.getByLabel(c.newPassword).fill("newmanicure2027");
     await page.getByRole("button", { name: c.reset }).click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/app/dashboard\\?passwordUpdated=1`));
+    await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/personal-info$`));
   });
 }
 

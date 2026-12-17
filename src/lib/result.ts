@@ -10,6 +10,9 @@ export type ErrorCode =
   | "EMAIL_NOT_CONFIRMED"
   | "WEAK_PASSWORD"
   | "SESSION_REQUIRED"
+  | "WORKSPACE_LIMIT"
+  | "WORKSPACE_READ_ONLY"
+  | "OVERLAPPING_HOURS"
   | "INTERNAL";
 
 export type ActionError = {
