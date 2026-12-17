@@ -1,6 +1,10 @@
 # LINE Messaging API — Setup
 
-Validated against LINE Developers docs on 2026-12-17; re-validate at Phase 5.
+Validated against LINE Developers docs on 2026-12-17 (re-checked at Phase 5 start).
+
+**Implemented (Phase 5):** the professional pastes the **Channel secret** and a **long-lived channel access token**;
+Nail CRM checks the token with `GET /v2/bot/info` (its `userId` is the webhook `destination`), stores both encrypted
+and shows the webhook URL. Pushes use `X-Line-Retry-Key` (idempotent retries). Stateless tokens remain a later option.
 
 ## Model (MVP)
 Each professional owns a **LINE Official Account** and enables the **Messaging API** channel in LINE Developers.

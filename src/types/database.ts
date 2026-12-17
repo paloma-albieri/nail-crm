@@ -187,6 +187,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"channel_connections": {
+                  Row: {
+                    "channel": Database["public"]['Enums']["channel_type"],"connected_by": string | null,"created_at": string,"credentials_ciphertext": string | null,"credentials_key_id": string | null,"display_handle": string | null,"external_account_id": string,"id": string,"last_error": string | null,"last_health_check_at": string | null,"monthly_quota": number | null,"quota_used": number | null,"scopes": (string)[],"status": Database["public"]['Enums']["connection_status"],"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel": Database["public"]['Enums']["channel_type"],"connected_by"?: string | null,"created_at"?: string,"credentials_ciphertext"?: string | null,"credentials_key_id"?: string | null,"display_handle"?: string | null,"external_account_id": string,"id"?: string,"last_error"?: string | null,"last_health_check_at"?: string | null,"monthly_quota"?: number | null,"quota_used"?: number | null,"scopes"?: (string)[],"status"?: Database["public"]['Enums']["connection_status"],"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "channel"?: Database["public"]['Enums']["channel_type"],"connected_by"?: string | null,"created_at"?: string,"credentials_ciphertext"?: string | null,"credentials_key_id"?: string | null,"display_handle"?: string | null,"external_account_id"?: string,"id"?: string,"last_error"?: string | null,"last_health_check_at"?: string | null,"monthly_quota"?: number | null,"quota_used"?: number | null,"scopes"?: (string)[],"status"?: Database["public"]['Enums']["connection_status"],"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "channel_connections_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"client_duplicate_dismissals": {
                   Row: {
                     "client_a": string,"client_b": string,"created_at": string,"dismissed_by": string | null,"workspace_id": string
@@ -236,6 +256,12 @@ isOneToOne: false
       columns: ["workspace_id","client_id"]
 isOneToOne: false
       referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "client_identities_connection_fk"
+      columns: ["workspace_id","channel_connection_id"]
+isOneToOne: false
+      referencedRelation: "channel_connections"
       referencedColumns: ["workspace_id","id"]
     },{
       foreignKeyName: "client_identities_workspace_id_fkey"
@@ -381,6 +407,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"conversations": {
+                  Row: {
+                    "channel": Database["public"]['Enums']["channel_type"],"channel_connection_id": string,"client_id": string,"client_identity_id": string,"control_mode": Database["public"]['Enums']["control_mode"],"created_at": string,"id": string,"last_inbound_at": string | null,"last_message_at": string | null,"last_message_preview": string | null,"service_window_expires_at": string | null,"status": Database["public"]['Enums']["conversation_status"],"taken_over_at": string | null,"taken_over_by": string | null,"unread_count": number,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "channel": Database["public"]['Enums']["channel_type"],"channel_connection_id": string,"client_id": string,"client_identity_id": string,"control_mode"?: Database["public"]['Enums']["control_mode"],"created_at"?: string,"id"?: string,"last_inbound_at"?: string | null,"last_message_at"?: string | null,"last_message_preview"?: string | null,"service_window_expires_at"?: string | null,"status"?: Database["public"]['Enums']["conversation_status"],"taken_over_at"?: string | null,"taken_over_by"?: string | null,"unread_count"?: number,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "channel"?: Database["public"]['Enums']["channel_type"],"channel_connection_id"?: string,"client_id"?: string,"client_identity_id"?: string,"control_mode"?: Database["public"]['Enums']["control_mode"],"created_at"?: string,"id"?: string,"last_inbound_at"?: string | null,"last_message_at"?: string | null,"last_message_preview"?: string | null,"service_window_expires_at"?: string | null,"status"?: Database["public"]['Enums']["conversation_status"],"taken_over_at"?: string | null,"taken_over_by"?: string | null,"unread_count"?: number,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "conversations_client_fk"
+      columns: ["workspace_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "conversations_connection_fk"
+      columns: ["workspace_id","channel_connection_id"]
+isOneToOne: false
+      referencedRelation: "channel_connections"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "conversations_identity_fk"
+      columns: ["client_identity_id"]
+isOneToOne: false
+      referencedRelation: "client_identities"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "conversations_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"domain_events": {
                   Row: {
                     "aggregate_id": string,"aggregate_type": string,"id": string,"occurred_at": string,"payload": NonNullable<Json>,"processed_at": string | null,"type": string,"workspace_id": string
@@ -435,6 +499,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"messages": {
+                  Row: {
+                    "author_type": Database["public"]['Enums']["message_author"],"author_user_id": string | null,"body": string | null,"channel_connection_id": string,"content_type": Database["public"]['Enums']["message_content_type"],"conversation_id": string,"created_at": string,"delivered_at": string | null,"delivery_status": Database["public"]['Enums']["delivery_status"] | null,"direction": Database["public"]['Enums']["message_direction"],"error_code": string | null,"id": string,"idempotency_key": string | null,"media": Json | null,"provider_message_id": string | null,"read_at": string | null,"sent_at": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "author_type": Database["public"]['Enums']["message_author"],"author_user_id"?: string | null,"body"?: string | null,"channel_connection_id": string,"content_type"?: Database["public"]['Enums']["message_content_type"],"conversation_id": string,"created_at"?: string,"delivered_at"?: string | null,"delivery_status"?: Database["public"]['Enums']["delivery_status"] | null,"direction": Database["public"]['Enums']["message_direction"],"error_code"?: string | null,"id"?: string,"idempotency_key"?: string | null,"media"?: Json | null,"provider_message_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "author_type"?: Database["public"]['Enums']["message_author"],"author_user_id"?: string | null,"body"?: string | null,"channel_connection_id"?: string,"content_type"?: Database["public"]['Enums']["message_content_type"],"conversation_id"?: string,"created_at"?: string,"delivered_at"?: string | null,"delivery_status"?: Database["public"]['Enums']["delivery_status"] | null,"direction"?: Database["public"]['Enums']["message_direction"],"error_code"?: string | null,"id"?: string,"idempotency_key"?: string | null,"media"?: Json | null,"provider_message_id"?: string | null,"read_at"?: string | null,"sent_at"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "messages_conversation_fk"
+      columns: ["workspace_id","conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "messages_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"onboarding_progress": {
                   Row: {
                     "completed_at": string | null,"completed_steps": (Database["public"]['Enums']["onboarding_step"])[],"created_at": string,"current_step": Database["public"]['Enums']["onboarding_step"],"skipped_steps": (Database["public"]['Enums']["onboarding_step"])[],"step_data": NonNullable<Json>,"updated_at": string,"workspace_id": string
@@ -451,6 +541,44 @@ isOneToOne: false
       foreignKeyName: "onboarding_progress_workspace_id_fkey"
       columns: ["workspace_id"]
 isOneToOne: true
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"outbound_message_jobs": {
+                  Row: {
+                    "attempts": number,"channel_connection_id": string,"conversation_id": string,"created_at": string,"id": string,"idempotency_key": string,"last_error": string | null,"locked_by": string | null,"locked_until": string | null,"max_attempts": number,"message_id": string,"run_after": string,"status": Database["public"]['Enums']["job_status"],"updated_at": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"channel_connection_id": string,"conversation_id": string,"created_at"?: string,"id"?: string,"idempotency_key": string,"last_error"?: string | null,"locked_by"?: string | null,"locked_until"?: string | null,"max_attempts"?: number,"message_id": string,"run_after"?: string,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"workspace_id": string
+                  }
+                  Update: {
+                    "attempts"?: number,"channel_connection_id"?: string,"conversation_id"?: string,"created_at"?: string,"id"?: string,"idempotency_key"?: string,"last_error"?: string | null,"locked_by"?: string | null,"locked_until"?: string | null,"max_attempts"?: number,"message_id"?: string,"run_after"?: string,"status"?: Database["public"]['Enums']["job_status"],"updated_at"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "outbound_jobs_conversation_fk"
+      columns: ["workspace_id","conversation_id"]
+isOneToOne: false
+      referencedRelation: "conversations"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "outbound_message_jobs_channel_connection_id_fkey"
+      columns: ["channel_connection_id"]
+isOneToOne: false
+      referencedRelation: "channel_connections"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "outbound_message_jobs_message_id_fkey"
+      columns: ["message_id"]
+isOneToOne: false
+      referencedRelation: "messages"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "outbound_message_jobs_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
       referencedRelation: "workspaces"
       referencedColumns: ["id"]
     }
@@ -555,6 +683,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"webhook_events": {
+                  Row: {
+                    "attempts": number,"channel_connection_id": string | null,"external_event_id": string,"id": string,"last_error": string | null,"locked_until": string | null,"payload": NonNullable<Json>,"processed_at": string | null,"processing_status": Database["public"]['Enums']["webhook_processing_status"],"provider": Database["public"]['Enums']["channel_type"],"received_at": string,"run_after": string,"signature_valid": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attempts"?: number,"channel_connection_id"?: string | null,"external_event_id": string,"id"?: string,"last_error"?: string | null,"locked_until"?: string | null,"payload": NonNullable<Json>,"processed_at"?: string | null,"processing_status"?: Database["public"]['Enums']["webhook_processing_status"],"provider": Database["public"]['Enums']["channel_type"],"received_at"?: string,"run_after"?: string,"signature_valid": boolean
+                  }
+                  Update: {
+                    "attempts"?: number,"channel_connection_id"?: string | null,"external_event_id"?: string,"id"?: string,"last_error"?: string | null,"locked_until"?: string | null,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"processing_status"?: Database["public"]['Enums']["webhook_processing_status"],"provider"?: Database["public"]['Enums']["channel_type"],"received_at"?: string,"run_after"?: string,"signature_valid"?: boolean
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "webhook_events_channel_connection_id_fkey"
+      columns: ["channel_connection_id"]
+isOneToOne: false
+      referencedRelation: "channel_connections"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"workspace_members": {
                   Row: {
                     "created_at": string,"role": Database["public"]['Enums']["member_role"],"user_id": string,"workspace_id": string
@@ -655,6 +803,12 @@ isOneToOne: false
 "_fail":
 { Args: { "p_hint": string,"p_message"?: string }; Returns: undefined
                            },
+"_retry_delay":
+{ Args: { "p_attempt": number }; Returns: string
+                           },
+"_service_window":
+{ Args: { "p_channel": Database["public"]['Enums']["channel_type"] }; Returns: string
+                           },
 "appointment_transition_allowed":
 { Args: { "p_from": Database["public"]['Enums']["appointment_status"],"p_to": Database["public"]['Enums']["appointment_status"] }; Returns: boolean
                            },
@@ -749,6 +903,52 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"claim_outbound_jobs":
+{ Args: { "p_limit"?: number,"p_worker": string }; Returns: {
+              "attempts": number,
+"channel_connection_id": string,
+"conversation_id": string,
+"created_at": string,
+"id": string,
+"idempotency_key": string,
+"last_error": string | null,
+"locked_by": string | null,
+"locked_until": string | null,
+"max_attempts": number,
+"message_id": string,
+"run_after": string,
+"status": Database["public"]['Enums']["job_status"],
+"updated_at": string,
+"workspace_id": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "outbound_message_jobs"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"claim_webhook_events":
+{ Args: { "p_limit"?: number }; Returns: {
+              "attempts": number,
+"channel_connection_id": string | null,
+"external_event_id": string,
+"id": string,
+"last_error": string | null,
+"locked_until": string | null,
+"payload": NonNullable<Json>,
+"processed_at": string | null,
+"processing_status": Database["public"]['Enums']["webhook_processing_status"],
+"provider": Database["public"]['Enums']["channel_type"],
+"received_at": string,
+"run_after": string,
+"signature_valid": boolean
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "webhook_events"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
 "client_operational_rules":
 { Args: { "p_client_id": string,"p_workspace_id": string }; Returns: Json[]
                            },
@@ -769,6 +969,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"complete_outbound_job":
+{ Args: { "p_job_id": string,"p_provider_message_id": string }; Returns: undefined
+                           },
 "create_calendar_block":
 { Args: { "p_end_at": string,"p_kind": Database["public"]['Enums']["block_kind"],"p_reason"?: string,"p_start_at": string,"p_workspace_id": string }; Returns: {
               "created_at": string,
@@ -787,6 +990,9 @@ isOneToOne: false
 "create_workspace":
 { Args: { "p_country_code": string,"p_currency": string,"p_description"?: string,"p_locale": string,"p_name": string,"p_timezone": string }; Returns: string
                            },
+"disconnect_channel":
+{ Args: { "p_connection_id": string }; Returns: undefined
+                           },
 "erase_client":
 { Args: { "p_client_id": string }; Returns: undefined
                            },
@@ -796,16 +1002,25 @@ isOneToOne: false
 "export_client_data":
 { Args: { "p_client_id": string }; Returns: Json
                            },
+"fail_outbound_job":
+{ Args: { "p_error_code": string,"p_job_id": string,"p_retryable": boolean }; Returns: Database["public"]['Enums']["job_status"]
+                           },
 "find_client_duplicates":
 { Args: { "p_workspace_id": string }; Returns: {
               "client_a": string,"client_b": string,"reason": string,"score": number
             }[]
+                           },
+"finish_webhook_event":
+{ Args: { "p_error"?: string,"p_id": string,"p_ok": boolean }; Returns: undefined
                            },
 "has_consent":
 { Args: { "p_client_id": string,"p_purpose": Database["public"]['Enums']["consent_purpose"],"p_workspace_id": string }; Returns: boolean
                            },
 "has_workspace_role":
 { Args: { "required": Database["public"]['Enums']["member_role"],"ws": string }; Returns: boolean
+                           },
+"ingest_inbound_message":
+{ Args: { "p_body": string,"p_connection_id": string,"p_content_type": Database["public"]['Enums']["message_content_type"],"p_external_user_id": string,"p_media"?: Json,"p_profile_name": string,"p_provider_message_id": string,"p_sent_at": string }; Returns: string
                            },
 "is_localized_text":
 { Args: { "max_len": number,"value": Json }; Returns: boolean
@@ -818,6 +1033,9 @@ isOneToOne: false
                            },
 "is_workspace_member":
 { Args: { "ws": string }; Returns: boolean
+                           },
+"mark_conversation_read":
+{ Args: { "p_conversation_id": string }; Returns: undefined
                            },
 "merge_clients":
 { Args: { "p_source_client_id": string,"p_target_client_id": string }; Returns: {
@@ -843,6 +1061,9 @@ isOneToOne: false
 "purge_due_account_deletions":
 { Args: Record<PropertyKey, never>; Returns: number
                            },
+"purge_old_webhook_events":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "record_consent":
 { Args: { "p_client_id": string,"p_granted": boolean,"p_note"?: string,"p_purpose": Database["public"]['Enums']["consent_purpose"] }; Returns: {
               "client_id": string,
@@ -861,6 +1082,9 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"record_delivery_status":
+{ Args: { "p_connection_id": string,"p_error_code"?: string,"p_provider_message_id": string,"p_status": Database["public"]['Enums']["delivery_status"] }; Returns: boolean
+                           },
 "request_account_deletion":
 { Args: Record<PropertyKey, never>; Returns: {
               "cancelled_at": string | null,
@@ -1001,8 +1225,38 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"send_manual_message":
+{ Args: { "p_body": string,"p_conversation_id": string,"p_idempotency_key": string }; Returns: {
+              "author_type": Database["public"]['Enums']["message_author"],
+"author_user_id": string | null,
+"body": string | null,
+"channel_connection_id": string,
+"content_type": Database["public"]['Enums']["message_content_type"],
+"conversation_id": string,
+"created_at": string,
+"delivered_at": string | null,
+"delivery_status": Database["public"]['Enums']["delivery_status"] | null,
+"direction": Database["public"]['Enums']["message_direction"],
+"error_code": string | null,
+"id": string,
+"idempotency_key": string | null,
+"media": Json | null,
+"provider_message_id": string | null,
+"read_at": string | null,
+"sent_at": string | null,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "messages"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "set_availability_rules":
 { Args: { "p_rules": Json,"p_workspace_id": string }; Returns: number
+                           },
+"set_conversation_status":
+{ Args: { "p_conversation_id": string,"p_status": Database["public"]['Enums']["conversation_status"] }; Returns: undefined
                            },
 "transition_appointment":
 { Args: { "p_appointment_id": string,"p_expected_version": number,"p_reason"?: string,"p_to": Database["public"]['Enums']["appointment_status"] }; Returns: {
@@ -1043,7 +1297,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "appointment_source": "professional"|"ai"|"client_link"|"import","appointment_status": "requested"|"pending_approval"|"confirmed"|"completed"|"cancelled"|"no_show"|"rejected"|"expired","attendance_status": "not_requested"|"requested"|"confirmed"|"declined"|"no_response","audit_actor_type": "user"|"platform_admin"|"system"|"ai","block_kind": "holiday"|"day_off"|"break"|"manual","channel_type": "whatsapp"|"instagram"|"line"|"sandbox","consent_purpose": "messaging_transactional"|"messaging_marketing"|"ai_processing"|"photo_storage"|"sensitive_data"|"cross_border_transfer","consent_source": "channel"|"form"|"professional_attested","identity_verification": "unverified"|"channel_verified"|"professional_verified","item_type": "service"|"addon","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","memory_approval_status": "pending"|"approved"|"rejected"|"archived","memory_category": "aesthetic_preference"|"color_preference"|"shape_preference"|"service_preference"|"schedule_preference"|"communication_preference"|"product_restriction"|"operational_instruction"|"commercial_preference"|"personal_preference"|"administrative_note"|"other","memory_source": "professional"|"client"|"ai_suggestion"|"appointment_history","memory_visibility": "personalization"|"operational"|"private"|"restricted","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","status_actor": "professional"|"ai"|"system"|"client","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
+            "appointment_source": "professional"|"ai"|"client_link"|"import","appointment_status": "requested"|"pending_approval"|"confirmed"|"completed"|"cancelled"|"no_show"|"rejected"|"expired","attendance_status": "not_requested"|"requested"|"confirmed"|"declined"|"no_response","audit_actor_type": "user"|"platform_admin"|"system"|"ai","block_kind": "holiday"|"day_off"|"break"|"manual","channel_type": "whatsapp"|"instagram"|"line"|"sandbox","connection_status": "pending"|"connected"|"degraded"|"disconnected"|"revoked","consent_purpose": "messaging_transactional"|"messaging_marketing"|"ai_processing"|"photo_storage"|"sensitive_data"|"cross_border_transfer","consent_source": "channel"|"form"|"professional_attested","control_mode": "ai"|"human"|"paused","conversation_status": "open"|"waiting_for_customer"|"waiting_for_professional"|"resolved"|"archived","delivery_status": "queued"|"sent"|"delivered"|"read"|"failed","identity_verification": "unverified"|"channel_verified"|"professional_verified","item_type": "service"|"addon","job_status": "scheduled"|"running"|"succeeded"|"failed"|"dead_letter"|"cancelled","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","memory_approval_status": "pending"|"approved"|"rejected"|"archived","memory_category": "aesthetic_preference"|"color_preference"|"shape_preference"|"service_preference"|"schedule_preference"|"communication_preference"|"product_restriction"|"operational_instruction"|"commercial_preference"|"personal_preference"|"administrative_note"|"other","memory_source": "professional"|"client"|"ai_suggestion"|"appointment_history","memory_visibility": "personalization"|"operational"|"private"|"restricted","message_author": "client"|"professional"|"ai"|"system","message_content_type": "text"|"image"|"template"|"system"|"unsupported","message_direction": "inbound"|"outbound","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","status_actor": "professional"|"ai"|"system"|"client","webhook_processing_status": "received"|"processing"|"processed"|"failed"|"dead_letter"|"ignored","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1163,7 +1417,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "appointment_source": ["professional", "ai", "client_link", "import"],"appointment_status": ["requested", "pending_approval", "confirmed", "completed", "cancelled", "no_show", "rejected", "expired"],"attendance_status": ["not_requested", "requested", "confirmed", "declined", "no_response"],"audit_actor_type": ["user", "platform_admin", "system", "ai"],"block_kind": ["holiday", "day_off", "break", "manual"],"channel_type": ["whatsapp", "instagram", "line", "sandbox"],"consent_purpose": ["messaging_transactional", "messaging_marketing", "ai_processing", "photo_storage", "sensitive_data", "cross_border_transfer"],"consent_source": ["channel", "form", "professional_attested"],"identity_verification": ["unverified", "channel_verified", "professional_verified"],"item_type": ["service", "addon"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"memory_approval_status": ["pending", "approved", "rejected", "archived"],"memory_category": ["aesthetic_preference", "color_preference", "shape_preference", "service_preference", "schedule_preference", "communication_preference", "product_restriction", "operational_instruction", "commercial_preference", "personal_preference", "administrative_note", "other"],"memory_source": ["professional", "client", "ai_suggestion", "appointment_history"],"memory_visibility": ["personalization", "operational", "private", "restricted"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"status_actor": ["professional", "ai", "system", "client"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
+            "appointment_source": ["professional", "ai", "client_link", "import"],"appointment_status": ["requested", "pending_approval", "confirmed", "completed", "cancelled", "no_show", "rejected", "expired"],"attendance_status": ["not_requested", "requested", "confirmed", "declined", "no_response"],"audit_actor_type": ["user", "platform_admin", "system", "ai"],"block_kind": ["holiday", "day_off", "break", "manual"],"channel_type": ["whatsapp", "instagram", "line", "sandbox"],"connection_status": ["pending", "connected", "degraded", "disconnected", "revoked"],"consent_purpose": ["messaging_transactional", "messaging_marketing", "ai_processing", "photo_storage", "sensitive_data", "cross_border_transfer"],"consent_source": ["channel", "form", "professional_attested"],"control_mode": ["ai", "human", "paused"],"conversation_status": ["open", "waiting_for_customer", "waiting_for_professional", "resolved", "archived"],"delivery_status": ["queued", "sent", "delivered", "read", "failed"],"identity_verification": ["unverified", "channel_verified", "professional_verified"],"item_type": ["service", "addon"],"job_status": ["scheduled", "running", "succeeded", "failed", "dead_letter", "cancelled"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"memory_approval_status": ["pending", "approved", "rejected", "archived"],"memory_category": ["aesthetic_preference", "color_preference", "shape_preference", "service_preference", "schedule_preference", "communication_preference", "product_restriction", "operational_instruction", "commercial_preference", "personal_preference", "administrative_note", "other"],"memory_source": ["professional", "client", "ai_suggestion", "appointment_history"],"memory_visibility": ["personalization", "operational", "private", "restricted"],"message_author": ["client", "professional", "ai", "system"],"message_content_type": ["text", "image", "template", "system", "unsupported"],"message_direction": ["inbound", "outbound"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"status_actor": ["professional", "ai", "system", "client"],"webhook_processing_status": ["received", "processing", "processed", "failed", "dead_letter", "ignored"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
           }
         }
 } as const

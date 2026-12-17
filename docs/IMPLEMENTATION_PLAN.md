@@ -64,7 +64,7 @@ Entry: Phase 3. Scope: clients, identities (manual), duplicates + merge/revert, 
 rules (+ scheduling integration), media (private bucket), consent records, client export/deletion. Tests: T-SCH-05,
 T-MEM-01/02 (context builder implemented here with sandbox consumer), T-PRIV-01.
 
-## Phase 5 — Omnichannel
+## Phase 5 — Omnichannel — implemented sandbox-first 2026-12-17 (live providers blocked on accounts), see PROGRESS.md
 Entry: Phase 4 + Meta/LINE test apps available (else sandbox-only with real adapters behind contract tests).
 Scope: webhook ingestion, workers/job tables, adapters (LINE → WhatsApp → Instagram), identity resolution,
 conversations/messages, unified inbox (realtime), manual messaging, takeover, policy engine, connection management,

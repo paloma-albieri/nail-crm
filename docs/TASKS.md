@@ -375,3 +375,52 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   status: todo
   dependencies: ["Supabase Storage in the local stack and CI", "legal review of photos with faces (PRIVACY ⚖ 9)"]
 ```
+
+## Phase 5 — Omnichannel (2026-12-17)
+
+```yaml
+- id: P5-01
+  title: channel_connections with encrypted credentials (ADR-0008), one account per workspace, disconnect RPC
+  status: completed
+  test_evidence: ["pgTAP 05 (credentials column not readable, uniqueness, B cannot disconnect A); unit crypto tamper tests"]
+- id: P5-02
+  title: conversations + messages + ingest_inbound_message (identity resolution, dedupe, window)
+  status: completed
+  test_evidence: ["pgTAP 05 (dedupe, never auto-merge, WA phone duplicate suggestion, LINE no window)"]
+- id: P5-03
+  title: webhook_events + outbound_message_jobs, SKIP LOCKED claims, backoff and dead-letter
+  status: completed
+  test_evidence: ["pgTAP 05 (claim once, retry, complete, monotonic receipts); integration dead-letter"]
+- id: P5-04
+  title: Adapters LINE / WhatsApp / Instagram + signature verification + normalisers (contract fixtures)
+  status: completed
+  test_evidence: ["unit messaging.test.ts (signatures, multi-entry webhooks, echoes, 429/5xx retryable, LINE retry key)"]
+- id: P5-05
+  title: Messaging Policy Engine (reply now; proactive purposes ready for Phase 7)
+  status: completed
+  test_evidence: ["unit policy matrix; DB re-check WINDOW_CLOSED"]
+- id: P5-06
+  title: Webhook routes + worker endpoint + credentials encryption + LINE connect
+  status: completed
+  test_evidence: ["integration signed LINE webhook end-to-end with fake push; Meta signature 200/401"]
+- id: P5-07
+  title: Unified inbox, conversation view, channel settings, sandbox simulator (pt-BR + ja-JP)
+  status: completed
+  test_evidence: ["E2E inbox.spec (both locales, desktop + mobile, axe)"]
+- id: P5-08
+  title: Live provider validation (LINE test channel, Meta test app) and contract fixtures from real payloads
+  status: blocked
+  dependencies: ["Paloma creates LINE Official Account + Messaging API channel", "Meta Business verification + test app"]
+- id: P5-09
+  title: WhatsApp Embedded Signup + Instagram Login connect flows
+  status: blocked
+  dependencies: ["Meta Tech Provider + App Review (D-06)"]
+- id: P5-10
+  title: Schedule /api/workers/run every minute (pg_cron + pg_net or host cron) and purge webhook events
+  status: todo
+  dependencies: ["staging environment"]
+- id: P5-11
+  title: Supabase Realtime for the inbox (replace polling), media download for images
+  status: todo
+```
+

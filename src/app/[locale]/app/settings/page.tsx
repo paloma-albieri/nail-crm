@@ -1,4 +1,4 @@
-import { Building2, CalendarClock, ChevronRight, ScrollText, UserRound } from "lucide-react";
+import { Building2, CalendarClock, ChevronRight, MessagesSquare, ScrollText, UserRound } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -14,6 +14,7 @@ const SECTIONS = [
   { key: "business", href: "/app/settings/business", icon: Building2 },
   { key: "availability", href: "/app/settings/availability", icon: CalendarClock },
   { key: "policies", href: "/app/settings/policies", icon: ScrollText },
+  { key: "channels", href: "/app/settings/channels", icon: MessagesSquare },
   { key: "account", href: "/app/settings/account", icon: UserRound },
 ] as const;
 

@@ -109,7 +109,8 @@
     "pickService": "Escolha pelo menos um serviço.",
     "pickClient": "Escolha a cliente.",
     "pickTime": "Escolha um horário.",
-    "identityTaken": "Este contato já está ligado a outra cliente."
+    "identityTaken": "Este contato já está ligado a outra cliente.",
+    "lineToken": "O token de acesso não foi aceito pelo LINE."
   },
   "errors": {
     "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
@@ -139,7 +140,16 @@
     "CURRENCY_LOCKED": "A moeda não pode mudar depois que há serviços cadastrados.",
     "CONSENT_REQUIRED": "É preciso registrar o consentimento da cliente antes de guardar esta informação.",
     "MERGE_NOT_REVERTIBLE": "Esta mesclagem não pode mais ser desfeita (passaram 30 dias ou já foi desfeita).",
-    "CLIENT_HAS_UPCOMING": "A cliente tem agendamentos futuros. Cancele-os antes de excluir os dados."
+    "CLIENT_HAS_UPCOMING": "A cliente tem agendamentos futuros. Cancele-os antes de excluir os dados.",
+    "CHANNEL_NOT_CONNECTED": "Este canal não está conectado.",
+    "WINDOW_CLOSED": "A janela de 24 horas para responder fechou. A cliente precisa escrever de novo.",
+    "OPTED_OUT": "A cliente pediu para não receber mensagens por este canal.",
+    "QUOTA_EXCEEDED": "A cota mensal de mensagens do LINE acabou.",
+    "TEMPLATE_REQUIRED": "Fora da janela, só é possível enviar modelos aprovados pelo WhatsApp.",
+    "NO_PROACTIVE_ON_CHANNEL": "O Instagram não permite iniciar conversas.",
+    "ACCOUNT_IN_USE": "Esta conta já está conectada a outro espaço de trabalho.",
+    "PROVIDER_REJECTED": "O provedor recusou a conexão. Confira os dados e tente de novo.",
+    "SANDBOX_DISABLED": "O canal de teste não está disponível neste ambiente."
   },
   "dashboard": {
     "greeting": "Olá, {name}!",
@@ -313,6 +323,10 @@
     "account": {
       "title": "Conta",
       "description": "Seu perfil, idioma e exclusão da conta."
+    },
+    "channels": {
+      "title": "Canais",
+      "description": "Conecte o seu WhatsApp, Instagram e LINE."
     }
   },
   "services": {
@@ -641,5 +655,100 @@
     "reveal": "Mostrar informação restrita",
     "revealAudited": "Cada visualização fica registrada.",
     "hide": "Ocultar"
+  },
+  "channels": {
+    "status": {
+      "pending": "Pendente",
+      "connected": "Conectado",
+      "degraded": "Com problemas",
+      "disconnected": "Desconectado",
+      "revoked": "Acesso revogado",
+      "notConnected": "Não conectado",
+      "awaitingApproval": "Aguardando aprovação da Meta"
+    },
+    "descriptions": {
+      "whatsapp": "Use o seu próprio número de WhatsApp Business. Fora da janela de 24 horas, só modelos aprovados.",
+      "instagram": "Mensagens diretas da sua conta profissional. Só é possível responder até 24 horas depois da última mensagem da cliente.",
+      "line": "Sua Conta Oficial do LINE. Mensagens enviadas contam na cota mensal do seu plano LINE.",
+      "sandbox": "Canal de teste: simula clientes sem enviar nada para ninguém."
+    },
+    "metaPending": "A conexão fica disponível quando o app da Nail CRM for aprovado pela Meta.",
+    "disconnect": "Desconectar",
+    "disconnectTitle": "Desconectar este canal?",
+    "disconnectDescription": "As credenciais são apagadas e novas mensagens deixam de chegar. O histórico continua salvo.",
+    "webhookUrl": "URL do webhook (cole no LINE Developers)",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "quota": "{used} de {total} mensagens usadas neste mês",
+    "line": {
+      "hint": "No LINE Developers, abra o canal Messaging API e copie o Channel secret e um Channel access token (long-lived).",
+      "channelSecret": "Channel secret",
+      "channelAccessToken": "Channel access token",
+      "connect": "Conectar LINE"
+    },
+    "sandbox": {
+      "connect": "Ativar canal de teste"
+    }
+  },
+  "inbox": {
+    "description": "Todas as conversas do WhatsApp, Instagram e LINE em um só lugar.",
+    "manageChannels": "Canais",
+    "filters": "Filtrar conversas",
+    "filter": {
+      "active": "Em andamento",
+      "unread": "Não lidas",
+      "resolved": "Resolvidas"
+    },
+    "empty": "Nenhuma conversa aqui.",
+    "noChannelsTitle": "Nenhum canal conectado",
+    "noChannelsBody": "Conecte um canal em Configurações › Canais para receber mensagens.",
+    "unreadCount": "{count, plural, one {# nova} other {# novas}}",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "line": "LINE",
+      "sandbox": "Teste"
+    },
+    "messages": "Mensagens",
+    "noMessages": "Nenhuma mensagem ainda.",
+    "composerLabel": "Sua mensagem",
+    "composerPlaceholder": "Escreva uma resposta…",
+    "send": "Enviar",
+    "resolve": "Marcar como resolvida",
+    "reopen": "Reabrir",
+    "openClient": "Ver cliente",
+    "windowOpenUntil": "Pode responder até {time}.",
+    "windowClosedAt": "A janela de resposta fechou em {time}.",
+    "blocked": {
+      "CHANNEL_NOT_CONNECTED": "O canal desta conversa está desconectado.",
+      "OPTED_OUT": "A cliente pediu para não receber mensagens por este canal.",
+      "WINDOW_CLOSED": "A janela de 24 horas fechou. Você poderá responder quando a cliente escrever de novo.",
+      "NO_PROACTIVE_ON_CHANNEL": "Este canal não permite iniciar conversas.",
+      "TEMPLATE_REQUIRED": "Fora da janela, só modelos aprovados (chegam com as automações).",
+      "CONSENT_REQUIRED": "Falta o consentimento da cliente.",
+      "QUOTA_EXCEEDED": "A cota mensal do LINE acabou."
+    },
+    "contentTypes": {
+      "image": "📷 Imagem (visualização em breve)",
+      "system": "Mensagem do sistema",
+      "unsupported": "Tipo de mensagem ainda não suportado"
+    },
+    "delivery": {
+      "queued": "Na fila",
+      "sent": "Enviada",
+      "delivered": "Entregue",
+      "read": "Lida",
+      "failed": "Falhou"
+    },
+    "clientConversations": "Conversas",
+    "clientNoConversations": "Nenhuma conversa com esta cliente ainda.",
+    "sandbox": {
+      "title": "Simular cliente (teste)",
+      "hint": "Envia uma mensagem como se fosse uma cliente. Nada sai do sistema.",
+      "persona": "Cliente de teste",
+      "personaName": "Cliente Teste {n}",
+      "message": "Mensagem da cliente",
+      "send": "Simular mensagem"
+    }
   }
 }

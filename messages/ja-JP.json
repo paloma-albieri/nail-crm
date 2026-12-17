@@ -109,7 +109,8 @@
     "pickService": "メニューを1つ以上選んでください。",
     "pickClient": "お客様を選んでください。",
     "pickTime": "時間を選んでください。",
-    "identityTaken": "この連絡先はすでに別のお客様に紐づいています。"
+    "identityTaken": "この連絡先はすでに別のお客様に紐づいています。",
+    "lineToken": "このアクセストークンはLINEに受け付けられませんでした。"
   },
   "errors": {
     "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません。",
@@ -139,7 +140,16 @@
     "CURRENCY_LOCKED": "メニュー登録後は通貨を変更できません。",
     "CONSENT_REQUIRED": "この情報を保存する前に、お客様の同意を記録してください。",
     "MERGE_NOT_REVERTIBLE": "この統合は取り消せません（30日を過ぎたか、すでに取り消し済みです）。",
-    "CLIENT_HAS_UPCOMING": "今後の予約があります。削除する前に予約をキャンセルしてください。"
+    "CLIENT_HAS_UPCOMING": "今後の予約があります。削除する前に予約をキャンセルしてください。",
+    "CHANNEL_NOT_CONNECTED": "このチャネルは接続されていません。",
+    "WINDOW_CLOSED": "24時間の返信期間が終了しました。お客様からのメッセージをお待ちください。",
+    "OPTED_OUT": "お客様はこのチャネルでの受信を停止しています。",
+    "QUOTA_EXCEEDED": "LINEの今月のメッセージ上限に達しました。",
+    "TEMPLATE_REQUIRED": "期間外は、WhatsAppで承認されたテンプレートのみ送信できます。",
+    "NO_PROACTIVE_ON_CHANNEL": "Instagramではこちらから会話を始められません。",
+    "ACCOUNT_IN_USE": "このアカウントは別のワークスペースに接続されています。",
+    "PROVIDER_REJECTED": "接続が拒否されました。入力内容を確認してもう一度お試しください。",
+    "SANDBOX_DISABLED": "この環境ではテストチャネルを使えません。"
   },
   "dashboard": {
     "greeting": "こんにちは、{name}さん",
@@ -313,6 +323,10 @@
     "account": {
       "title": "アカウント",
       "description": "プロフィール、言語、アカウントの削除。"
+    },
+    "channels": {
+      "title": "チャネル",
+      "description": "WhatsApp、Instagram、LINEを接続します。"
     }
   },
   "services": {
@@ -641,5 +655,100 @@
     "reveal": "制限付き情報を表示",
     "revealAudited": "表示はすべて記録されます。",
     "hide": "隠す"
+  },
+  "channels": {
+    "status": {
+      "pending": "保留中",
+      "connected": "接続済み",
+      "degraded": "問題あり",
+      "disconnected": "未接続",
+      "revoked": "アクセス取り消し",
+      "notConnected": "未接続",
+      "awaitingApproval": "Metaの承認待ち"
+    },
+    "descriptions": {
+      "whatsapp": "ご自身のWhatsApp Business番号を使います。24時間の期間外は承認済みテンプレートのみ送信できます。",
+      "instagram": "プロアカウントのDMです。お客様の最後のメッセージから24時間以内のみ返信できます。",
+      "line": "あなたのLINE公式アカウントです。送信したメッセージはLINEの月間上限に含まれます。",
+      "sandbox": "テスト用チャネル：誰にも送信せずにお客様をシミュレーションします。"
+    },
+    "metaPending": "Nail CRMのアプリがMetaに承認されると接続できるようになります。",
+    "disconnect": "接続を解除",
+    "disconnectTitle": "このチャネルの接続を解除しますか？",
+    "disconnectDescription": "認証情報は削除され、新しいメッセージは届かなくなります。履歴は残ります。",
+    "webhookUrl": "Webhook URL（LINE Developersに貼り付け）",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "quota": "今月 {total} 通中 {used} 通使用",
+    "line": {
+      "hint": "LINE DevelopersでMessaging APIチャネルを開き、Channel secretとChannel access token（長期）をコピーしてください。",
+      "channelSecret": "Channel secret",
+      "channelAccessToken": "Channel access token",
+      "connect": "LINEを接続"
+    },
+    "sandbox": {
+      "connect": "テストチャネルを有効にする"
+    }
+  },
+  "inbox": {
+    "description": "WhatsApp、Instagram、LINEの会話をまとめて管理します。",
+    "manageChannels": "チャネル",
+    "filters": "会話を絞り込む",
+    "filter": {
+      "active": "対応中",
+      "unread": "未読",
+      "resolved": "解決済み"
+    },
+    "empty": "会話はありません。",
+    "noChannelsTitle": "接続されたチャネルがありません",
+    "noChannelsBody": "設定 › チャネルから接続すると、メッセージを受け取れます。",
+    "unreadCount": "{count}件の新着",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "line": "LINE",
+      "sandbox": "テスト"
+    },
+    "messages": "メッセージ",
+    "noMessages": "まだメッセージはありません。",
+    "composerLabel": "返信メッセージ",
+    "composerPlaceholder": "返信を入力…",
+    "send": "送信",
+    "resolve": "解決済みにする",
+    "reopen": "再開",
+    "openClient": "お客様情報",
+    "windowOpenUntil": "{time}まで返信できます。",
+    "windowClosedAt": "返信期間は{time}に終了しました。",
+    "blocked": {
+      "CHANNEL_NOT_CONNECTED": "この会話のチャネルは接続されていません。",
+      "OPTED_OUT": "お客様はこのチャネルでの受信を停止しています。",
+      "WINDOW_CLOSED": "24時間の返信期間が終了しました。お客様から再度メッセージが届くと返信できます。",
+      "NO_PROACTIVE_ON_CHANNEL": "このチャネルではこちらから会話を始められません。",
+      "TEMPLATE_REQUIRED": "期間外は承認済みテンプレートのみ（自動化機能で対応予定）。",
+      "CONSENT_REQUIRED": "お客様の同意がありません。",
+      "QUOTA_EXCEEDED": "LINEの今月の上限に達しました。"
+    },
+    "contentTypes": {
+      "image": "📷 画像（表示は今後対応）",
+      "system": "システムメッセージ",
+      "unsupported": "未対応のメッセージ形式"
+    },
+    "delivery": {
+      "queued": "送信待ち",
+      "sent": "送信済み",
+      "delivered": "配信済み",
+      "read": "既読",
+      "failed": "失敗"
+    },
+    "clientConversations": "会話",
+    "clientNoConversations": "このお客様との会話はまだありません。",
+    "sandbox": {
+      "title": "お客様をシミュレーション（テスト）",
+      "hint": "お客様としてメッセージを送ります。外部には送信されません。",
+      "persona": "テスト用のお客様",
+      "personaName": "テストのお客様 {n}",
+      "message": "お客様のメッセージ",
+      "send": "メッセージをシミュレーション"
+    }
   }
 }

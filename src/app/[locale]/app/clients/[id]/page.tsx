@@ -21,6 +21,7 @@ import {
   saveClientAction,
 } from "@/modules/clients";
 import { listClientMemory, MemoryPanel } from "@/modules/memory";
+import { ConversationList, listClientConversations } from "@/modules/messaging";
 import { listServices, pickLocalized } from "@/modules/services";
 import { AppointmentList, listClientAppointments } from "@/modules/scheduling";
 import { requireWorkspace } from "@/modules/workspaces";
@@ -45,13 +46,14 @@ async function Content({ params }: { params: Params }) {
   const [ctx, t, { id }] = await Promise.all([requireWorkspace(locale), getTranslations(), params]);
   const client = await getClient(ctx, id);
   if (!client) notFound();
-  const [appointments, memories, identities, consents, merges, services] = await Promise.all([
+  const [appointments, memories, identities, consents, merges, services, conversations] = await Promise.all([
     listClientAppointments(ctx, client.id),
     listClientMemory(ctx, client.id),
     listIdentities(ctx, client.id),
     listCurrentConsents(ctx, client.id),
     listMergeEvents(ctx, client.id),
     listServices(ctx),
+    listClientConversations(ctx, client.id),
   ]);
   await io();
   const now = new Date();
@@ -96,6 +98,14 @@ async function Content({ params }: { params: Params }) {
           services={services.filter((s) => s.isActive).map((s) => ({ id: s.id, name: pickLocalized(s.name, locale) }))}
           canWrite={ctx.canWrite}
           hasSensitiveConsent={hasSensitiveConsent}
+        />
+      </Card>
+      <Card className="space-y-4" aria-labelledby="client-conversations-title">
+        <CardTitle id="client-conversations-title">{t("inbox.clientConversations")}</CardTitle>
+        <ConversationList
+          conversations={conversations}
+          timeZone={ctx.workspace.timezone}
+          emptyLabel={t("inbox.clientNoConversations")}
         />
       </Card>
       <Card className="space-y-4" aria-labelledby="client-identities-title">

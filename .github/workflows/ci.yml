@@ -20,6 +20,8 @@ jobs:
     env:
       NEXT_PUBLIC_APP_URL: http://localhost:3000
       APP_ENV: test
+      # The e2e suite drives the inbox through the sandbox channel (never enabled in production).
+      MESSAGING_SANDBOX_ENABLED: "true"
     steps:
       - uses: actions/checkout@v4
         with:
