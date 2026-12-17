@@ -138,8 +138,12 @@ export async function buildAuthorizedClientContext(
 }
 
 /** Approved operational rules (raw JSON; parse with `parseRules`). */
-export async function getOperationalRules(workspaceId: string, clientId: string): Promise<unknown[]> {
-  const supabase = await createSupabaseServerClient();
+export async function getOperationalRules(
+  workspaceId: string,
+  clientId: string,
+  db?: SupabaseClient<Database>,
+): Promise<unknown[]> {
+  const supabase = db ?? (await createSupabaseServerClient());
   const { data, error } = await supabase.rpc("client_operational_rules", {
     p_workspace_id: workspaceId,
     p_client_id: clientId,

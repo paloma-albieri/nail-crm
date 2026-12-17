@@ -146,6 +146,7 @@ function MessageBubble({ message: m, timeZone }: { message: ThreadMessage; timeZ
             outbound ? "opacity-90" : "text-muted-foreground",
           )}
         >
+          {m.author === "ai" ? <span>{t("authorAi")} ·</span> : null}
           <time dateTime={m.createdAt}>{format.dateTime(new Date(m.createdAt), { timeStyle: "short", timeZone })}</time>
           {outbound && m.deliveryStatus ? (
             <>

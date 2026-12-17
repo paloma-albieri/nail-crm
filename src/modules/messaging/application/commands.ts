@@ -18,7 +18,7 @@ const log = logger.child({ module: "messaging" });
 function kickWorkers() {
   after(async () => {
     try {
-      await runMessagingWorkers(createSupabaseServiceClient(), "inline");
+      await runMessagingWorkers(createSupabaseServiceClient(), "inline", {}, { inline: true });
     } catch (e) {
       log.warn({ code: e instanceof Error ? e.message.slice(0, 60) : "UNKNOWN" }, "inline worker run failed");
     }
@@ -120,6 +120,7 @@ export async function simulateInbound(
     p_body: parsed.data.text,
   });
   if (ingested.error || !ingested.data) return fail("INTERNAL");
+  kickWorkers(); // lets an AI receptionist answer the simulated message right away
   const msg = await db.from("messages").select("conversation_id").eq("id", ingested.data).single();
   return ok({ redirectTo: msg.data ? `/app/inbox/${msg.data.conversation_id}` : "/app/inbox" });
 }

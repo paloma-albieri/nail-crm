@@ -1,6 +1,12 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import type { Database } from "@/types/database";
 import type { WorkspaceContext } from "./context";
+
+/** Read helpers accept an explicit client so server workers (service role) reuse them; default = user session. */
+type Db = SupabaseClient<Database>;
+type WorkspaceRef = Pick<WorkspaceContext, "workspace">;
 
 export type BusinessSettings = {
   description: string | null;
@@ -27,8 +33,8 @@ const noticeHours = (policy: unknown): number => {
   return typeof value === "number" ? value : 24;
 };
 
-export async function getBusinessSettings(ctx: WorkspaceContext): Promise<BusinessSettings> {
-  const supabase = await createSupabaseServerClient();
+export async function getBusinessSettings(ctx: WorkspaceRef, db?: Db): Promise<BusinessSettings> {
+  const supabase = db ?? (await createSupabaseServerClient());
   const { data, error } = await supabase
     .from("business_settings")
     .select("*")
@@ -56,8 +62,8 @@ export async function getBusinessSettings(ctx: WorkspaceContext): Promise<Busine
   };
 }
 
-export async function getAvailabilityRules(ctx: WorkspaceContext) {
-  const supabase = await createSupabaseServerClient();
+export async function getAvailabilityRules(ctx: WorkspaceRef, db?: Db) {
+  const supabase = db ?? (await createSupabaseServerClient());
   const { data, error } = await supabase
     .from("availability_rules")
     .select("weekday, start_time, end_time")

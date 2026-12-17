@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Link } from "@/i18n/navigation";
+import { ConversationAiPanel, getConversationAiState } from "@/modules/ai";
 import { AutoRefresh, ChannelBadge, ConversationView, getConversation, SandboxSimulator } from "@/modules/messaging";
 import { requireWorkspace } from "@/modules/workspaces";
 
@@ -30,7 +31,10 @@ async function Content({ params }: { params: Params }) {
   const locale = await getLocale();
   const [ctx, t, { id }] = await Promise.all([requireWorkspace(locale), getTranslations(), params]);
   await io();
-  const conversation = await getConversation(ctx, id, new Date());
+  const [conversation, aiState] = await Promise.all([
+    getConversation(ctx, id, new Date()),
+    getConversationAiState(ctx, id),
+  ]);
   if (!conversation) notFound();
   return (
     <PageFrame
@@ -48,6 +52,11 @@ async function Content({ params }: { params: Params }) {
       <div>
         <ChannelBadge channel={conversation.channel} />
       </div>
+      {aiState && (aiState.aiEnabled || aiState.controlMode !== "human") ? (
+        <Card>
+          <ConversationAiPanel conversationId={conversation.id} state={aiState} canWrite={ctx.canWrite} />
+        </Card>
+      ) : null}
       <Card>
         <ConversationView conversation={conversation} timeZone={ctx.workspace.timezone} canWrite={ctx.canWrite} />
       </Card>

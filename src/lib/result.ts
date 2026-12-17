@@ -32,6 +32,9 @@ export type ErrorCode =
   | "ACCOUNT_IN_USE"
   | "PROVIDER_REJECTED"
   | "SANDBOX_DISABLED"
+  | "AI_DISABLED"
+  | "AI_SETTINGS_REQUIRED"
+  | "APPROVAL_EXPIRED"
   | "INTERNAL";
 
 export type ActionError = {

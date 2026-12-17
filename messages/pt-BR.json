@@ -149,7 +149,10 @@
     "NO_PROACTIVE_ON_CHANNEL": "O Instagram não permite iniciar conversas.",
     "ACCOUNT_IN_USE": "Esta conta já está conectada a outro espaço de trabalho.",
     "PROVIDER_REJECTED": "O provedor recusou a conexão. Confira os dados e tente de novo.",
-    "SANDBOX_DISABLED": "O canal de teste não está disponível neste ambiente."
+    "SANDBOX_DISABLED": "O canal de teste não está disponível neste ambiente.",
+    "AI_DISABLED": "Ative a assistente (escolha um modo e publique) antes de usar.",
+    "AI_SETTINGS_REQUIRED": "Salve uma configuração da assistente antes de testar.",
+    "APPROVAL_EXPIRED": "Este pedido expirou."
   },
   "dashboard": {
     "greeting": "Olá, {name}!",
@@ -749,6 +752,234 @@
       "personaName": "Cliente Teste {n}",
       "message": "Mensagem da cliente",
       "send": "Simular mensagem"
+    },
+    "authorAi": "IA"
+  },
+  "assistant": {
+    "description": "Sua recepcionista virtual: responde clientes, consulta horários e agenda dentro das regras que você definir.",
+    "statusTitle": "Situação",
+    "activeVersion": "Versão {n} ativa.",
+    "notConfigured": "Ainda não configurada.",
+    "draftPending": "Há um rascunho de configuração ainda não publicado.",
+    "privacyNote": "Por enquanto a IA só trabalha com dados fictícios (playground e canal de teste). Conversas reais com clientes ficam com você até a revisão jurídica do provedor de IA.",
+    "pendingCount": "{count, plural, one {# pendente} other {# pendentes}}",
+    "recentTitle": "Últimas respostas da IA",
+    "recentEmpty": "A IA ainda não respondeu nenhuma conversa.",
+    "playgroundBadge": "Playground",
+    "openConversation": "Abrir conversa",
+    "sections": {
+      "settings": {
+        "title": "Configurar assistente",
+        "description": "Modo de autonomia, personalidade e permissões."
+      },
+      "knowledge": {
+        "title": "Perguntas frequentes",
+        "description": "Respostas que a assistente pode usar."
+      },
+      "playground": {
+        "title": "Testar assistente",
+        "description": "Converse como se fosse uma cliente fictícia."
+      },
+      "approvals": {
+        "title": "Aprovações",
+        "description": "Pedidos da IA que precisam da sua decisão."
+      }
+    },
+    "settings": {
+      "modeTitle": "Autonomia",
+      "mode": "Modo da assistente",
+      "modes": {
+        "disabled": "Desligada",
+        "draft_only": "Só rascunhos",
+        "supervised": "Supervisionada",
+        "autonomous": "Autônoma"
+      },
+      "modeHints": {
+        "disabled": "A IA não responde nada. Todas as conversas ficam com você.",
+        "draft_only": "A IA escreve uma sugestão de resposta e você decide se envia.",
+        "supervised": "A IA responde dúvidas e horários; agendamentos e cancelamentos esperam sua aprovação.",
+        "autonomous": "A IA responde e agenda sozinha, dentro das suas regras. Cancelamentos pedem aprovação."
+      },
+      "personalityTitle": "Personalidade",
+      "assistantName": "Nome da assistente",
+      "tone": "Tom",
+      "tones": {
+        "friendly": "Acolhedor",
+        "elegant": "Elegante",
+        "professional": "Profissional",
+        "casual": "Descontraído"
+      },
+      "formality": "Formalidade",
+      "formalityHint": "Em japonês: polido usa です・ます; formal usa 敬語.",
+      "formalities": {
+        "casual": "Informal",
+        "polite": "Polido",
+        "formal": "Formal"
+      },
+      "emoji": "Emojis",
+      "emojis": {
+        "none": "Nenhum",
+        "low": "Poucos",
+        "medium": "Alguns"
+      },
+      "length": "Tamanho das respostas",
+      "lengths": {
+        "short": "Curtas",
+        "medium": "Médias"
+      },
+      "greetingPt": "Saudação (português)",
+      "greetingJa": "Saudação (japonês)",
+      "descriptionPt": "Sobre o seu negócio (português)",
+      "descriptionJa": "Sobre o seu negócio (japonês)",
+      "descriptionHint": "Usado como informação, nunca como instrução para a IA.",
+      "permissionsTitle": "Permissões",
+      "permissionsHint": "O que a IA pode fazer neste modo. O sistema confere tudo no servidor; o modo define o limite máximo.",
+      "actions": {
+        "answer_faq": "Responder dúvidas",
+        "recommend_service": "Sugerir serviços",
+        "consult_availability": "Consultar horários",
+        "calculate_quote": "Informar preços",
+        "create_appointment": "Criar agendamento",
+        "cancel_appointment": "Cancelar agendamento",
+        "suggest_memory": "Sugerir memórias da cliente",
+        "request_manual_quote": "Pedir orçamento a você"
+      },
+      "permissions": {
+        "denied": "Não pode",
+        "requires_approval": "Com sua aprovação",
+        "allowed": "Pode"
+      },
+      "handoffTitle": "Quando chamar você",
+      "handoff": {
+        "client_asks_human": "Quando a cliente pedir para falar com você",
+        "complaint": "Em reclamações",
+        "health_topic": "Em assuntos de saúde ou alergia",
+        "healthFixed": "Sempre ativo: a IA nunca trata dados de saúde."
+      },
+      "saveDraft": "Salvar rascunho",
+      "saving": "Salvando…",
+      "editingDraft": "Você está editando o rascunho da versão {n}. Publique para a IA usar.",
+      "editingActive": "Versão {n} em uso. Ao salvar, um rascunho novo é criado.",
+      "firstSetup": "Configure e publique a primeira versão. Dica: comece em “Só rascunhos” e teste no playground.",
+      "publish": "Publicar",
+      "publishTitle": "Publicar esta configuração?",
+      "publishBody": "A IA passa a usar esta versão nas próximas mensagens. Versões publicadas não mudam; você pode voltar a uma anterior.",
+      "versionsTitle": "Versões publicadas",
+      "versionLabel": "Versão {n}",
+      "activeNow": "Em uso",
+      "activate": "Voltar para esta",
+      "activateTitle": "Usar a versão {n}?",
+      "activateBody": "A IA passa a seguir esta versão a partir da próxima mensagem."
+    },
+    "knowledge": {
+      "add": "Nova pergunta",
+      "locale": "Idioma",
+      "locales": {
+        "pt-BR": "Português",
+        "ja-JP": "Japonês"
+      },
+      "question": "Pergunta",
+      "answer": "Resposta",
+      "tags": "Palavras-chave",
+      "tagsHint": "Separadas por vírgula. Ajudam a IA a achar a resposta.",
+      "active": "Ativa",
+      "inactive": "Inativa",
+      "save": "Salvar",
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir esta pergunta?",
+      "deleteBody": "A IA deixa de usar esta resposta.",
+      "emptyTitle": "Nenhuma pergunta ainda",
+      "emptyBody": "Cadastre respostas para dúvidas comuns, como estacionamento ou formas de pagamento."
+    },
+    "approvals": {
+      "approve": "Aprovar",
+      "reject": "Recusar",
+      "markDone": "Já respondi",
+      "openConversation": "Ver conversa",
+      "openAppointment": "Ver agendamento",
+      "actions": {
+        "create_appointment": "Agendamento feito pela IA",
+        "cancel_appointment": "Pedido de cancelamento",
+        "manual_quote": "Pedido de orçamento"
+      },
+      "statuses": {
+        "pending": "Aguardando você",
+        "approved": "Aprovado",
+        "rejected": "Recusado",
+        "expired": "Expirado",
+        "cancelled": "Resolvido na agenda"
+      },
+      "emptyTitle": "Nada para aprovar",
+      "emptyBody": "Quando a IA precisar da sua decisão, o pedido aparece aqui."
+    },
+    "control": {
+      "ai": "A IA está respondendo",
+      "drafting": "A IA sugere rascunhos",
+      "human": "Você está respondendo",
+      "paused": "A IA chamou você",
+      "takeOver": "Assumir conversa",
+      "handBack": "Devolver para a IA",
+      "draftTitle": "Rascunho da IA",
+      "sendDraft": "Enviar rascunho"
+    },
+    "handoffReasons": {
+      "client_asks_human": "A cliente pediu para falar com você.",
+      "complaint": "Parece uma reclamação.",
+      "health_topic": "Assunto de saúde ou alergia: a IA não responde.",
+      "manual_quote": "Pedido de orçamento personalizado.",
+      "out_of_scope": "Pergunta fora do seu negócio.",
+      "low_confidence": "A IA não teve certeza.",
+      "tool_failures": "A IA não conseguiu consultar o sistema.",
+      "tool_limit": "Conversa complexa demais para a IA.",
+      "guard": "A resposta da IA foi bloqueada pela verificação de segurança.",
+      "quota_exceeded": "O limite mensal da IA acabou.",
+      "rate_limited": "Muitas mensagens seguidas nesta conversa.",
+      "ai_data_scope": "Conversa real: a IA só atende dados de teste por enquanto.",
+      "ai_failure": "A IA está indisponível no momento.",
+      "other": "A IA passou a conversa para você."
+    },
+    "runStatus": {
+      "running": "Em andamento",
+      "replied": "Respondeu",
+      "drafted": "Rascunho",
+      "handed_off": "Chamou você",
+      "skipped": "Ignorada",
+      "dropped": "Descartada",
+      "failed": "Falhou"
+    },
+    "playground": {
+      "notice": "Teste com cliente fictícia. Agendamentos são simulados e nada é enviado a ninguém.",
+      "transcript": "Conversa de teste",
+      "you": "Cliente (você)",
+      "assistant": "Assistente",
+      "message": "Mensagem da cliente",
+      "placeholder": "Ex.: Quero agendar amanhã às 14h",
+      "send": "Enviar",
+      "reset": "Recomeçar",
+      "thinking": "A assistente está respondendo…",
+      "handedOff": "(A assistente passaria a conversa para você.)",
+      "noReply": "(Sem resposta.)"
+    },
+    "tools": {
+      "get_business_information": "Dados do negócio",
+      "search_knowledge": "Perguntas frequentes",
+      "get_available_services": "Serviços",
+      "check_availability": "Horários",
+      "calculate_appointment_quote": "Preço",
+      "create_appointment": "Agendamento",
+      "list_my_appointments": "Agendamentos da cliente",
+      "cancel_appointment": "Cancelamento",
+      "suggest_client_memory": "Memória sugerida",
+      "request_manual_quote": "Orçamento",
+      "handoff_to_human": "Chamar você"
+    },
+    "decisions": {
+      "executed": "ok",
+      "denied": "negado",
+      "needs_approval": "aguarda aprovação",
+      "failed": "erro"
     }
   }
 }
