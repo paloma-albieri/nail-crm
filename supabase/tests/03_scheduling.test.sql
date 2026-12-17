@@ -2,7 +2,7 @@
 -- The 50-way concurrency test (T-SCH-01) needs real parallel connections: tests/integration/scheduling.test.ts.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(61);
+select plan(62);
 
 insert into auth.users (id, email, raw_user_meta_data, aud, role) values
   ('11111111-1111-1111-1111-111111111111', 'a@example.test', '{"ui_locale":"ja-JP"}', 'authenticated', 'authenticated'),
@@ -88,6 +88,8 @@ select lives_ok($$ select public.book_appointment(pg_temp.id('wsA'), pg_temp.id(
 select is((select count(*)::int from public.audit_logs where action = 'appointment.rules_overridden'), 1, 'override audited');
 select throws_ok($$ select public.book_appointment(pg_temp.id('wsA'), pg_temp.id('client'), array[pg_temp.id('svc')], '{}', now() - interval '1 day', 'key-past-00001') $$,
   'P0001', null, 'lead time enforced (BR-036)');
+select throws_ok($$ select public.book_appointment(pg_temp.id('wsA'), pg_temp.id('client'), array[pg_temp.id('svc')], '{}', now() + interval '400 days', 'key-far-000001') $$,
+  'P0001', null, 'max lead time enforced (BR-036)');
 select throws_ok($$ select public.book_appointment(pg_temp.id('wsA'), pg_temp.id('client'), array[pg_temp.id('svc')], array[pg_temp.id('addonUnlinked')], pg_temp.at('16:00'), 'key-addon-0001') $$,
   'P0001', null, 'add-on not linked to the service rejected');
 select throws_ok($$ select public.book_appointment(pg_temp.id('wsA'), pg_temp.id('clientB'), array[pg_temp.id('svc')], '{}', pg_temp.at('16:00'), 'key-clientb-01') $$,

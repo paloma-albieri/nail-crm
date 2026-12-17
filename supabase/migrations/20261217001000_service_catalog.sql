@@ -147,10 +147,10 @@ create policy service_addon_links_delete_owner on public.service_addon_links for
 
 revoke all on public.services, public.service_addons, public.service_addon_links from anon, authenticated;
 grant select on public.services, public.service_addons, public.service_addon_links to authenticated;
-grant insert (workspace_id, name, description, price_minor, duration_minutes, buffer_minutes, maintenance_interval_days,
+grant insert (workspace_id, currency, name, description, price_minor, duration_minutes, buffer_minutes, maintenance_interval_days,
   requires_manual_quote, is_active, position) on public.services to authenticated;
 grant update (name, description, price_minor, duration_minutes, buffer_minutes, maintenance_interval_days,
   requires_manual_quote, is_active, position, archived_at) on public.services to authenticated;
-grant insert (workspace_id, name, price_minor, duration_minutes, is_active, position) on public.service_addons to authenticated;
+grant insert (workspace_id, currency, name, price_minor, duration_minutes, is_active, position) on public.service_addons to authenticated;
 grant update (name, price_minor, duration_minutes, is_active, position, archived_at) on public.service_addons to authenticated;
 grant insert (workspace_id, service_id, addon_id), delete on public.service_addon_links to authenticated;

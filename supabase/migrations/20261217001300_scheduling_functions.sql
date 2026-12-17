@@ -164,8 +164,10 @@ begin
   v_end := p_start_at + make_interval(mins => v_duration);
   v_blocked_until := v_end + make_interval(mins => v_svc.buffer);
 
-  -- BR-036: lead times (professional may override; audited).
-  if p_start_at < now() + make_interval(mins => v_settings.min_lead_minutes)
+  -- BR-036: min lead time applies to AI/client bookings; the professional's own bookings only must not be in
+  -- the past. Max lead applies to everyone. Overrides are audited.
+  if p_start_at < now() + make_interval(mins => case when p_source = 'professional' then 0
+                                                     else v_settings.min_lead_minutes end)
      or p_start_at > now() + make_interval(days => v_settings.max_lead_days) then
     if not p_override then perform public._fail('LEAD_TIME_VIOLATION'); end if;
     v_overrides := array_append(v_overrides, 'lead_time'::text);

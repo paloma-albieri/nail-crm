@@ -24,10 +24,10 @@ type NavItem = { key: string; href?: string; icon: typeof Home };
 /** Items without href belong to later phases and are shown as "coming soon" (not links to empty pages). */
 const SIDEBAR: NavItem[] = [
   { key: "dashboard", href: "/app/dashboard", icon: Home },
-  { key: "calendar", icon: CalendarDays },
+  { key: "calendar", href: "/app/calendar", icon: CalendarDays },
   { key: "inbox", icon: MessageCircle },
-  { key: "clients", icon: Users },
-  { key: "services", icon: Scissors },
+  { key: "clients", href: "/app/clients", icon: Users },
+  { key: "services", href: "/app/services", icon: Scissors },
   { key: "assistant", icon: Sparkles },
   { key: "finance", icon: Wallet },
   { key: "settings", href: "/app/settings", icon: Settings },
@@ -35,9 +35,9 @@ const SIDEBAR: NavItem[] = [
 
 const BOTTOM: NavItem[] = [
   { key: "dashboard", href: "/app/dashboard", icon: Home },
-  { key: "calendar", icon: CalendarDays },
+  { key: "calendar", href: "/app/calendar", icon: CalendarDays },
   { key: "inbox", icon: MessageCircle },
-  { key: "clients", icon: Users },
+  { key: "clients", href: "/app/clients", icon: Users },
   { key: "more", href: "/app/settings", icon: Menu },
 ];
 
