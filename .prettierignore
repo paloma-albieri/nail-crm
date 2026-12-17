@@ -7,3 +7,6 @@ playwright-report
 test-results
 docs
 *.md
+
+# gitleaks report written by CI
+results.sarif
