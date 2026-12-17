@@ -9,11 +9,13 @@ export type ClientSummary = {
   phoneE164: string | null;
   email: string | null;
   preferredLocale: "pt-BR" | "ja-JP" | null;
+  birthDate: string | null;
   extraMinutesDefault: number;
   version: number;
 };
 
-const COLUMNS = "id, full_name, preferred_name, phone_e164, email, preferred_locale, extra_minutes_default, version";
+const COLUMNS =
+  "id, full_name, preferred_name, phone_e164, email, preferred_locale, birth_date, extra_minutes_default, version";
 
 type Row = {
   id: string;
@@ -22,6 +24,7 @@ type Row = {
   phone_e164: string | null;
   email: string | null;
   preferred_locale: string | null;
+  birth_date: string | null;
   extra_minutes_default: number;
   version: number;
 };
@@ -33,6 +36,7 @@ const toSummary = (r: Row): ClientSummary => ({
   phoneE164: r.phone_e164,
   email: r.email,
   preferredLocale: r.preferred_locale === "pt-BR" || r.preferred_locale === "ja-JP" ? r.preferred_locale : null,
+  birthDate: r.birth_date,
   extraMinutesDefault: r.extra_minutes_default,
   version: r.version,
 });

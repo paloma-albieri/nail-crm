@@ -65,6 +65,7 @@ export function BookingForm(props: {
         phone: newClient.phone,
         email: "",
         preferredLocale: "",
+        birthDate: "",
         extraMinutesDefault: 0,
       });
       if (!result.ok) {

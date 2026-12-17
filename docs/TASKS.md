@@ -334,3 +334,44 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
 | E8-3 Stripe adapter + lifecycle | 8 | P0 | E8-2, EXT-05 |
 | E9-1 Admin views + support grants | 9 | P0 | E8-2 |
 | E10-1 Hardening & beta | 10 | P0 | all |
+
+## Phase 4 — CRM & Customer Memory Engine (2026-12-17)
+
+```yaml
+- id: P4-01
+  title: Clients extended (birth date, visits, merged_into) + duplicates detection and dismissals
+  status: completed
+  test_evidence: ["pgTAP 04 (phone/email/name duplicates, dismissal hides pair, B gets none)"]
+- id: P4-02
+  title: client_identities with manual links; channel_verified reserved to the service role
+  status: completed
+  test_evidence: ["pgTAP 04; integration (user cannot set channel_verified, unverified link refused by context builder)"]
+- id: P4-03
+  title: consent_records (append-only), current_consents, record_consent; consent UI
+  status: completed
+  test_evidence: ["pgTAP 04 (latest decision wins, no update/delete); E2E grant sensitive_data"]
+- id: P4-04
+  title: client_memory (D-02) + restricted text (D-10) + save/review/archive/reveal RPCs + memory UI
+  status: completed
+  test_evidence: ["pgTAP 04 (restricted needs consent, reveal audited, AI checks); E2E add memory, restricted reveal"]
+- id: P4-05
+  title: Operational rules in booking and slot search (T-SCH-05)
+  status: completed
+  test_evidence: ["pgTAP 04 (+20 min only for listed services, manual approval for AI); unit rule helpers"]
+- id: P4-06
+  title: buildAuthorizedClientContext + renderContextForPrompt (T-MEM-01/02)
+  status: completed
+  test_evidence: ["unit property test (500 seeded runs); integration on the real DB (no private/restricted text, consent gate, isolation)"]
+- id: P4-07
+  title: merge_clients / revert_client_merge (30 days) + duplicates page + merge history with undo
+  status: completed
+  test_evidence: ["pgTAP 04; integration merge/revert/once; E2E merge and undo in both locales"]
+- id: P4-08
+  title: export_client_data + erase_client (T-PRIV-01)
+  status: completed
+  test_evidence: ["pgTAP 04 (export includes restricted, erase deletes memory/consents/identities, anonymises with history, refuses upcoming)"]
+- id: P4-09
+  title: Client photos (client_media) in a private bucket with signed URLs, EXIF stripping, photo_storage consent
+  status: todo
+  dependencies: ["Supabase Storage in the local stack and CI", "legal review of photos with faces (PRIVACY ⚖ 9)"]
+```

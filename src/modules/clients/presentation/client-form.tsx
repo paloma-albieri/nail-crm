@@ -52,6 +52,9 @@ export function ClientForm(props: {
             </Select>
           )}
         </FormField>
+        <FormField id="birthDate" label={t("birthDate")} errorKey={errors.birthDate?.message}>
+          {(aria) => <Input {...aria} type="date" autoComplete="off" {...form.register("birthDate")} />}
+        </FormField>
         <FormField
           id="extraMinutesDefault"
           label={t("extraMinutes")}

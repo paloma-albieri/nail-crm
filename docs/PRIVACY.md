@@ -68,6 +68,16 @@ Opt-out keywords per locale (e.g. "PARAR", "停止") handled by the policy engin
 
 ## 7. Items requiring legal validation (⚖ list)
 
+> **Phase 4 notes (2026-12-17), for the legal review — not a compliance claim.**
+> - Consent is recorded by the professional (`professional_attested`); whether an attested record is enough evidence
+>   in BR/JP is ⚖. Channel and form sources arrive in Phase 5.
+> - Health/allergy text (D-10) is stored only as `restricted` memory, needs a `sensitive_data` consent record, is
+>   never selected for the AI, and every reveal is written to `audit_logs`. Whether to support it at all stays ⚖ 3.
+> - Client export is a JSON download of one client (includes restricted text, audited). Erasure deletes memory,
+>   consents, identities and duplicate dismissals; when appointments or merge history must be kept, the client row is
+>   anonymised instead. Retention of anonymised appointment rows is ⚖ 5.
+> - A merge is reversible for 30 days; the snapshot keeps only ids, not personal data.
+
 1. Controller/processor allocation and DPA text (BR + JP).
 2. Legal basis for transactional reminders vs. consent.
 3. Handling of health-related information (allergies) and whether to support it at all in MVP.

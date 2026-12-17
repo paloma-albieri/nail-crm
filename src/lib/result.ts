@@ -20,6 +20,9 @@ export type ErrorCode =
   | "APPOINTMENTS_IN_PERIOD"
   | "INVALID_TRANSITION"
   | "CURRENCY_LOCKED"
+  | "CONSENT_REQUIRED"
+  | "MERGE_NOT_REVERTIBLE"
+  | "CLIENT_HAS_UPCOMING"
   | "INTERNAL";
 
 export type ActionError = {

@@ -59,7 +59,7 @@ Entry: Phase 2. Scope: catalog + add-ons, availability rules, blocks, `book_appo
 (day/week/list), appointment detail, domain events outbox. Tests: T-SCH-01..04, state machine, DST/timezone, RLS.
 Exit: concurrency test green in CI; manual booking flow in both locales.
 
-## Phase 4 — CRM & Customer Memory Engine
+## Phase 4 — CRM & Customer Memory Engine — implemented 2026-12-17 (media deferred, P4-09), see PROGRESS.md
 Entry: Phase 3. Scope: clients, identities (manual), duplicates + merge/revert, memory CRUD + visibility + operational
 rules (+ scheduling integration), media (private bucket), consent records, client export/deletion. Tests: T-SCH-05,
 T-MEM-01/02 (context builder implemented here with sandbox consumer), T-PRIV-01.

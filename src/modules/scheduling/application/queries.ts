@@ -1,4 +1,5 @@
 import "server-only";
+import { getOperationalRules, parseRules, ruleExtraMinutes } from "@/modules/memory";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { addDaysToKey, startOfZonedDay } from "@/lib/time";
 import { getAvailabilityRules, getBusinessSettings, type WorkspaceContext } from "@/modules/workspaces";
@@ -214,7 +215,7 @@ export async function getAvailableSlots(
   // Look a little beyond the day so buffers that cross midnight are respected.
   const window = { from: new Date(from.getTime() - 12 * 3_600_000), to: new Date(to.getTime() + 12 * 3_600_000) };
 
-  const [settings, rules, services, addons, client, appts, blocks] = await Promise.all([
+  const [settings, rules, services, addons, client, appts, blocks, memoryRules] = await Promise.all([
     getBusinessSettings(ctx),
     getAvailabilityRules(ctx),
     supabase
@@ -239,6 +240,7 @@ export async function getAvailableSlots(
       : Promise.resolve({ data: null, error: null }),
     listAppointments(ctx, window),
     listCalendarBlocks(ctx, window),
+    q.clientId ? getOperationalRules(ctx.workspace.id, q.clientId) : Promise.resolve([]),
   ]);
   if (services.error || addons.error || client.error) throw new Error("failed to load slot inputs");
   const totals = computeBookingTotals(
@@ -249,7 +251,8 @@ export async function getAvailableSlots(
       requiresManualQuote: s.requires_manual_quote,
     })),
     (addons.data ?? []).map((a) => ({ durationMinutes: a.duration_minutes, priceMinor: a.price_minor })),
-    client.data?.extra_minutes_default ?? 0,
+    // Same total as `_book_appointment`: client default + approved memory rules for these services (BR-054).
+    (client.data?.extra_minutes_default ?? 0) + ruleExtraMinutes(parseRules(memoryRules), q.serviceIds),
   );
   const busy = [
     ...appts

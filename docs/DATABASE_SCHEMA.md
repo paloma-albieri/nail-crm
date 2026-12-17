@@ -83,6 +83,20 @@ create_appointment, reschedule_appointment, cancel_appointment, confirm_attendan
 > - Min lead time applies to AI/client bookings only; professional bookings must not be in the past (BR-036).
 > - `domain_events` is an outbox with no user grants; the Phase 5 worker will consume it.
 
+> **Phase 4 implementation notes (2026-12-17).** Migrations `1400`–`1900`.
+> - `clients` gains `birth_date`, `first_visit_on`, `next_recommended_visit_on`, `merged_into_client_id` and a trigram
+>   index on the name; `client_duplicate_dismissals` (ordered pair) and `client_merge_events` (id snapshot, 30-day
+>   revert, once).
+> - `client_identities.channel_connection_id` is nullable until Phase 5 adds `channel_connections`.
+> - `consent_records` is append-only (trigger); `recorded_at` uses `clock_timestamp()` so decisions in one transaction
+>   keep their order. Erasure and merge use transaction-local flags to pass the guard.
+> - `client_memory` (D-02): `content` is null exactly when visibility is `restricted`; the text lives in
+>   `client_memory_restricted` (no grants). `structured_value` only for `operational_instruction`, validated by
+>   `is_valid_operational_rule()`. AI suggestions limited to personalization/operational and need a reviewer to be
+>   approved.
+> - `_book_appointment` reads `client_operational_rules()` for extra minutes and manual approval.
+> - `client_media` is **not** created yet (P4-09).
+
 Notation: **bold** = not null. Only non-obvious columns are listed; all tables have `id`, timestamps.
 
 ### 3.1 Identity & workspace

@@ -62,6 +62,7 @@ describe("clientSchema", () => {
         phone: "",
         email: "",
         preferredLocale: "",
+        birthDate: "",
         extraMinutesDefault: 0,
       }).success,
     ).toBe(true);
@@ -72,6 +73,7 @@ describe("clientSchema", () => {
         phone: "",
         email: "x",
         preferredLocale: "",
+        birthDate: "",
         extraMinutesDefault: 0,
       }).success,
     ).toBe(false);

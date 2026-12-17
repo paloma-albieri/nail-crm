@@ -35,6 +35,7 @@ async function Content() {
             phone: "",
             email: "",
             preferredLocale: "",
+            birthDate: "",
             extraMinutesDefault: 0,
           }}
         />

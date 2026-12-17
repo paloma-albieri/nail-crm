@@ -96,7 +96,7 @@ select is((select content from public.client_memory where id = pg_temp.id('restr
 select throws_ok($$ select * from public.client_memory_restricted $$, '42501', null, 'restricted table not readable');
 select is(public.reveal_restricted_memory(pg_temp.id('restricted')), 'Allergic to HEMA', 'owner can reveal');
 reset role;
-select is((select count(*)::int from public.audit_logs where action = 'client_memory.restricted_revealed'), 1, 'reveal audited');
+select is((select count(*)::int from public.audit_logs where action = 'client_memory.restricted_revealed' and target_id = pg_temp.id('restricted')), 1, 'reveal audited');
 set local role authenticated;
 select throws_ok($$ select public.save_client_memory(pg_temp.id('yui'), null, 'operational_instruction', 'operational',
   'Bad rule', 'x', '{"schemaVersion":1,"type":"teleport"}') $$, '23514', null, 'unknown operational rule rejected');

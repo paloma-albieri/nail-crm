@@ -108,7 +108,8 @@
     "date": "Informe uma data válida.",
     "pickService": "Escolha pelo menos um serviço.",
     "pickClient": "Escolha a cliente.",
-    "pickTime": "Escolha um horário."
+    "pickTime": "Escolha um horário.",
+    "identityTaken": "Este contato já está ligado a outra cliente."
   },
   "errors": {
     "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
@@ -135,7 +136,10 @@
     "SERVICE_INACTIVE": "Um dos serviços está inativo.",
     "APPOINTMENTS_IN_PERIOD": "Há agendamentos neste período. Cancele ou remarque antes de bloquear.",
     "INVALID_TRANSITION": "Esta ação não é possível no status atual do agendamento.",
-    "CURRENCY_LOCKED": "A moeda não pode mudar depois que há serviços cadastrados."
+    "CURRENCY_LOCKED": "A moeda não pode mudar depois que há serviços cadastrados.",
+    "CONSENT_REQUIRED": "É preciso registrar o consentimento da cliente antes de guardar esta informação.",
+    "MERGE_NOT_REVERTIBLE": "Esta mesclagem não pode mais ser desfeita (passaram 30 dias ou já foi desfeita).",
+    "CLIENT_HAS_UPCOMING": "A cliente tem agendamentos futuros. Cancele-os antes de excluir os dados."
   },
   "dashboard": {
     "greeting": "Olá, {name}!",
@@ -361,7 +365,7 @@
     "archiveAddonBody": "Ele deixa de ser oferecido. Os agendamentos já feitos não mudam."
   },
   "clients": {
-    "description": "Cadastro básico das suas clientes. Histórico e preferências chegam na próxima fase.",
+    "description": "Suas clientes, com preferências, canais e consentimentos.",
     "new": "Nova cliente",
     "create": "Cadastrar",
     "save": "Salvar alterações",
@@ -382,7 +386,86 @@
     "emptyBody": "Cadastre clientes aqui ou direto no novo agendamento.",
     "noResults": "Nenhuma cliente encontrada.",
     "appointments": "Agendamentos",
-    "noAppointments": "Nenhum agendamento ainda."
+    "noAppointments": "Nenhum agendamento ainda.",
+    "birthDate": "Data de nascimento (opcional)",
+    "cancel": "Cancelar",
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "line": "LINE",
+      "sandbox": "Teste"
+    },
+    "identities": {
+      "title": "Canais de contato",
+      "empty": "Nenhum canal ligado ainda. Quando a cliente escrever por um canal conectado, ele aparece aqui.",
+      "add": "Ligar canal",
+      "channel": "Canal",
+      "externalUserId": "Número ou usuário",
+      "externalUserIdHint": "Ex.: número do WhatsApp, @ do Instagram ou ID do LINE.",
+      "displayName": "Nome no canal (opcional)",
+      "remove": "Desligar",
+      "removeTitle": "Desligar este canal?",
+      "removeDescription": "As conversas deste canal deixam de ser associadas a esta cliente.",
+      "verification": {
+        "unverified": "Não verificado",
+        "channel_verified": "Verificado pelo canal",
+        "professional_verified": "Confirmado por você"
+      }
+    },
+    "consents": {
+      "title": "Consentimentos",
+      "attestedHint": "Registre aqui o que a cliente autorizou. Cada mudança fica no histórico com data e quem registrou.",
+      "purposes": {
+        "messaging_transactional": "Mensagens sobre agendamentos",
+        "messaging_marketing": "Mensagens promocionais",
+        "ai_processing": "Atendimento pela IA usando preferências",
+        "photo_storage": "Guardar fotos das unhas",
+        "sensitive_data": "Informações de saúde e alergias",
+        "cross_border_transfer": "Transferência internacional de dados"
+      },
+      "granted": "Autorizado",
+      "withdrawn": "Retirado",
+      "none": "Não registrado",
+      "grant": "Registrar autorização",
+      "withdraw": "Retirar",
+      "withdrawTitle": "Retirar este consentimento?",
+      "withdrawDescription": "A mudança vale na hora. O histórico anterior é mantido."
+    },
+    "merge": {
+      "history": "Mesclagens",
+      "mergedFrom": "{name} foi mesclada aqui em {date}",
+      "reverted": "desfeita",
+      "undo": "Desfazer",
+      "undoTitle": "Desfazer esta mesclagem?",
+      "undoDescription": "Os agendamentos, canais, memórias e consentimentos voltam para a cliente original."
+    },
+    "privacy": {
+      "section": "Dados da cliente",
+      "title": "Privacidade",
+      "hint": "Use quando a cliente pedir uma cópia ou a exclusão dos dados dela.",
+      "export": "Baixar dados (JSON)",
+      "erase": "Excluir dados da cliente",
+      "eraseTitle": "Excluir os dados desta cliente?",
+      "eraseDescription": "Memórias, canais e consentimentos são apagados e o cadastro é anonimizado. Não dá para desfazer.",
+      "eraseConfirm": "Excluir definitivamente"
+    },
+    "duplicates": {
+      "title": "Possíveis duplicadas",
+      "description": "Cadastros que parecem ser da mesma pessoa. Nada é mesclado sem a sua confirmação.",
+      "empty": "Nenhuma possível duplicada encontrada.",
+      "reasons": {
+        "phone": "Mesmo telefone",
+        "email": "Mesmo e-mail",
+        "name": "Nomes parecidos"
+      },
+      "keep": "Manter este cadastro",
+      "merge": "Mesclar",
+      "mergeTitle": "Mesclar cadastros?",
+      "mergeDescription": "Tudo de {merge} passa para {keep}. Você pode desfazer em até 30 dias.",
+      "dismiss": "Não é a mesma pessoa",
+      "dismissTitle": "Marcar como pessoas diferentes?",
+      "dismissDescription": "Este par não será mais sugerido."
+    }
   },
   "scheduling": {
     "newAppointment": "Novo agendamento",
@@ -488,5 +571,75 @@
       "no_showTitle": "Marcar que a cliente não compareceu?",
       "no_showBody": "Isso fica no histórico da cliente e não pode ser desfeito."
     }
+  },
+  "memory": {
+    "title": "Memória da cliente",
+    "description": "Preferências e instruções que ajudam você e a IA a atender melhor. A IA só vê o que for marcado como personalização ou operacional.",
+    "empty": "Nada registrado ainda.",
+    "add": "Adicionar memória",
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "archive": "Arquivar",
+    "archiveTitle": "Arquivar esta memória?",
+    "archiveDescription": "Ela deixa de ser usada pela IA e sai da lista.",
+    "category": "Categoria",
+    "visibility": "Quem pode ver",
+    "itemTitle": "Título",
+    "content": "Detalhes",
+    "categories": {
+      "aesthetic_preference": "Estilo",
+      "color_preference": "Cores",
+      "shape_preference": "Formato",
+      "service_preference": "Serviços",
+      "schedule_preference": "Horários",
+      "communication_preference": "Comunicação",
+      "product_restriction": "Restrição de produto",
+      "operational_instruction": "Instrução operacional",
+      "commercial_preference": "Preço e pagamento",
+      "personal_preference": "Pessoal",
+      "administrative_note": "Nota administrativa",
+      "other": "Outro"
+    },
+    "visibilities": {
+      "personalization": "Personalização (IA vê)",
+      "operational": "Operacional (IA segue)",
+      "private": "Privada (só você)",
+      "restricted": "Restrita (saúde/alergia)"
+    },
+    "visibilityHints": {
+      "personalization": "A IA usa para personalizar as conversas.",
+      "operational": "A IA segue como regra de atendimento.",
+      "private": "Só você vê. Nunca vai para a IA.",
+      "restricted": "Só você vê, depois de confirmar. Nunca vai para a IA. Exige consentimento."
+    },
+    "restrictedHint": "Para alterar uma informação restrita, escreva o texto completo de novo.",
+    "restrictedNeedsConsent": "Para guardar informações de saúde ou alergia, registre antes o consentimento da cliente.",
+    "rule": "Regra de atendimento",
+    "ruleType": "Tipo de regra",
+    "ruleNone": "Escolha uma regra",
+    "ruleTypes": {
+      "additional_appointment_duration": "Somar minutos ao atendimento",
+      "requires_manual_approval": "Agendamentos precisam da sua aprovação",
+      "do_not_contact_proactively": "Não enviar mensagens por iniciativa própria"
+    },
+    "ruleMinutes": "Minutos a somar",
+    "ruleServices": "Vale para quais serviços",
+    "ruleServicesHint": "Nenhum marcado = vale para todos.",
+    "ruleSummary": {
+      "extraMinutes": "+{minutes} min em cada agendamento",
+      "requires_manual_approval": "Agendamentos pela IA ficam aguardando sua aprovação",
+      "do_not_contact_proactively": "Sem mensagens proativas",
+      "preferred_daypart": "Período preferido",
+      "additional_appointment_duration": "Minutos extras"
+    },
+    "suggestions": "Sugestões da IA para revisar",
+    "approve": "Aprovar",
+    "reject": "Recusar",
+    "fromAi": "Sugerida pela IA",
+    "reveal": "Mostrar informação restrita",
+    "revealAudited": "Cada visualização fica registrada.",
+    "hide": "Ocultar"
   }
 }
