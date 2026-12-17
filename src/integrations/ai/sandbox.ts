@@ -207,8 +207,10 @@ export function createSandboxAiProvider(): AiProvider {
             return result(null, [call("request_manual_quote", { serviceIds: chosen.map((s) => s.id) })], req);
           }
           const date = parseRequestedDate(userText, today);
+          const time = parseRequestedTime(userText);
           if (!has("check_availability")) {
-            return result(null, [call("check_availability", { date, serviceIds: chosen.map((s) => s.id) })], req);
+            const args = { date, serviceIds: chosen.map((s) => s.id), ...(time ? { around: time } : {}) };
+            return result(null, [call("check_availability", args)], req);
           }
           const booking = get("create_appointment");
           if (booking.kind === "booking") {
@@ -219,7 +221,6 @@ export function createSandboxAiProvider(): AiProvider {
           const slots = (get("check_availability").slots as Slot[] | undefined) ?? [];
           const dateLabel = String(get("check_availability").dateLabel ?? date);
           if (!slots.length) return result(t.noSlots(dateLabel), [], req);
-          const time = parseRequestedTime(userText);
           const match = time ? slots.find((s) => s.time === time) : undefined;
           if (match) {
             return result(

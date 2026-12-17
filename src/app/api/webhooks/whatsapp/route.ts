@@ -1,3 +1,5 @@
+// Registers the AI job runner so it joins the messaging worker tick (see src/lib/jobs.ts).
+import "@/modules/ai";
 import { after } from "next/server";
 import { handleWhatsAppWebhook, metaVerificationChallenge, processAfterWebhook } from "@/modules/messaging";
 

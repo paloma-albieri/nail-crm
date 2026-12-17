@@ -1,5 +1,45 @@
 # Progress
 
+## 2026-12-17 — Phase 6 (AI receptionist)
+
+**Status:** implemented and verified locally on branch `phase-6-ai-receptionist`, **sandbox-provider-first**; awaiting
+review. Phase 7 **not started**. OpenAI approved by Paloma as a processor **for synthetic/fictional data only**
+(dev/test); real client data only after DPA + legal review (`AI_DATA_SCOPE=synthetic` enforces it).
+
+### What was implemented
+- Database (migrations `2400`–`2600`): versioned AI settings (draft editable, published versions immutable, rollback by
+  pointer; permissions as validated jsonb), knowledge entries (FAQ, max 200), `ai_runs`, `ai_actions` (unique
+  idempotency), `approval_requests`, append-only `usage_events`, `ai_turn_jobs` (3 s debounce, SKIP LOCKED claims,
+  retry/dead-letter → handoff), conversation lock, professional reply clears drafts and takes over, `ai_book_appointment`
+  / `ai_cancel_appointment` / `ai_request_manual_quote` / `ai_suggest_memory` (pending personalisation only),
+  `decide_approval_request`, 30 runs/hour per conversation then handoff.
+- Integrations: `AiProvider` with a deterministic **sandbox** provider (pt/ja) and an **OpenAI Responses API** adapter
+  (function tools, `store: false`); model id is configuration only.
+- AI module: server-side permission resolution (mode ceiling × setting × business gate), strict Zod tool arguments,
+  tool executor (validate → permission → DB RPC), output guard (prices, times and confirmations must match tool
+  evidence; one regeneration, then handoff), deterministic pre-check handoff (health, human request, complaint) before
+  any model call, data-scope gate, authorised memory context only (private/restricted never reach the prompt).
+- Screens: assistant overview, settings with versions, knowledge (FAQ), playground (simulated writes), approvals,
+  AI panel in the conversation (status, draft to send/edit, take over / hand back), "IA ·" author label.
+
+### Test results (real, local, 2026-12-17)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck / lint / format | | pass |
+| i18n | `pnpm i18n:check` | 787 keys, parity OK |
+| Unit | `pnpm test` | 153/153 (permissions, guard, handoff, prompt, tool schemas, sandbox provider, form round trip) |
+| DB (pgTAP) | `pnpm test:db` | 338/338 (+ AI 66: immutability, RLS cross-tenant, job claims, locks, approvals) |
+| Integration (Supabase) | `pnpm test:integration` | 40/40 (+ AI 10: sandbox inbound → AI reply, booking via tool, approval flow, takeover, data-scope gate) |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 56/56 (52 earlier + new assistant flow; assistant spec also 12/12 with `--repeat-each=3`) |
+
+### Not done / blocked
+- **No real OpenAI call was made.** Paloma sets `OPENAI_API_KEY` in the hosting environment later (never in git/chat).
+  Model choice and quality (incl. Japanese keigo, native review) are validated then.
+- Eval suite of ≥ 60 golden cases (AI_ARCHITECTURE §12) not built yet; reschedule and confirm-attendance tools deferred.
+- Worker cron still not scheduled (no hosted environment); AI turns run inline after webhooks/actions.
+- D-11 (default autonomy) still open: new workspaces start with AI **off**; the first-setup form suggests "draft only".
+
 ## 2026-12-17 — Phase 5 (Omnichannel)
 
 **Status:** implemented and verified locally on branch `phase-5-omnichannel`, **sandbox-first**; awaiting review.

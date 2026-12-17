@@ -4,6 +4,20 @@ All notable changes to this project. Format based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added — 2026-12-17 (Phase 6)
+- Migrations 2400–2600: versioned AI settings and knowledge entries; AI runs, actions, approvals, usage events and
+  debounced AI turn jobs; worker functions for replies, drafts, handoff, booking, cancellation, quotes and memory
+  suggestions; approval decisions.
+- `AiProvider` with sandbox and OpenAI (Responses API) adapters; AI module (permissions, tools, output guard, handoff,
+  orchestrator, runner); job runner registry shared with the messaging worker tick.
+- Screens: assistant overview, settings, knowledge, playground, approvals; AI panel in conversations.
+- Tests: pgTAP 06 (66), integration AI suite (10), unit AI suite, E2E assistant flow in both locales.
+
+### Changed — 2026-12-17 (Phase 6)
+- Slot search, business settings and availability queries accept a server-side client (used by AI workers).
+- Inbound sandbox messages and webhooks kick the worker tick (AI turn, then outbound sends).
+- New env vars: `AI_DATA_SCOPE` (default `synthetic`), `OPENAI_MODEL_RECEPTIONIST`, `AI_MONTHLY_TOKEN_LIMIT`.
+
 ### Added — 2026-12-17 (Phase 5)
 - Migrations 2000–2300: channel connections (encrypted credentials), conversations, messages, webhook inbox, outbound
   jobs with retries and dead-letter, ingestion/sending/status functions.

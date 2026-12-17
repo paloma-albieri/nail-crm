@@ -6,7 +6,9 @@ const optionalText = (max: number) =>
     .string()
     .trim()
     .max(max, "tooLong")
-    .transform((v) => (v === "" ? null : v));
+    .transform((v) => (v === "" ? null : v))
+    // The client submits the parsed output (null for empty) and the server parses it again.
+    .nullable();
 
 export const aiSettingsSchema = z.object({
   assistantName: z.string().trim().min(1, "required").max(40, "tooLong"),
@@ -35,18 +37,23 @@ export const knowledgeSchema = z.object({
   locale: z.enum(["pt-BR", "ja-JP"]),
   question: z.string().trim().min(3, "tooShort").max(300, "tooLong"),
   answer: z.string().trim().min(1, "required").max(2000, "tooLong"),
+  // Comma-separated text from the form; the already-parsed array when the server parses the client output again.
   tags: z
-    .string()
-    .trim()
-    .max(200, "tooLong")
-    .default("")
-    .transform((v) =>
-      v
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean)
-        .slice(0, 10),
-    ),
+    .union([
+      z.array(z.string().trim().min(1).max(40, "tooLong")).max(10, "tooLong"),
+      z
+        .string()
+        .trim()
+        .max(200, "tooLong")
+        .transform((v) =>
+          v
+            .split(",")
+            .map((t) => t.trim())
+            .filter(Boolean)
+            .slice(0, 10),
+        ),
+    ])
+    .default([]),
   isActive: z.boolean().default(true),
 });
 export type KnowledgeInput = z.input<typeof knowledgeSchema>;

@@ -60,7 +60,7 @@ export function Playground({ canWrite }: { canWrite: boolean }) {
             <div
               className={`max-w-[85%] space-y-2 rounded-lg px-3 py-2 text-sm ${l.role === "user" ? "bg-secondary" : "bg-muted"}`}
             >
-              <p className="text-muted-foreground text-xs font-medium">
+              <p className="text-foreground/80 text-xs font-medium">
                 {t(l.role === "user" ? "assistant.playground.you" : "assistant.playground.assistant")}
               </p>
               <p className="whitespace-pre-wrap">{l.content}</p>

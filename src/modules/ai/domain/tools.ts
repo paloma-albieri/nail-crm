@@ -12,7 +12,16 @@ export const TOOL_ARGS = {
   get_business_information: z.object({}).strict(),
   search_knowledge: z.object({ query: z.string().trim().min(1).max(200) }).strict(),
   get_available_services: z.object({}).strict(),
-  check_availability: z.object({ date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), serviceIds }).strict(),
+  check_availability: z
+    .object({
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      serviceIds,
+      around: z
+        .string()
+        .regex(/^([01]\d|2[0-3]):[0-5]\d$/)
+        .optional(),
+    })
+    .strict(),
   calculate_appointment_quote: z.object({ serviceIds }).strict(),
   create_appointment: z.object({ serviceIds, startAt: z.iso.datetime({ offset: true }) }).strict(),
   list_my_appointments: z.object({}).strict(),
@@ -80,7 +89,8 @@ const DESCRIPTIONS: Record<ToolName, string> = {
   search_knowledge:
     "Search the professional's FAQ entries. Use for questions about the business not covered by other tools.",
   get_available_services: "Active services with duration and price (or manual quote). Returns service ids.",
-  check_availability: "Free start times on a local date (YYYY-MM-DD) for the given service ids. Max 5 slots.",
+  check_availability:
+    "Free start times on a local date (YYYY-MM-DD) for the given service ids. Max 5 slots; pass `around` (HH:MM) to get the ones closest to the client's preferred time.",
   calculate_appointment_quote:
     "Total price and duration for the given service ids. No price for manual-quote services.",
   create_appointment:

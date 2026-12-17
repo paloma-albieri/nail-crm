@@ -1,6 +1,8 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AiToolCall } from "@/integrations/ai";
+import { logger } from "@/lib/logger";
 import { formatMoney, type Currency } from "@/lib/money";
 import { formatDateKey, formatInstant, formatTimeOfDay, zonedDateKey } from "@/lib/time";
 import { getAvailableSlots, schedulingErrorCode } from "@/modules/scheduling";
@@ -13,6 +15,7 @@ import { resolveAiPermission, type AutonomyMode, type BusinessGate, type Permiss
 import { redactArguments, TOOL_ACTION, TOOL_ARGS, type ToolName } from "../domain/tools";
 
 type Db = SupabaseClient<Database>;
+const log = logger.child({ module: "ai.tools" });
 
 /**
  * Tool executor (docs/AI_ARCHITECTURE.md §7). Order for every call: known tool → Zod arguments → server permission →
@@ -190,7 +193,19 @@ async function run(ctx: RunContext, tool: ToolName, args: Record<string, unknown
         ctx.now,
         { db: ctx.db, applyMinLead: true },
       );
-      const slots = res.slots.slice(0, 5).map((startAt) => {
+      const around = typeof args.around === "string" ? args.around : null;
+      const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5));
+      const picked = around
+        ? [...res.slots]
+            .sort(
+              (x, y) =>
+                Math.abs(minutes(slotLabel(ctx, x).time) - minutes(around)) -
+                Math.abs(minutes(slotLabel(ctx, y).time) - minutes(around)),
+            )
+            .slice(0, 5)
+            .sort()
+        : res.slots.slice(0, 5);
+      const slots = picked.map((startAt) => {
         const l = slotLabel(ctx, startAt);
         ctx.evidence.times.add(l.time);
         return { startAt, ...l };
@@ -246,9 +261,14 @@ async function run(ctx: RunContext, tool: ToolName, args: Record<string, unknown
         p_addon_ids: [],
         p_start_at: startAt,
         p_requires_approval: perm === "requires_approval",
-        p_idempotency_key: `ai:${ctx.runId}:${ids.join(",")}:${startAt}`,
+        // Same run + same request = same booking (retries); ≤ 100 chars for appointments.idempotency_key.
+        p_idempotency_key: `ai:${ctx.runId}:${createHash("sha256")
+          .update(`${ids.join(",")}|${startAt}`)
+          .digest("hex")
+          .slice(0, 16)}`,
       });
       if (error || !data) {
+        log.warn({ tool, code: error?.code, hint: error?.hint }, "ai booking refused");
         if (error?.code === "P0001" && error.hint === "RUN_NOT_ACTIVE") return err("RUN_NOT_ACTIVE");
         return err(error ? schedulingErrorCode(error) : "INTERNAL");
       }

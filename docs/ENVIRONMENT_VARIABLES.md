@@ -15,7 +15,9 @@ Config is validated at boot with Zod (`src/config/env.ts`); the app refuses to s
 | SUPABASE_DB_URL | secret | CI/local | eng | tests & migrations |
 | CREDENTIALS_ENCRYPTION_KEY / _KEY_ID | **secret** | all | eng | AES-256-GCM key for provider credentials; rotation by key id |
 | CRON_SECRET, WORKER_SHARED_SECRET | secret | all | eng | HMAC for internal endpoints |
-| AI_PROVIDER, OPENAI_API_KEY, OPENAI_MODEL_* | secret/config | staging, prod | eng | models validated in Phase 6 |
+| AI_PROVIDER (`sandbox`\|`openai`), OPENAI_API_KEY, OPENAI_MODEL_RECEPTIONIST | secret/config | staging, prod | eng | with `openai`, key and model are required; model id is config only; real model not validated yet |
+| AI_DATA_SCOPE (`synthetic`\|`real`) | config | all | eng | default `synthetic`: an external provider only sees playground runs and sandbox-channel conversations. `real` needs DPA + legal review + Paloma's approval |
+| AI_MONTHLY_TOKEN_LIMIT | config | all | eng | per-workspace monthly token cap; above it the AI hands off |
 | AI_MAX_TOOL_CALLS_PER_TURN, AI_MAX_OUTPUT_TOKENS | config | all | eng | abuse limits |
 | META_APP_ID, META_APP_SECRET, META_WEBHOOK_VERIFY_TOKEN, META_GRAPH_API_VERSION | secret/config | staging, prod | ops | Meta app |
 | WHATSAPP_EMBEDDED_SIGNUP_CONFIG_ID | config | staging, prod | ops | Embedded Signup |

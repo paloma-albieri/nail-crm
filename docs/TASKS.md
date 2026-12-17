@@ -424,3 +424,42 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   status: todo
 ```
 
+## Phase 6 — AI receptionist (2026-12-17)
+
+```yaml
+- id: P6-01
+  title: Versioned AI settings (draft/publish/rollback), permissions jsonb, knowledge entries
+  status: completed
+  test_evidence: ["pgTAP 06 (published versions immutable, validators, RLS cross-tenant, max 200 FAQs)"]
+- id: P6-02
+  title: AI runtime tables (runs, actions, approvals, usage_events, ai_turn_jobs) + worker functions
+  status: completed
+  test_evidence: ["pgTAP 06 (claims, debounce, lock, rate limit, idempotent reply/usage, dead-letter → handoff)"]
+- id: P6-03
+  title: AiProvider abstraction, sandbox provider, OpenAI Responses adapter (no real call yet)
+  status: completed
+  test_evidence: ["unit ai.test.ts (sandbox determinism; OpenAI adapter with fake fetch)"]
+- id: P6-04
+  title: Permissions, tool executor, output guard, pre-check handoff, data-scope gate
+  status: completed
+  test_evidence: ["unit permission matrix + guard cases; integration booking/approval/takeover/data scope"]
+- id: P6-05
+  title: Screens (overview, settings, knowledge, playground, approvals, conversation AI panel) pt-BR + ja-JP
+  status: completed
+  test_evidence: ["E2E assistant.spec (both locales, desktop + mobile, axe)"]
+- id: P6-06
+  title: Eval suite ≥ 60 golden cases (pt-BR + ja-JP, injection corpus) in CI with sandbox, nightly with real model
+  status: todo
+- id: P6-07
+  title: Tools reschedule_appointment and confirm_attendance
+  status: todo
+- id: P6-08
+  title: Real OpenAI validation (model choice, latency, keigo native review)
+  status: blocked
+  dependencies: ["Paloma sets OPENAI_API_KEY in the hosting environment", "staging environment"]
+- id: P6-09
+  title: Real client data through OpenAI
+  status: blocked
+  dependencies: ["OpenAI DPA + legal review (PRIVACY ⚖)", "Paloma's approval"]
+```
+
