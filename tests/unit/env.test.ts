@@ -19,6 +19,14 @@ describe("server env", () => {
   });
 
   it("accepts a valid production config", () => {
-    expect(parseServerEnv({ APP_ENV: "production", AI_PROVIDER: "openai" }).APP_ENV).toBe("production");
+    const key = Buffer.alloc(32, 7).toString("base64");
+    expect(
+      parseServerEnv({ APP_ENV: "production", AI_PROVIDER: "openai", CREDENTIALS_ENCRYPTION_KEY: key }).APP_ENV,
+    ).toBe("production");
+  });
+  it("requires the credentials encryption key in production", () => {
+    expect(() => parseServerEnv({ APP_ENV: "production", AI_PROVIDER: "openai" })).toThrow(
+      /CREDENTIALS_ENCRYPTION_KEY/,
+    );
   });
 });

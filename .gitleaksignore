@@ -1,3 +1,5 @@
 # Fake password for throwaway test users on the local Supabase stack (not a real credential).
 f5cde63f02bb84f651c73103b3d660165a48c176:tests/e2e/auth.spec.ts:generic-api-key:4
 f5cde63f02bb84f651c73103b3d660165a48c176:tests/integration/helpers.ts:generic-api-key:21
+# Fake UUID idempotency key in a unit test (commit since replaced by crypto.randomUUID()).
+f2b817baf668a4d7e45cd90184c19950ca650d99:tests/unit/messaging.test.ts:generic-api-key:207

@@ -1,8 +1,52 @@
 # Progress
 
+## 2026-12-17 — Phase 5 (Omnichannel)
+
+**Status:** implemented and verified locally on branch `phase-5-omnichannel`, **sandbox-first**; awaiting review.
+Phase 6 **not started**. D-06 decided by Paloma: each professional connects her own accounts.
+
+### What was implemented
+- Database (migrations `2000`–`2300`): `channel_connections` (credentials as app-encrypted ciphertext with no user
+  grant; one provider account → one workspace; one live connection per channel), `conversations`, `messages`
+  (dedupe by provider id, idempotency key), `webhook_events` and `outbound_message_jobs` (service role only, SKIP
+  LOCKED claims, backoff 1m/5m/15m/1h/6h, dead-letter), `ingest_inbound_message` (identity resolution, never
+  auto-merges; a WhatsApp number equal to a client's phone becomes a duplicate suggestion), `send_manual_message`
+  (re-checks connection and 24 h window), delivery status (monotonic), conversations follow identities on merge/undo,
+  client export includes messages, erasure removes conversations.
+- Adapters (`src/integrations/messaging`): LINE (push with `X-Line-Retry-Key`), WhatsApp Cloud API, Instagram API with
+  Instagram Login; signature verification (Meta `X-Hub-Signature-256`, LINE `x-line-signature`); normalisers.
+- Messaging module: Messaging Policy Engine (pure), webhook routes (`/api/webhooks/line/{connectionId}`,
+  `/api/webhooks/whatsapp`, `/api/webhooks/instagram`), worker endpoint `/api/workers/run` (Bearer secret), credentials
+  encryption (AES-256-GCM, key id), LINE connection (token validated against the bot info endpoint).
+- Screens: unified inbox (filters, unread, auto refresh), conversation with composer that follows the policy, channel
+  settings (LINE form, sandbox, WhatsApp/Instagram shown as "awaiting Meta approval"), client conversations, sandbox
+  client simulator.
+
+### Test results (real, local, 2026-12-17)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck / lint / format | | pass |
+| i18n | `pnpm i18n:check` | 610 keys, parity OK |
+| Unit | `pnpm test` | 127/127 (policy matrix, signatures, normaliser fixtures, adapters with fake HTTP, crypto) |
+| DB (pgTAP) | `pnpm test:db` | 271/271 (+ messaging 54) |
+| Integration (Supabase) | `pnpm test:integration` | 30/30 (signed LINE webhook → conversation → reply → push; dead-letter; Meta signature) |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 52/52 (incl. inbox flow) |
+
+### Not done / blocked on external setup
+- **No real provider was called.** Live LINE/WhatsApp/Instagram tests need accounts Paloma creates (LINE Official
+  Account + Messaging API channel; Meta Business verification, Tech Provider, App Review). Payload shapes for Instagram
+  must be confirmed with a real test app.
+- WhatsApp Embedded Signup and Instagram Login (OAuth) flows are not built: they need Nail CRM's approved Meta app.
+- Worker cron (pg_cron + pg_net or host cron calling `/api/workers/run`) is not scheduled: no hosted environment yet.
+  Sends are delivered right after the request (`after()`), the cron is the safety net.
+- Realtime: the local stack excludes Supabase Realtime; the inbox refreshes every 10 s while visible.
+- Images are stored as "image" placeholders (no media download yet); templates and opt-out keywords come with
+  automations (Phase 7).
+
 ## 2026-12-17 — Phase 4 (CRM & Customer Memory Engine)
 
-**Status:** implemented and verified locally on branch `phase-4-crm-memory`; awaiting review. Phase 5 **not started**.
+**Status:** implemented and verified locally on branch `phase-4-crm-memory`; merged (PR #9).
 
 ### What was implemented
 - Database (migrations `1400`–`1900`): clients extended (birth date, first/next visit, `merged_into_client_id`,

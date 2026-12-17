@@ -97,6 +97,15 @@ create_appointment, reschedule_appointment, cancel_appointment, confirm_attendan
 > - `_book_appointment` reads `client_operational_rules()` for extra minutes and manual approval.
 > - `client_media` is **not** created yet (P4-09).
 
+> **Phase 5 implementation notes (2026-12-17).** Migrations `2000`–`2300`.
+> - `connection_status` is `pending | connected | degraded | disconnected | revoked`. `channel_connections` adds
+>   `monthly_quota` / `quota_used` (LINE); users get a column grant without `credentials_ciphertext`; writes go through
+>   server code with the service role after the workspace write check.
+> - `conversations` stores `channel`, `last_message_preview` and has no AI lock columns yet (Phase 6).
+>   `messages.content_type` is an enum (`text | image | template | system | unsupported`).
+> - `webhook_events` stores the **normalised** event per provider event id (not the whole raw batch); retries use
+>   `run_after` + `attempts`; `outbound_message_jobs` has no `payload` (the message row is the payload).
+
 Notation: **bold** = not null. Only non-obvious columns are listed; all tables have `id`, timestamps.
 
 ### 3.1 Identity & workspace

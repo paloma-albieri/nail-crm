@@ -7,7 +7,7 @@
 | D-03 | Primary data region | Tokyo / São Paulo / US | **DECIDED by Paloma 2026-12-17: Tokyo (ap-northeast-1) "for now"** — revisit before BR launch; legal input on data residency still needed | — |
 | D-04 | Legal entity(ies) selling the SaaS & Stripe account country | JP entity / BR entity / both | Accountant + lawyer decision; architecture supports both | Phase 8 (start conversations now) |
 | D-05 | Launch market order | JP first / BR first / simultaneous | Private beta in **one** market first (reduces legal, provider and localisation load) | Phase 5 |
-| D-06 | Channel onboarding model | Each professional connects own accounts (Tech Provider) / shared platform number | **Own accounts** (ADR-0006): brand identity, compliance, cost attribution | Start Meta process now |
+| D-06 | Channel onboarding model | Each professional connects own accounts (Tech Provider) / shared platform number | **APPROVED by Paloma on 2026-12-17**: own accounts (ADR-0006) | Start Meta process now |
 | D-07 | Who pays WhatsApp template fees | Professional's own WABA payment method / Nail CRM pays and meters (bundled allowance) | Professional pays Meta directly in MVP (simpler, no credit risk); revisit | Phase 5 |
 | D-08 | Paid infra plans (Supabase Pro + PITR, Vercel Pro, Sentry) | | Approve staging on paid tiers when Phase 1 starts; production later | Phase 1 |
 | D-09 | If Instagram App Review lags, launch beta without Instagram? | wait / launch with WA + LINE | Launch beta with available channels; Instagram flagged "coming soon" | Phase 5 |

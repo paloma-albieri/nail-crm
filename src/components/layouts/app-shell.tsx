@@ -25,7 +25,7 @@ type NavItem = { key: string; href?: string; icon: typeof Home };
 const SIDEBAR: NavItem[] = [
   { key: "dashboard", href: "/app/dashboard", icon: Home },
   { key: "calendar", href: "/app/calendar", icon: CalendarDays },
-  { key: "inbox", icon: MessageCircle },
+  { key: "inbox", href: "/app/inbox", icon: MessageCircle },
   { key: "clients", href: "/app/clients", icon: Users },
   { key: "services", href: "/app/services", icon: Scissors },
   { key: "assistant", icon: Sparkles },
@@ -36,7 +36,7 @@ const SIDEBAR: NavItem[] = [
 const BOTTOM: NavItem[] = [
   { key: "dashboard", href: "/app/dashboard", icon: Home },
   { key: "calendar", href: "/app/calendar", icon: CalendarDays },
-  { key: "inbox", icon: MessageCircle },
+  { key: "inbox", href: "/app/inbox", icon: MessageCircle },
   { key: "clients", href: "/app/clients", icon: Users },
   { key: "more", href: "/app/settings", icon: Menu },
 ];

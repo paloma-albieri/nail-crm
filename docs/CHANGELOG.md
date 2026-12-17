@@ -4,6 +4,17 @@ All notable changes to this project. Format based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added — 2026-12-17 (Phase 5)
+- Migrations 2000–2300: channel connections (encrypted credentials), conversations, messages, webhook inbox, outbound
+  jobs with retries and dead-letter, ingestion/sending/status functions.
+- LINE, WhatsApp and Instagram adapters with signature verification; webhook routes; worker endpoint.
+- Messaging Policy Engine; unified inbox, conversation view and channel settings; sandbox simulator.
+- Tests: pgTAP 05 (54), integration messaging pipeline, unit contract tests, E2E inbox in both locales.
+
+### Changed — 2026-12-17 (Phase 5)
+- Duplicate detection also matches a WhatsApp number against client phones; client export includes messages.
+- `CREDENTIALS_ENCRYPTION_KEY` is required in production; `META_GRAPH_API_VERSION` defaults to `v26.0`.
+
 ### Added — 2026-12-17 (Phase 4)
 - Migrations 1400–1900: clients CRM fields and duplicates, client identities, append-only consent records, single
   `client_memory` with restricted text and operational rules, merge/revert, client export and erasure, memory rules in

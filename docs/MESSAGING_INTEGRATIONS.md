@@ -33,6 +33,12 @@ type MessagingCapabilities = {
 
 ## 2. Provider facts (validated 2026-12-17)
 
+> Phase 5 re-check (2026-12-17): LINE signature (`x-line-signature`, HMAC-SHA256 base64 of the raw UTF-8 body with the
+> channel secret) and Meta signature (`X-Hub-Signature-256: sha256=<hex>`, app secret) confirmed; Instagram send
+> endpoint `POST graph.instagram.com/v26.0/<IG_ID>/messages` with `instagram_business_basic` +
+> `instagram_business_manage_messages`, 24 h window, text ≤ 1000 bytes. Instagram webhook payload shape and the
+> WhatsApp Graph version must still be confirmed with a real test app (P5-08).
+
 ### WhatsApp Business Platform (Cloud API)
 - Pricing is **per message** (since 2025-07-01); only **template** messages are charged, by category
   (marketing / utility / authentication) and recipient country. Non-template messages are free but only inside the
