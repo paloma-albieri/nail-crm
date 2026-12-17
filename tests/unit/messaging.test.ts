@@ -204,7 +204,7 @@ describe("send adapters (no network: injected fetch)", () => {
     credentials: { accessToken: "t", channelAccessToken: "t" },
     to: "U1",
     text: "olá",
-    idempotencyKey: "6f1c2a7e-8f61-4b8e-9d2b-3d8d2c1f0a11",
+    idempotencyKey: crypto.randomUUID(),
   };
   const fetchReturning =
     (status: number, body: unknown, headers: Record<string, string> = {}): HttpFetch =>
