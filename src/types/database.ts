@@ -23,7 +23,91 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "audit_logs": {
+            "appointment_items": {
+                  Row: {
+                    "addon_id": string | null,"appointment_id": string,"buffer_minutes": number,"duration_minutes": number,"id": string,"item_type": Database["public"]['Enums']["item_type"],"name_snapshot": NonNullable<Json>,"position": number,"price_minor": number | null,"service_id": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "addon_id"?: string | null,"appointment_id": string,"buffer_minutes"?: number,"duration_minutes": number,"id"?: string,"item_type": Database["public"]['Enums']["item_type"],"name_snapshot": NonNullable<Json>,"position": number,"price_minor"?: number | null,"service_id"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "addon_id"?: string | null,"appointment_id"?: string,"buffer_minutes"?: number,"duration_minutes"?: number,"id"?: string,"item_type"?: Database["public"]['Enums']["item_type"],"name_snapshot"?: NonNullable<Json>,"position"?: number,"price_minor"?: number | null,"service_id"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointment_items_addon_fk"
+      columns: ["workspace_id","addon_id"]
+isOneToOne: false
+      referencedRelation: "service_addons"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "appointment_items_appointment_fk"
+      columns: ["workspace_id","appointment_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "appointment_items_service_fk"
+      columns: ["workspace_id","service_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["workspace_id","id"]
+    }
+                  ]
+                },"appointment_status_history": {
+                  Row: {
+                    "actor_id": string | null,"actor_type": Database["public"]['Enums']["status_actor"],"appointment_id": string,"from_status": Database["public"]['Enums']["appointment_status"] | null,"id": string,"occurred_at": string,"reason": string | null,"to_status": Database["public"]['Enums']["appointment_status"],"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actor_id"?: string | null,"actor_type": Database["public"]['Enums']["status_actor"],"appointment_id": string,"from_status"?: Database["public"]['Enums']["appointment_status"] | null,"id"?: string,"occurred_at"?: string,"reason"?: string | null,"to_status": Database["public"]['Enums']["appointment_status"],"workspace_id": string
+                  }
+                  Update: {
+                    "actor_id"?: string | null,"actor_type"?: Database["public"]['Enums']["status_actor"],"appointment_id"?: string,"from_status"?: Database["public"]['Enums']["appointment_status"] | null,"id"?: string,"occurred_at"?: string,"reason"?: string | null,"to_status"?: Database["public"]['Enums']["appointment_status"],"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointment_status_history_appointment_fk"
+      columns: ["workspace_id","appointment_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["workspace_id","id"]
+    }
+                  ]
+                },"appointments": {
+                  Row: {
+                    "attendance_status": Database["public"]['Enums']["attendance_status"],"blocked_until": string,"blocks_time": boolean | null,"buffer_minutes": number,"cancel_reason": string | null,"client_id": string,"created_at": string,"created_by": string | null,"currency": string,"end_at": string,"hold_expires_at": string | null,"id": string,"idempotency_key": string,"notes": string | null,"price_is_estimate": boolean,"rescheduled_from_id": string | null,"slot": unknown,"source": Database["public"]['Enums']["appointment_source"],"start_at": string,"status": Database["public"]['Enums']["appointment_status"],"total_duration_minutes": number,"total_price_minor": number | null,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "attendance_status"?: Database["public"]['Enums']["attendance_status"],"blocked_until": string,"blocks_time"?: never,"buffer_minutes"?: number,"cancel_reason"?: string | null,"client_id": string,"created_at"?: string,"created_by"?: string | null,"currency": string,"end_at": string,"hold_expires_at"?: string | null,"id"?: string,"idempotency_key": string,"notes"?: string | null,"price_is_estimate"?: boolean,"rescheduled_from_id"?: string | null,"slot"?: never,"source": Database["public"]['Enums']["appointment_source"],"start_at": string,"status": Database["public"]['Enums']["appointment_status"],"total_duration_minutes": number,"total_price_minor"?: number | null,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "attendance_status"?: Database["public"]['Enums']["attendance_status"],"blocked_until"?: string,"blocks_time"?: never,"buffer_minutes"?: number,"cancel_reason"?: string | null,"client_id"?: string,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"end_at"?: string,"hold_expires_at"?: string | null,"id"?: string,"idempotency_key"?: string,"notes"?: string | null,"price_is_estimate"?: boolean,"rescheduled_from_id"?: string | null,"slot"?: never,"source"?: Database["public"]['Enums']["appointment_source"],"start_at"?: string,"status"?: Database["public"]['Enums']["appointment_status"],"total_duration_minutes"?: number,"total_price_minor"?: number | null,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appointments_client_fk"
+      columns: ["workspace_id","client_id"]
+isOneToOne: false
+      referencedRelation: "clients"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "appointments_rescheduled_from_fk"
+      columns: ["workspace_id","rescheduled_from_id"]
+isOneToOne: false
+      referencedRelation: "appointments"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "appointments_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"audit_logs": {
                   Row: {
                     "action": string,"actor_id": string | null,"actor_type": Database["public"]['Enums']["audit_actor_type"],"id": string,"metadata": NonNullable<Json>,"occurred_at": string,"target_id": string | null,"target_type": string | null,"workspace_id": string | null
                   }
@@ -79,6 +163,66 @@ isOneToOne: false
       foreignKeyName: "business_settings_workspace_id_fkey"
       columns: ["workspace_id"]
 isOneToOne: true
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"calendar_blocks": {
+                  Row: {
+                    "created_at": string,"id": string,"kind": Database["public"]['Enums']["block_kind"],"period": unknown,"reason": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["block_kind"],"period": unknown,"reason"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"kind"?: Database["public"]['Enums']["block_kind"],"period"?: unknown,"reason"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "calendar_blocks_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"clients": {
+                  Row: {
+                    "created_at": string,"deleted_at": string | null,"email": string | null,"extra_minutes_default": number,"full_name": string,"id": string,"phone_e164": string | null,"preferred_locale": string | null,"preferred_name": string | null,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"deleted_at"?: string | null,"email"?: string | null,"extra_minutes_default"?: number,"full_name": string,"id"?: string,"phone_e164"?: string | null,"preferred_locale"?: string | null,"preferred_name"?: string | null,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"deleted_at"?: string | null,"email"?: string | null,"extra_minutes_default"?: number,"full_name"?: string,"id"?: string,"phone_e164"?: string | null,"preferred_locale"?: string | null,"preferred_name"?: string | null,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "clients_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"domain_events": {
+                  Row: {
+                    "aggregate_id": string,"aggregate_type": string,"id": string,"occurred_at": string,"payload": NonNullable<Json>,"processed_at": string | null,"type": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aggregate_id": string,"aggregate_type": string,"id"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"type": string,"workspace_id": string
+                  }
+                  Update: {
+                    "aggregate_id"?: string,"aggregate_type"?: string,"id"?: string,"occurred_at"?: string,"payload"?: NonNullable<Json>,"processed_at"?: string | null,"type"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "domain_events_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
       referencedRelation: "workspaces"
       referencedColumns: ["id"]
     }
@@ -171,6 +315,72 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"service_addon_links": {
+                  Row: {
+                    "addon_id": string,"service_id": string,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "addon_id": string,"service_id": string,"workspace_id": string
+                  }
+                  Update: {
+                    "addon_id"?: string,"service_id"?: string,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_addon_links_workspace_id_addon_id_fkey"
+      columns: ["workspace_id","addon_id"]
+isOneToOne: false
+      referencedRelation: "service_addons"
+      referencedColumns: ["workspace_id","id"]
+    },{
+      foreignKeyName: "service_addon_links_workspace_id_service_id_fkey"
+      columns: ["workspace_id","service_id"]
+isOneToOne: false
+      referencedRelation: "services"
+      referencedColumns: ["workspace_id","id"]
+    }
+                  ]
+                },"service_addons": {
+                  Row: {
+                    "archived_at": string | null,"created_at": string,"currency": string,"duration_minutes": number,"id": string,"is_active": boolean,"name": NonNullable<Json>,"position": number,"price_minor": number,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"created_at"?: string,"currency": string,"duration_minutes": number,"id"?: string,"is_active"?: boolean,"name": NonNullable<Json>,"position"?: number,"price_minor": number,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"created_at"?: string,"currency"?: string,"duration_minutes"?: number,"id"?: string,"is_active"?: boolean,"name"?: NonNullable<Json>,"position"?: number,"price_minor"?: number,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "service_addons_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"services": {
+                  Row: {
+                    "archived_at": string | null,"buffer_minutes": number,"created_at": string,"currency": string,"description": Json | null,"duration_minutes": number,"id": string,"is_active": boolean,"maintenance_interval_days": number | null,"name": NonNullable<Json>,"position": number,"price_minor": number | null,"requires_manual_quote": boolean,"updated_at": string,"version": number,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "archived_at"?: string | null,"buffer_minutes"?: number,"created_at"?: string,"currency": string,"description"?: Json | null,"duration_minutes": number,"id"?: string,"is_active"?: boolean,"maintenance_interval_days"?: number | null,"name": NonNullable<Json>,"position"?: number,"price_minor"?: number | null,"requires_manual_quote"?: boolean,"updated_at"?: string,"version"?: number,"workspace_id": string
+                  }
+                  Update: {
+                    "archived_at"?: string | null,"buffer_minutes"?: number,"created_at"?: string,"currency"?: string,"description"?: Json | null,"duration_minutes"?: number,"id"?: string,"is_active"?: boolean,"maintenance_interval_days"?: number | null,"name"?: NonNullable<Json>,"position"?: number,"price_minor"?: number | null,"requires_manual_quote"?: boolean,"updated_at"?: string,"version"?: number,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "services_workspace_id_fkey"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"workspace_members": {
                   Row: {
                     "created_at": string,"role": Database["public"]['Enums']["member_role"],"user_id": string,"workspace_id": string
@@ -211,7 +421,84 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "can_write_workspace":
+            "_book_appointment":
+{ Args: { "p_actor_id": string,"p_actor_type": Database["public"]['Enums']["status_actor"],"p_addon_ids": (string)[],"p_client_id": string,"p_idempotency_key": string,"p_notes": string,"p_override": boolean,"p_rescheduled_from": string,"p_service_ids": (string)[],"p_source": Database["public"]['Enums']["appointment_source"],"p_start_at": string,"p_status": Database["public"]['Enums']["appointment_status"],"p_workspace_id": string }; Returns: {
+              "attendance_status": Database["public"]['Enums']["attendance_status"],
+"blocked_until": string,
+"blocks_time": boolean | null,
+"buffer_minutes": number,
+"cancel_reason": string | null,
+"client_id": string,
+"created_at": string,
+"created_by": string | null,
+"currency": string,
+"end_at": string,
+"hold_expires_at": string | null,
+"id": string,
+"idempotency_key": string,
+"notes": string | null,
+"price_is_estimate": boolean,
+"rescheduled_from_id": string | null,
+"slot": unknown,
+"source": Database["public"]['Enums']["appointment_source"],
+"start_at": string,
+"status": Database["public"]['Enums']["appointment_status"],
+"total_duration_minutes": number,
+"total_price_minor": number | null,
+"updated_at": string,
+"version": number,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"_expire_holds":
+{ Args: { "p_range": unknown,"p_workspace_id": string }; Returns: number
+                           },
+"_fail":
+{ Args: { "p_hint": string,"p_message"?: string }; Returns: undefined
+                           },
+"appointment_transition_allowed":
+{ Args: { "p_from": Database["public"]['Enums']["appointment_status"],"p_to": Database["public"]['Enums']["appointment_status"] }; Returns: boolean
+                           },
+"book_appointment":
+{ Args: { "p_addon_ids": (string)[],"p_client_id": string,"p_idempotency_key": string,"p_notes"?: string,"p_override"?: boolean,"p_service_ids": (string)[],"p_start_at": string,"p_status"?: Database["public"]['Enums']["appointment_status"],"p_workspace_id": string }; Returns: {
+              "attendance_status": Database["public"]['Enums']["attendance_status"],
+"blocked_until": string,
+"blocks_time": boolean | null,
+"buffer_minutes": number,
+"cancel_reason": string | null,
+"client_id": string,
+"created_at": string,
+"created_by": string | null,
+"currency": string,
+"end_at": string,
+"hold_expires_at": string | null,
+"id": string,
+"idempotency_key": string,
+"notes": string | null,
+"price_is_estimate": boolean,
+"rescheduled_from_id": string | null,
+"slot": unknown,
+"source": Database["public"]['Enums']["appointment_source"],
+"start_at": string,
+"status": Database["public"]['Enums']["appointment_status"],
+"total_duration_minutes": number,
+"total_price_minor": number | null,
+"updated_at": string,
+"version": number,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"can_write_workspace":
 { Args: { "ws": string }; Returns: boolean
                            },
 "cancel_account_deletion":
@@ -254,11 +541,32 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"create_calendar_block":
+{ Args: { "p_end_at": string,"p_kind": Database["public"]['Enums']["block_kind"],"p_reason"?: string,"p_start_at": string,"p_workspace_id": string }; Returns: {
+              "created_at": string,
+"id": string,
+"kind": Database["public"]['Enums']["block_kind"],
+"period": unknown,
+"reason": string | null,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "calendar_blocks"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "create_workspace":
 { Args: { "p_country_code": string,"p_currency": string,"p_description"?: string,"p_locale": string,"p_name": string,"p_timezone": string }; Returns: string
                            },
+"expire_stale_holds":
+{ Args: Record<PropertyKey, never>; Returns: number
+                           },
 "has_workspace_role":
 { Args: { "required": Database["public"]['Enums']["member_role"],"ws": string }; Returns: boolean
+                           },
+"is_localized_text":
+{ Args: { "max_len": number,"value": Json }; Returns: boolean
                            },
 "is_platform_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -295,15 +603,83 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"reschedule_appointment":
+{ Args: { "p_appointment_id": string,"p_expected_version": number,"p_idempotency_key": string,"p_new_start_at": string,"p_override"?: boolean }; Returns: {
+              "attendance_status": Database["public"]['Enums']["attendance_status"],
+"blocked_until": string,
+"blocks_time": boolean | null,
+"buffer_minutes": number,
+"cancel_reason": string | null,
+"client_id": string,
+"created_at": string,
+"created_by": string | null,
+"currency": string,
+"end_at": string,
+"hold_expires_at": string | null,
+"id": string,
+"idempotency_key": string,
+"notes": string | null,
+"price_is_estimate": boolean,
+"rescheduled_from_id": string | null,
+"slot": unknown,
+"source": Database["public"]['Enums']["appointment_source"],
+"start_at": string,
+"status": Database["public"]['Enums']["appointment_status"],
+"total_duration_minutes": number,
+"total_price_minor": number | null,
+"updated_at": string,
+"version": number,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "set_availability_rules":
 { Args: { "p_rules": Json,"p_workspace_id": string }; Returns: number
                            },
+"transition_appointment":
+{ Args: { "p_appointment_id": string,"p_expected_version": number,"p_reason"?: string,"p_to": Database["public"]['Enums']["appointment_status"] }; Returns: {
+              "attendance_status": Database["public"]['Enums']["attendance_status"],
+"blocked_until": string,
+"blocks_time": boolean | null,
+"buffer_minutes": number,
+"cancel_reason": string | null,
+"client_id": string,
+"created_at": string,
+"created_by": string | null,
+"currency": string,
+"end_at": string,
+"hold_expires_at": string | null,
+"id": string,
+"idempotency_key": string,
+"notes": string | null,
+"price_is_estimate": boolean,
+"rescheduled_from_id": string | null,
+"slot": unknown,
+"source": Database["public"]['Enums']["appointment_source"],
+"start_at": string,
+"status": Database["public"]['Enums']["appointment_status"],
+"total_duration_minutes": number,
+"total_price_minor": number | null,
+"updated_at": string,
+"version": number,
+"workspace_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "appointments"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "write_audit_log":
 { Args: { "p_action": string,"p_actor_id": string,"p_actor_type": Database["public"]['Enums']["audit_actor_type"],"p_metadata"?: Json,"p_target_id": string,"p_target_type": string,"p_workspace_id": string }; Returns: string
                            }
           }
           Enums: {
-            "audit_actor_type": "user"|"platform_admin"|"system"|"ai","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
+            "appointment_source": "professional"|"ai"|"client_link"|"import","appointment_status": "requested"|"pending_approval"|"confirmed"|"completed"|"cancelled"|"no_show"|"rejected"|"expired","attendance_status": "not_requested"|"requested"|"confirmed"|"declined"|"no_response","audit_actor_type": "user"|"platform_admin"|"system"|"ai","block_kind": "holiday"|"day_off"|"break"|"manual","item_type": "service"|"addon","legal_document_kind": "terms"|"privacy","member_role": "workspace_owner","onboarding_step": "personal_info"|"business_info"|"regional_settings"|"services"|"working_hours"|"appointment_rules"|"ai_assistant"|"channels"|"automations"|"subscription"|"test_conversation"|"activation","platform_role": "platform_admin","privacy_request_status": "received"|"verifying"|"in_progress"|"completed"|"rejected"|"cancelled","privacy_request_subject": "account"|"client","privacy_request_type": "export"|"correction"|"deletion","status_actor": "professional"|"ai"|"system"|"client","workspace_status": "onboarding"|"active"|"suspended"|"pending_deletion"|"deleted"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -423,7 +799,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "audit_actor_type": ["user", "platform_admin", "system", "ai"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
+            "appointment_source": ["professional", "ai", "client_link", "import"],"appointment_status": ["requested", "pending_approval", "confirmed", "completed", "cancelled", "no_show", "rejected", "expired"],"attendance_status": ["not_requested", "requested", "confirmed", "declined", "no_response"],"audit_actor_type": ["user", "platform_admin", "system", "ai"],"block_kind": ["holiday", "day_off", "break", "manual"],"item_type": ["service", "addon"],"legal_document_kind": ["terms", "privacy"],"member_role": ["workspace_owner"],"onboarding_step": ["personal_info", "business_info", "regional_settings", "services", "working_hours", "appointment_rules", "ai_assistant", "channels", "automations", "subscription", "test_conversation", "activation"],"platform_role": ["platform_admin"],"privacy_request_status": ["received", "verifying", "in_progress", "completed", "rejected", "cancelled"],"privacy_request_subject": ["account", "client"],"privacy_request_type": ["export", "correction", "deletion"],"status_actor": ["professional", "ai", "system", "client"],"workspace_status": ["onboarding", "active", "suspended", "pending_deletion", "deleted"]
           }
         }
 } as const

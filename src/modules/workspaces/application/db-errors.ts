@@ -15,7 +15,9 @@ export function mapDbError(error: Pick<PostgrestError, "code" | "hint">): ErrorC
     case "23505":
       return "CONFLICT";
     case "P0001":
-      return error.hint === "WORKSPACE_LIMIT" ? "WORKSPACE_LIMIT" : "CONFLICT";
+      if (error.hint === "WORKSPACE_LIMIT") return "WORKSPACE_LIMIT";
+      if (error.hint === "CURRENCY_LOCKED") return "CURRENCY_LOCKED";
+      return "CONFLICT";
     case "P0002":
       return "NOT_FOUND";
     default:

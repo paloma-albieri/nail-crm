@@ -20,6 +20,7 @@ export const AVAILABLE_STEPS: ReadonlySet<OnboardingStep> = new Set([
   "personal_info",
   "business_info",
   "regional_settings",
+  "services",
   "working_hours",
   "appointment_rules",
 ]);

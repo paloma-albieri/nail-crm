@@ -6,9 +6,9 @@ import { useState, useTransition } from "react";
 import { withLocale } from "@/components/shared/use-action-form";
 import { Button } from "@/components/ui/button";
 import type { ErrorCode } from "@/lib/result";
-import { skipStepAction } from "../application/actions";
+import { continueServicesStep, skipStepAction } from "../application/actions";
 
-export function SkipStepButton({ step }: { step: string }) {
+export function SkipStepButton({ step, mode = "skip" }: { step: string; mode?: "skip" | "continue" }) {
   const t = useTranslations();
   const router = useRouter();
   const locale = useLocale();
@@ -18,17 +18,17 @@ export function SkipStepButton({ step }: { step: string }) {
     <div className="flex flex-col gap-1">
       <Button
         type="button"
-        variant="ghost"
+        variant={mode === "continue" ? "primary" : "ghost"}
         disabled={pending}
         onClick={() =>
           startTransition(async () => {
-            const result = await skipStepAction(step);
+            const result = mode === "continue" ? await continueServicesStep() : await skipStepAction(step);
             if (result.ok) router.push(withLocale(result.data.redirectTo, locale));
             else setError(result.error.code);
           })
         }
       >
-        {t("onboarding.skip")}
+        {mode === "continue" ? t("onboarding.saveAndContinue") : t("onboarding.skip")}
       </Button>
       {error ? (
         <p role="alert" className="text-destructive text-sm">

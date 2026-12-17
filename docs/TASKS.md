@@ -258,6 +258,47 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   dependencies: ['Phase 5 workers (ADR-0004)']
 ```
 
+## Phase 3 — Services & scheduling (2026-12-17)
+
+```yaml
+- id: P3-01
+  title: Minimal clients table (Phase 4 extends) + clients list/create/edit + quick create in booking
+  status: completed
+  test_evidence: ["pgTAP 03 (isolation, B cannot edit); unit phone normalisation; E2E client create with JP/BR phone"]
+- id: P3-02
+  title: Service catalog + add-ons + links, workspace currency trigger and currency lock
+  status: completed
+  test_evidence: ["pgTAP 03 (currency forced/locked, composite FK across workspaces); integration currency; E2E create service"]
+- id: P3-03
+  title: calendar_blocks + create_calendar_block (rejects periods with appointments) + blocks page
+  status: completed
+  test_evidence: ["pgTAP 03 (block created, booking over block rejected, B cannot block A)"]
+- id: P3-04
+  title: appointments, items (snapshots), status history (append-only), domain_events outbox
+  status: completed
+  test_evidence: ["pgTAP 03 (items snapshotted, history recorded, no direct writes, outbox invisible)"]
+- id: P3-05
+  title: book / transition / reschedule RPCs with idempotency, advisory lock, overrides audited, stale holds expired
+  status: completed
+  test_evidence: ["integration T-SCH-01 (50 parallel -> 1), T-SCH-02 (same key -> same row); pgTAP T-SCH-03/04"]
+- id: P3-06
+  title: Slot search (pure, DST-safe, injectable clock) + state machine + totals mirroring SQL
+  status: completed
+  test_evidence: ["unit scheduling.test.ts (Tokyo day borders, Sao Paulo 2018/2019 DST, buffers, lead time)"]
+- id: P3-07
+  title: UI - services, clients, calendar day/week/list, new appointment, appointment detail actions, dashboard today
+  status: completed
+  test_evidence: ["E2E scheduling.spec (both locales, desktop + mobile): book, conflict error, cancel frees slot; axe on new pages"]
+- id: P3-08
+  title: Onboarding step 4 (services) functional; requires one active service
+  status: completed
+  test_evidence: ["E2E onboarding creates the first service; unit onboarding-steps"]
+- id: P3-09
+  title: Schedule expire_stale_holds() every minute
+  status: todo
+  dependencies: ['Phase 5 workers (ADR-0004); bookings already expire overlapping holds inline']
+```
+
 ## Backlog by phase (epics, prioritised)
 
 | Epic | Phase | Priority | Depends on |

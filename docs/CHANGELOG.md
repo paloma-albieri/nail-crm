@@ -4,6 +4,21 @@ All notable changes to this project. Format based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added — 2026-12-17 (Phase 3)
+- Migrations 0900–1300: minimal clients, service catalog + add-ons, calendar blocks, appointments (DB-enforced no double
+  booking), items with snapshots, status history, domain events outbox, booking/transition/reschedule/block RPCs.
+- Services, clients and scheduling modules; pure slot search with DST-safe timezone handling.
+- Screens: services and add-ons, clients, calendar (day/week/list), new appointment with suggested times, appointment
+  detail (confirm, complete, no-show, cancel, reschedule), calendar blocks, today's agenda on the dashboard.
+- Onboarding step 4 (services) is functional.
+- Tests: pgTAP 03 (64), integration scheduling (T-SCH-01 50 concurrent bookings -> 1), unit scheduling/catalog, E2E
+  scheduling in both locales.
+
+### Changed — 2026-12-17 (Phase 3)
+- Min lead time applies only to AI/client bookings; the professional can book any future time (BR-036).
+- Workspace currency is locked once services exist (BR-011).
+- Supabase server client marks requests as dynamic (`io()`), removing Cache Components prerender warnings.
+
 ### Added — 2026-12-17 (Phase 2)
 - Migrations 0300–0800: write guard + update audit, business_settings, availability_rules (DB-enforced no overlap),
   onboarding_progress + `complete_onboarding_step`, `create_workspace`, privacy_requests + account deletion RPCs.
