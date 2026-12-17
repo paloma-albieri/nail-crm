@@ -1,0 +1,120 @@
+{
+  "common": {
+    "appName": "Nail CRM",
+    "tagline": "あなたがネイルに集中している間、Nail CRM がお客様をお迎えします。",
+    "loading": "読み込み中…",
+    "language": "言語",
+    "comingSoon": "近日公開",
+    "backToHome": "トップへ戻る",
+    "skipToContent": "本文へスキップ",
+    "close": "閉じる",
+    "cancel": "キャンセル",
+    "confirm": "確認",
+    "retry": "再試行"
+  },
+  "nav": {
+    "features": "機能",
+    "pricing": "料金プラン",
+    "help": "ヘルプ",
+    "login": "ログイン",
+    "register": "新規登録",
+    "dashboard": "今日",
+    "calendar": "予約表",
+    "inbox": "メッセージ",
+    "clients": "お客様",
+    "more": "その他",
+    "services": "メニュー",
+    "assistant": "AIアシスタント",
+    "finance": "売上管理",
+    "settings": "設定",
+    "logout": "ログアウト",
+    "mainNavigation": "メインナビゲーション",
+    "adminOverview": "概要",
+    "adminArea": "プラットフォーム管理"
+  },
+  "home": {
+    "title": "予約と接客を任せられる、あなた専用のAI受付",
+    "subtitle": "WhatsApp・Instagram・LINEでお客様に対応し、予約を整理し、お一人おひとりの好みを覚えます。",
+    "cta": "アカウントを作成",
+    "secondaryCta": "ログインはこちら",
+    "highlights": {
+      "scheduling": "ダブルブッキングのない予約管理",
+      "memory": "お客様ごとのカルテ",
+      "assistant": "代わりに返信するアシスタント"
+    }
+  },
+  "pages": {
+    "features": "機能",
+    "pricing": "料金プラン",
+    "help": "ヘルプセンター",
+    "placeholder": "このページは準備中です。"
+  },
+  "legal": {
+    "terms": "利用規約",
+    "privacy": "プライバシーポリシー",
+    "draftNotice": "暫定版 {version}。公開前に法務レビューを行います。",
+    "acceptLabel": "<terms>利用規約</terms>および<privacy>プライバシーポリシー</privacy>を読み、同意します。"
+  },
+  "auth": {
+    "loginTitle": "ログイン",
+    "loginSubtitle": "Nail CRM のアカウントにログインします。",
+    "registerTitle": "新規登録",
+    "registerSubtitle": "予約と接客の管理を始めましょう。",
+    "forgotTitle": "パスワードをお忘れの方",
+    "forgotSubtitle": "新しいパスワードを設定するためのリンクをお送りします。",
+    "resetTitle": "新しいパスワードの設定",
+    "checkEmailTitle": "メールをご確認ください",
+    "checkEmailBody": "ご入力のアドレスが正しければ、リンク付きのメールが届きます。リンクを開いて手続きを続けてください。",
+    "displayName": "お名前",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "newPassword": "新しいパスワード",
+    "passwordHint": "英字と数字を含む10文字以上で設定してください。",
+    "submitLogin": "ログイン",
+    "submitRegister": "登録する",
+    "submitForgot": "リンクを送信",
+    "submitReset": "パスワードを保存",
+    "forgotLink": "パスワードをお忘れの方",
+    "noAccount": "アカウントをお持ちでない方",
+    "haveAccount": "すでにアカウントをお持ちの方",
+    "passwordUpdated": "パスワードを更新しました。ログイン済みです。",
+    "linkInvalid": "リンクが無効か、有効期限が切れています。もう一度お試しください。",
+    "logoutDone": "ログアウトしました。"
+  },
+  "validation": {
+    "required": "必須項目です。",
+    "email": "有効なメールアドレスを入力してください。",
+    "passwordLength": "パスワードは10文字以上で入力してください。",
+    "passwordComplexity": "パスワードには英字と数字を含めてください。",
+    "displayNameLength": "1〜120文字で入力してください。",
+    "acceptTerms": "続行するには規約への同意が必要です。"
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません。",
+    "EMAIL_NOT_CONFIRMED": "ログインする前にメールアドレスの確認を完了してください。",
+    "WEAK_PASSWORD": "より安全なパスワードを設定してください。",
+    "RATE_LIMITED": "試行回数が多すぎます。しばらくしてから再度お試しください。",
+    "VALIDATION_FAILED": "入力内容をご確認ください。",
+    "SESSION_REQUIRED": "セッションの有効期限が切れました。再度ログインしてください。",
+    "INTERNAL": "エラーが発生しました。しばらくしてから再度お試しください。",
+    "notFoundTitle": "ページが見つかりません",
+    "notFoundBody": "お探しのページは存在しません。",
+    "genericTitle": "エラーが発生しました"
+  },
+  "dashboard": {
+    "greeting": "こんにちは、{name}さん",
+    "greetingFallback": "こんにちは",
+    "setupTitle": "サロンの設定を始めましょう",
+    "setupBody": "ワークスペースの作成と初期設定ガイドは次のフェーズで追加されます。",
+    "signedInAs": "{email} でログイン中"
+  },
+  "admin": {
+    "overviewTitle": "プラットフォーム概要",
+    "overviewBody": "指標と管理機能はフェーズ9で追加されます。",
+    "forbidden": "プラットフォーム管理者のみアクセスできます。"
+  },
+  "dev": {
+    "uiTitle": "UIコンポーネント",
+    "sandbox": "サンドボックス"
+  }
+}

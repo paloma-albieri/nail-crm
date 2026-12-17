@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/* Design tokens — docs/DESIGN_SYSTEM.md §2 (contrast-validated, WCAG 2.2 AA). */
+:root {
+  --background: #f8f7f4;
+  --surface: #ffffff;
+  --foreground: #252420;
+  --primary: #65534a;
+  --primary-foreground: #ffffff;
+  --secondary: #e9e2da;
+  --muted: #f0eeea;
+  --muted-foreground: #6b6762;
+  --accent: #b8957b;
+  --accent-text: #8a6a55;
+  --border: #e5e1dc;
+  --input-border: #8f8981;
+  --success: #3f6b54;
+  --warning: #8c6428;
+  --warning-fill: #b4873d;
+  --destructive: #a14545;
+  --ring: #65534a;
+  --radius: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-border: var(--border);
+  --color-input: var(--input-border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-fill: var(--warning-fill);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --font-sans: var(--font-inter), var(--font-noto-sans-jp), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), var(--font-noto-sans-jp), ui-serif, Georgia, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+:lang(ja) body,
+:lang(ja-JP) body {
+  line-height: 1.75;
+  word-break: auto-phrase;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

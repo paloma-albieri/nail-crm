@@ -1,5 +1,53 @@
 # Progress
 
+## 2026-12-17 — Phase 1 (Project foundation)
+
+**Status:** implemented and verified locally; awaiting review and first CI run on GitHub. Phase 2 **not started**.
+
+### What was implemented
+- Next.js 16.5.3 (App Router, Cache Components, proxy), React 19.3, TypeScript 5.9 strict
+  (`noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`).
+- i18n with next-intl (pt-BR, ja-JP) via `[locale]` + `next/root-params`; 94 keys with parity check; money and timezone
+  formatters (`src/lib/money.ts`, `src/lib/time.ts`).
+- Design tokens (contrast-validated) and base components; public layout, app shell (desktop sidebar + mobile bottom nav),
+  admin shell; `/dev/ui` showcase (404 in production).
+- Supabase local stack, migrations `20261217000100` (extensions, shared triggers) and `20261217000200` (profiles,
+  workspaces, workspace_members, legal_documents, legal_acceptances, audit_logs, RLS forced, helper functions,
+  new-user trigger recording terms acceptance). Seed with legal document versions.
+- Auth: sign-up with terms acceptance, e-mail verification (token-hash link → `/auth/confirm`), login, logout,
+  forgot/reset password, protected `/app` and `/admin` (proxy redirect + server-side `requireUser()`), open-redirect
+  protection, no account enumeration.
+- Logger with redaction, `/api/health`, security headers, env validation with production guards.
+- ESLint (module boundaries, service-client guard), Prettier, GitHub Actions CI, Dependabot.
+
+### Test results (real, local, 2026-12-17)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck | `pnpm typecheck` | pass |
+| Lint | `pnpm lint` | 0 problems |
+| Format | `pnpm format:check` | pass |
+| i18n | `pnpm i18n:check` | 94 keys, parity OK |
+| Unit | `pnpm test` | 35/35 |
+| DB (pgTAP, RLS) | `pnpm test:db` | 30/30 |
+| Integration (Supabase) | `pnpm test:integration` | 4/4 |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 28/28 |
+| Service key absent from client bundle | grep `.next/static` | 0 matches |
+
+### Known limitations / deferred (documented in ADR-0011)
+- Sentry, nonce-based CSP and toast component deferred to Phase 2.
+- No ESLint rule for hard-coded JSX strings yet (parity script only).
+- Lighthouse not run (no Lighthouse CI yet); a11y measured with axe only.
+- Legal pages are placeholders pending legal review.
+- CI has not run on GitHub yet (workflow added in this phase).
+- Sandbox quirks: Supabase images pulled from Docker Hub (`SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`);
+  E2E used system Chrome (`PW_CHANNEL=chrome`). CI uses the defaults.
+
+### Next recommended step
+Review Phase 1, merge, confirm CI green on GitHub, then Phase 2 (workspace creation + onboarding).
+
+---
+
 ## 2026-12-17 — Phase 0 (Product & architecture foundation)
 
 **Status:** completed. Architecture approved by Paloma on 2026-12-17 (D-01). Phase 1 **not started** — ready to start (repository attached); awaiting go-ahead. Database region (D-03) decided: Tokyo for now.

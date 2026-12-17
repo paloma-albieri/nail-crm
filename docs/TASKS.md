@@ -22,130 +22,130 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   title: Repository bootstrap (move Phase 0 docs, tooling files)
   domain: platform
   priority: P0
-  status: pending
+  status: completed
   dependencies: []
   acceptance_criteria: ['Repo contains docs, CLAUDE.md, .env.example, .gitignore, .nvmrc']
-  test_evidence: []
+  test_evidence: ["repo initialised; Phase 0 docs committed (4f50fe8)"]
 - id: P1-02
   title: Initialize Next.js 16.x (latest patched) with TypeScript strict
   domain: platform
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-01']
   acceptance_criteria: ['pnpm build passes', 'strict flags enabled']
-  test_evidence: []
+  test_evidence: ["next@16.5.3, strict TS flags incl. noUncheckedIndexedAccess + exactOptionalPropertyTypes; pnpm build OK"]
 - id: P1-03
   title: ESLint, Prettier, module-boundary and no-literal-string rules
   domain: platform
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-02']
   acceptance_criteria: ['pnpm lint clean', 'cross-module internal import fails lint']
-  test_evidence: []
+  test_evidence: ["eslint . = 0 problems; module-boundary rule active; prettier --check OK. Literal-string lint rule NOT added (i18n check script instead)"]
 - id: P1-04
   title: Tailwind v4 + shadcn/ui + accessible design tokens + fonts
   domain: design-system
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-02']
   acceptance_criteria: ['tokens match DESIGN_SYSTEM §2', 'axe 0 serious issues on /dev/ui']
-  test_evidence: []
+  test_evidence: ["tokens from DESIGN_SYSTEM §2 in globals.css; axe 0 serious/critical on 8 pages × 2 viewports"]
 - id: P1-05
   title: Base UI components
   domain: design-system
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-04']
   acceptance_criteria: ['components render in both locales', 'unit tests for variants']
-  test_evidence: []
+  test_evidence: ["Button, Input, Label, Select, Card, Badge, Skeleton, Alert, Dialog/Sheet, Tabs, EmptyState, ErrorState, ConfirmDialog, FormField; /dev/ui showcase (404 in prod). Toast deferred"]
 - id: P1-06
   title: Public, app (sidebar + bottom nav) and admin shells
   domain: design-system
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-05', 'P1-07']
   acceptance_criteria: ['mobile and desktop Playwright screenshots']
-  test_evidence: []
+  test_evidence: ["public layout, app shell (sidebar desktop / bottom nav mobile), admin shell; E2E mobile + desktop"]
 - id: P1-07
   title: next-intl with [locale] routing, pt-BR/ja-JP, Zod error map, money/date formatters
   domain: i18n
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-02']
   acceptance_criteria: ['key parity check in CI', 'JPY/BRL/date formatting tests']
-  test_evidence: []
+  test_evidence: ["next-intl root-params; 94 keys parity; money/time unit tests (JPY/BRL, Tokyo/São Paulo, BR historic DST)"]
 - id: P1-08
   title: Validated env config with production guards
   domain: platform
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-02']
   acceptance_criteria: ['boot fails with invalid env', 'sandbox flags rejected in production']
-  test_evidence: []
+  test_evidence: ["Zod env with production guards; 4 unit tests"]
 - id: P1-09
   title: Supabase local init + extensions + shared trigger functions
   domain: database
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-01']
   acceptance_criteria: ['supabase db reset OK']
-  test_evidence: []
+  test_evidence: ["supabase CLI 3.6.0, Postgres 17, extensions + shared trigger fns; db reset OK"]
 - id: P1-10
   title: Core identity schema + RLS + pgTAP cross-tenant tests
   domain: database
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-09']
   acceptance_criteria: ['supabase test db green', "user B cannot read A's rows"]
-  test_evidence: []
+  test_evidence: ["profiles, workspaces, workspace_members, legal_documents, legal_acceptances, audit_logs + RLS forced; pgTAP 30/30"]
 - id: P1-11
   title: Typed Supabase clients with server-only guard
   domain: platform
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-10']
   acceptance_criteria: ['service client absent from client bundle']
-  test_evidence: []
+  test_evidence: ["server/browser/service/proxy clients; service client behind server-only + lint rule"]
 - id: P1-12
   title: Auth flows: sign-up, verification, login, logout, reset, route protection, terms acceptance
   domain: auth
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-07', 'P1-11']
   acceptance_criteria: ['E2E green in pt-BR and ja-JP on mobile and desktop']
-  test_evidence: []
+  test_evidence: ["sign-up (terms acceptance), e-mail verification, login, logout, forgot/reset password; E2E 28/28 (pt-BR + ja-JP, desktop + mobile)"]
 - id: P1-13
   title: Test infrastructure (Vitest projects, Playwright, pgTAP, axe, helpers)
   domain: qa
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-02', 'P1-09']
   acceptance_criteria: ['all suites runnable with one command each']
-  test_evidence: []
+  test_evidence: ["vitest unit 35/35, integration 4/4, pgTAP 30/30, playwright 28/28 + axe"]
 - id: P1-14
   title: GitHub Actions CI pipeline
   domain: devops
   priority: P0
-  status: pending
+  status: review
   dependencies: ['P1-13']
   acceptance_criteria: ['required checks green on PR']
-  test_evidence: []
+  test_evidence: [".github/workflows/ci.yml + dependabot; first run on GitHub pending"]
 - id: P1-15
   title: Logger with redaction, Sentry SDK, /api/health
   domain: observability
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-02']
   acceptance_criteria: ['redaction unit test passes']
-  test_evidence: []
+  test_evidence: ["pino logger with redaction (unit-tested), /api/health. Sentry deferred to Phase 2 (ADR-0011)"]
 - id: P1-16
   title: Update docs and record evidence
   domain: docs
   priority: P0
-  status: pending
+  status: completed
   dependencies: ['P1-01..P1-15']
   acceptance_criteria: ['PROGRESS/TASKS/CHANGELOG updated with real results']
-  test_evidence: []
+  test_evidence: ["README, CLAUDE.md commands, PROGRESS, CHANGELOG, ADR-0011 updated"]
 ```
 
 ## External track (start in parallel, owner: product owner)

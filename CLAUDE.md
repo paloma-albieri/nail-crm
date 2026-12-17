@@ -43,7 +43,7 @@ Accepted ADRs live in `docs/adr/`. Pending decisions live in `docs/OPEN_DECISION
 
 ## 5. Stack
 
-Next.js 16.x (pin latest patched release), React 19, TypeScript strict, Tailwind CSS, shadcn/ui, Lucide,
+Next.js 16.5.3, React 19.3, TypeScript 5.9 (eslint-config-next requires < 6.1), TypeScript strict, Tailwind CSS, shadcn/ui, Lucide,
 React Hook Form, Zod, TanStack Query (only for client-side server state), next-intl, date-fns + @date-fns/tz,
 Supabase, OpenAI (behind `AiProvider`), Stripe Billing (pending regional validation), Resend,
 Vitest, Playwright, pgTAP, GitHub Actions, Vercel, Sentry.
@@ -87,24 +87,35 @@ Every new dependency must be justified in the PR description and compatible with
 See `docs/ARCHITECTURE.md §6`. Key folders: `src/app`, `src/modules/*`, `src/integrations/*`, `src/i18n`,
 `supabase/migrations`, `supabase/tests`, `workers/`, `messages/`, `tests/{unit,integration,security,e2e}`, `docs/`.
 
-## 8. Commands (to be confirmed when Phase 1 creates them)
+## 8. Commands (verified in Phase 1)
 
 ```bash
 pnpm install
-pnpm dev                 # Next.js dev server
-pnpm typecheck           # tsc --noEmit
-pnpm lint                # eslint
+pnpm db:start            # local Supabase (Docker), minimal services; prints keys for .env.local
+pnpm dev                 # Next.js dev server (http://localhost:3000)
+pnpm typecheck           # next typegen + tsc --noEmit
+pnpm lint                # eslint (includes module-boundary rules)
 pnpm format              # prettier --write
-pnpm test                # vitest (unit)
-pnpm test:integration    # vitest against local Supabase Postgres
-pnpm test:db             # supabase test db (pgTAP: RLS, constraints)
-pnpm test:e2e            # playwright
+pnpm i18n:check          # pt-BR / ja-JP key parity
+pnpm test                # vitest unit
+pnpm test:db             # pgTAP (RLS, constraints) via supabase test db
+pnpm test:integration    # vitest against local Supabase (needs .env.local loaded)
 pnpm build               # next build
-supabase start           # local stack (Docker)
-supabase migration new <name>
-supabase db reset        # re-apply migrations + seed locally
-supabase gen types typescript --local > src/types/database.ts
+pnpm test:e2e            # playwright (desktop + mobile); needs running app + local Supabase
+pnpm verify              # everything above except e2e
+pnpm db:reset            # re-apply migrations + seed
+pnpm db:types            # regenerate src/types/database.ts
+pnpm exec supabase migration new <name>
 ```
+
+Environment quirks: in sandboxes where AWS ECR blobs are blocked, run Supabase with
+`SUPABASE_INTERNAL_IMAGE_REGISTRY=docker.io`; where Playwright browsers cannot be downloaded, use `PW_CHANNEL=chrome`.
+
+### Next.js 16.5 specifics (read `node_modules/next/dist/docs/` before writing Next code)
+- `cacheComponents` is ON: request data (cookies, searchParams, session) must be read inside `<Suspense>`.
+- `src/proxy.ts` replaces middleware; it is NOT a security boundary — use `requireUser()` (DAL) in pages/actions.
+- Locale comes from `next/root-params` (root layout is `src/app/[locale]/layout.tsx`). Server Actions and Route
+  Handlers cannot read root params: pass `locale` explicitly.
 
 ## 9. Migrations
 

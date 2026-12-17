@@ -1,0 +1,120 @@
+{
+  "common": {
+    "appName": "Nail CRM",
+    "tagline": "Enquanto você cuida das unhas, o Nail CRM cuida das suas clientes.",
+    "loading": "Carregando…",
+    "language": "Idioma",
+    "comingSoon": "Em breve",
+    "backToHome": "Voltar ao início",
+    "skipToContent": "Pular para o conteúdo",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "retry": "Tentar novamente"
+  },
+  "nav": {
+    "features": "Recursos",
+    "pricing": "Planos",
+    "help": "Ajuda",
+    "login": "Entrar",
+    "register": "Criar conta",
+    "dashboard": "Hoje",
+    "calendar": "Agenda",
+    "inbox": "Conversas",
+    "clients": "Clientes",
+    "more": "Mais",
+    "services": "Serviços",
+    "assistant": "Assistente IA",
+    "finance": "Financeiro",
+    "settings": "Configurações",
+    "logout": "Sair",
+    "mainNavigation": "Navegação principal",
+    "adminOverview": "Visão geral",
+    "adminArea": "Administração da plataforma"
+  },
+  "home": {
+    "title": "Sua recepcionista inteligente para agenda e atendimento",
+    "subtitle": "Atenda clientes no WhatsApp, Instagram e LINE, organize sua agenda e lembre do jeito de cada cliente.",
+    "cta": "Criar minha conta",
+    "secondaryCta": "Já tenho conta",
+    "highlights": {
+      "scheduling": "Agenda sem conflitos",
+      "memory": "Memória de cada cliente",
+      "assistant": "Assistente que responde por você"
+    }
+  },
+  "pages": {
+    "features": "Recursos",
+    "pricing": "Planos",
+    "help": "Central de ajuda",
+    "placeholder": "Esta página está em construção."
+  },
+  "legal": {
+    "terms": "Termos de Uso",
+    "privacy": "Política de Privacidade",
+    "draftNotice": "Versão preliminar {version}. Este texto ainda passará por revisão jurídica antes do lançamento.",
+    "acceptLabel": "Li e aceito os <terms>Termos de Uso</terms> e a <privacy>Política de Privacidade</privacy>."
+  },
+  "auth": {
+    "loginTitle": "Entrar",
+    "loginSubtitle": "Acesse sua conta do Nail CRM.",
+    "registerTitle": "Criar conta",
+    "registerSubtitle": "Comece a organizar seus atendimentos.",
+    "forgotTitle": "Esqueci minha senha",
+    "forgotSubtitle": "Enviaremos um link para você criar uma nova senha.",
+    "resetTitle": "Criar nova senha",
+    "checkEmailTitle": "Verifique seu e-mail",
+    "checkEmailBody": "Se o endereço estiver correto, você receberá um e-mail com um link. Abra o link para continuar.",
+    "displayName": "Seu nome",
+    "email": "E-mail",
+    "password": "Senha",
+    "newPassword": "Nova senha",
+    "passwordHint": "Mínimo de 10 caracteres, com letras e números.",
+    "submitLogin": "Entrar",
+    "submitRegister": "Criar conta",
+    "submitForgot": "Enviar link",
+    "submitReset": "Salvar nova senha",
+    "forgotLink": "Esqueci minha senha",
+    "noAccount": "Ainda não tem conta?",
+    "haveAccount": "Já tem conta?",
+    "passwordUpdated": "Senha atualizada. Você já está conectada.",
+    "linkInvalid": "O link é inválido ou expirou. Peça um novo.",
+    "logoutDone": "Você saiu da sua conta."
+  },
+  "validation": {
+    "required": "Campo obrigatório.",
+    "email": "Informe um e-mail válido.",
+    "passwordLength": "A senha precisa ter pelo menos 10 caracteres.",
+    "passwordComplexity": "A senha precisa ter letras e números.",
+    "displayNameLength": "Use entre 1 e 120 caracteres.",
+    "acceptTerms": "É preciso aceitar os termos para continuar."
+  },
+  "errors": {
+    "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
+    "EMAIL_NOT_CONFIRMED": "Confirme seu e-mail antes de entrar. Verifique sua caixa de entrada.",
+    "WEAK_PASSWORD": "Escolha uma senha mais forte.",
+    "RATE_LIMITED": "Muitas tentativas. Aguarde um pouco e tente de novo.",
+    "VALIDATION_FAILED": "Revise os campos destacados.",
+    "SESSION_REQUIRED": "Sua sessão expirou. Entre novamente.",
+    "INTERNAL": "Algo deu errado. Tente novamente em instantes.",
+    "notFoundTitle": "Página não encontrada",
+    "notFoundBody": "O endereço que você abriu não existe.",
+    "genericTitle": "Algo deu errado"
+  },
+  "dashboard": {
+    "greeting": "Olá, {name}!",
+    "greetingFallback": "Olá!",
+    "setupTitle": "Vamos configurar seu negócio",
+    "setupBody": "A criação do seu espaço de trabalho e o cadastro guiado chegam na próxima etapa.",
+    "signedInAs": "Conectada como {email}"
+  },
+  "admin": {
+    "overviewTitle": "Visão geral da plataforma",
+    "overviewBody": "Métricas e gestão da plataforma serão adicionadas na Phase 9.",
+    "forbidden": "Acesso restrito a administradores da plataforma."
+  },
+  "dev": {
+    "uiTitle": "Componentes de interface",
+    "sandbox": "Sandbox"
+  }
+}

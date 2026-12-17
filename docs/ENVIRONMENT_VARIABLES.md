@@ -10,8 +10,8 @@ Config is validated at boot with Zod (`src/config/env.ts`); the app refuses to s
 | APP_ENV | server | all | eng | development/preview/staging/production |
 | DEFAULT_LOCALE | server | all | eng | pt-BR |
 | NEXT_PUBLIC_SUPABASE_URL | public | all | eng | |
-| NEXT_PUBLIC_SUPABASE_ANON_KEY | public | all | eng | publishable key; RLS protects data |
-| SUPABASE_SERVICE_ROLE_KEY | **server secret** | all | eng | workers/webhooks only; `server-only` import guard |
+| NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY | public | all | eng | Supabase publishable key (`sb_publishable_…`); RLS protects data |
+| SUPABASE_SECRET_KEY | **server secret** | all | eng | Supabase secret key (`sb_secret_…`), bypasses RLS; workers/webhooks only; `server-only` import guard + lint rule |
 | SUPABASE_DB_URL | secret | CI/local | eng | tests & migrations |
 | CREDENTIALS_ENCRYPTION_KEY / _KEY_ID | **secret** | all | eng | AES-256-GCM key for provider credentials; rotation by key id |
 | CRON_SECRET, WORKER_SHARED_SECRET | secret | all | eng | HMAC for internal endpoints |
@@ -29,3 +29,5 @@ Config is validated at boot with Zod (`src/config/env.ts`); the app refuses to s
 
 Rotation: provider secrets yearly or on incident; encryption key rotation re-encrypts `channel_connections` in a
 background job using `credentials_key_id`.
+
+Local development: copy the values printed by `pnpm db:start` / `supabase status -o env` into `.env.local` (git-ignored).
