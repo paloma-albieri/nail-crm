@@ -24,7 +24,8 @@ Config is validated at boot with Zod (`src/config/env.ts`); the app refuses to s
 | MESSAGING_SANDBOX_ENABLED | config | all | eng | false in production |
 | STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY | secret/public | staging, prod | ops | |
 | RESEND_API_KEY, EMAIL_FROM | secret/config | staging, prod | ops | also configured as Supabase Auth SMTP |
-| SENTRY_DSN, NEXT_PUBLIC_SENTRY_DSN | config | staging, prod | eng | |
+| SENTRY_DSN, NEXT_PUBLIC_SENTRY_DSN | config | staging, prod | eng | empty = Sentry disabled |
+| SENTRY_ORG, SENTRY_PROJECT, SENTRY_AUTH_TOKEN | build secret | CI (staging, prod) | eng | source map upload only; token never in the runtime env |
 | LOG_LEVEL | config | all | eng | |
 
 Rotation: provider secrets yearly or on incident; encryption key rotation re-encrypts `channel_connections` in a

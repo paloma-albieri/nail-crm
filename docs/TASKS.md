@@ -126,10 +126,10 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   title: GitHub Actions CI pipeline
   domain: devops
   priority: P0
-  status: review
+  status: completed
   dependencies: ['P1-13']
   acceptance_criteria: ['required checks green on PR']
-  test_evidence: [".github/workflows/ci.yml + dependabot; first run on GitHub pending"]
+  test_evidence: ["CI green on PR #1 (gitleaks false positive and report formatting fixed), merged 2026-12-17"]
 - id: P1-15
   title: Logger with redaction, Sentry SDK, /api/health
   domain: observability
@@ -137,7 +137,7 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   status: completed
   dependencies: ['P1-02']
   acceptance_criteria: ['redaction unit test passes']
-  test_evidence: ["pino logger with redaction (unit-tested), /api/health. Sentry deferred to Phase 2 (ADR-0011)"]
+  test_evidence: ["pino logger with redaction (unit-tested), /api/health. Sentry deferred (needs a Sentry account: approval required)"]
 - id: P1-16
   title: Update docs and record evidence
   domain: docs
@@ -215,6 +215,47 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   dependencies: []
   acceptance_criteria: []
   test_evidence: []
+```
+
+## Phase 2 — Workspace & onboarding (2026-12-17)
+
+```yaml
+- id: P2-01
+  title: Workspace write guard (can_write_workspace) and generic update audit trigger
+  status: completed
+  test_evidence: ["pgTAP 02: read-only while pending_deletion; audit rows list changed columns only"]
+- id: P2-02
+  title: business_settings (policies, optimistic version) + settings page
+  status: completed
+  test_evidence: ["pgTAP 02 (checks, version bump, isolation); integration stale-version test; E2E settings/policies"]
+- id: P2-03
+  title: availability_rules (weekly hours, DB overlap exclusion) + set_availability_rules RPC + editor
+  status: completed
+  test_evidence: ["pgTAP 02 (23P01 overlap, atomic replace); unit working-hours; E2E overlap error then save"]
+- id: P2-04
+  title: onboarding_progress framework (12 steps; 1-3, 5-6 functional; others shown as 'coming soon')
+  status: completed
+  test_evidence: ["unit onboarding-steps; pgTAP 02 (no skipping mandatory steps); E2E resume from dashboard"]
+- id: P2-05
+  title: create_workspace RPC + active-workspace resolution (cookie validated against membership)
+  status: completed
+  test_evidence: ["integration create + limit; unit pickActiveWorkspace; E2E forged cookie ignored"]
+- id: P2-06
+  title: Account deletion request with 30-day grace, cancel, purge function (service role only)
+  status: completed
+  test_evidence: ["pgTAP 02 (pending_deletion, cancel restores status, purge after due date); E2E request/cancel"]
+- id: P2-07
+  title: Transactional e-mail via Resend on staging
+  status: blocked
+  dependencies: ['Approved 2026-12-17; waiting for the product owner to create the Resend account and verify a domain']
+- id: P2-09
+  title: Sentry SDK (disabled without DSN) with privacy filter; Sentry/Resend setup guide
+  status: completed
+  test_evidence: ["unit scrub.test.ts; build + E2E 40/40 with Sentry disabled; docs/integrations/sentry-resend-setup.md"]
+- id: P2-08
+  title: Wire purge_due_account_deletions to the maintenance worker cron
+  status: todo
+  dependencies: ['Phase 5 workers (ADR-0004)']
 ```
 
 ## Backlog by phase (epics, prioritised)

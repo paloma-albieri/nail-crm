@@ -1,8 +1,53 @@
 # Progress
 
+## 2026-12-17 — Phase 2 (Workspace & onboarding)
+
+**Status:** implemented and verified locally on branch `phase-2-workspace-onboarding`; awaiting review. Phase 3 **not started**.
+
+### What was implemented
+- Database (migrations `0300`–`0800`): `can_write_workspace()` guard (owner + workspace not suspended/pending deletion),
+  generic update audit (changed column names only), `business_settings` with optimistic `version`,
+  `availability_rules` with a DB exclusion constraint against overlapping hours, `onboarding_progress` +
+  `complete_onboarding_step()`, `create_workspace()` (one workspace per professional in the MVP), `privacy_requests` +
+  `request_account_deletion()` / `cancel_account_deletion()` / `purge_due_account_deletions()` (service role only).
+- Active workspace: cookie `nc_active_workspace` is only a preference, validated against the user's memberships on every
+  request; otherwise the oldest membership.
+- Onboarding (resumable, 12 steps): 1 personal info, 2 business (creates the workspace), 3 country/language/currency/
+  timezone, 5 working hours, 6 appointment rules are functional; 5–6 can be done later. Steps 4 and 7–12 show
+  "coming soon" and are never presented as configured. Dashboard shows the state of every step.
+- Settings: business (profile, address, region), availability, policies, account (name, UI language, deletion).
+- Account deletion: e-mail confirmation, 30-day grace with read-only workspace and banner, cancel restores the previous
+  status. Hard delete function exists; scheduling it waits for the Phase 5 maintenance worker.
+
+### Test results (real, local, 2026-12-17)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck | `pnpm typecheck` | pass |
+| Lint / format | `pnpm lint`, `pnpm format:check` | pass |
+| i18n | `pnpm i18n:check` | 224 keys, parity OK |
+| Unit | `pnpm test` | 68/68 |
+| DB (pgTAP) | `pnpm test:db` | 89/89 (identity 30 + workspace/onboarding/deletion 59) |
+| Integration (Supabase) | `pnpm test:integration` | 11/11 |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 40/40 |
+
+### Known limitations / deferred
+- Resend and Sentry approved 2026-12-17. Sentry SDK is wired (off until a DSN exists, privacy filter unit-tested);
+  both accounts are created by the product owner (guide: docs/integrations/sentry-resend-setup.md). Local e-mail uses Mailpit.
+- `purge_due_account_deletions()` is not scheduled yet (Phase 5 worker/cron).
+- Workspace switcher UI not built (MVP allows one workspace per professional; resolution logic supports several).
+- Still deferred from Phase 1: nonce CSP, toasts, literal-string lint rule, Lighthouse.
+- Japanese copy written by the team; native review pending (Phase 10).
+- `<input type="time">` displays in the browser's own 12/24h format.
+
+### Next recommended step
+Review Phase 2 and merge; then Phase 3 (services & scheduling).
+
+---
+
 ## 2026-12-17 — Phase 1 (Project foundation)
 
-**Status:** implemented and verified locally; awaiting review and first CI run on GitHub. Phase 2 **not started**.
+**Status:** completed; CI green on GitHub and merged to `main` (PR #1).
 
 ### What was implemented
 - Next.js 16.5.3 (App Router, Cache Components, proxy), React 19.3, TypeScript 5.9 strict

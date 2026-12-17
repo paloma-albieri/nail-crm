@@ -10,7 +10,8 @@
     "close": "閉じる",
     "cancel": "キャンセル",
     "confirm": "確認",
-    "retry": "再試行"
+    "retry": "再試行",
+    "saved": "変更を保存しました。"
   },
   "nav": {
     "features": "機能",
@@ -87,7 +88,18 @@
     "passwordLength": "パスワードは10文字以上で入力してください。",
     "passwordComplexity": "パスワードには英字と数字を含めてください。",
     "displayNameLength": "1〜120文字で入力してください。",
-    "acceptTerms": "続行するには規約への同意が必要です。"
+    "acceptTerms": "続行するには規約への同意が必要です。",
+    "businessNameLength": "1〜120文字で入力してください。",
+    "tooLong": "文字数が多すぎます。",
+    "timezoneCountry": "選択した国のタイムゾーンを選んでください。",
+    "invalidOption": "選択肢から選んでください。",
+    "numberRange": "範囲内の数値を入力してください。",
+    "time": "正しい時刻（HH:MM）を入力してください。",
+    "endAfterStart": "終了時刻は開始時刻より後にしてください。",
+    "tooManyIntervals": "1日の時間帯は最大4つまでです。",
+    "overlap": "同じ曜日の別の時間帯と重なっています。",
+    "atLeastOneDay": "少なくとも1日は営業日にしてください。",
+    "confirmEmailMismatch": "アカウントのメールアドレスと一致しません。"
   },
   "errors": {
     "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません。",
@@ -99,14 +111,23 @@
     "INTERNAL": "エラーが発生しました。しばらくしてから再度お試しください。",
     "notFoundTitle": "ページが見つかりません",
     "notFoundBody": "お探しのページは存在しません。",
-    "genericTitle": "エラーが発生しました"
+    "genericTitle": "エラーが発生しました",
+    "UNAUTHENTICATED": "続けるにはログインしてください。",
+    "FORBIDDEN": "この操作を行う権限がありません。",
+    "NOT_FOUND": "お探しの情報が見つかりませんでした。",
+    "CONFLICT": "同じ内容がすでに登録されています。確認してもう一度お試しください。",
+    "VERSION_CONFLICT": "この情報は別の画面で変更されました。ページを再読み込みしてからもう一度お試しください。",
+    "WORKSPACE_LIMIT": "このアカウントにはすでにワークスペースがあります。",
+    "WORKSPACE_READ_ONLY": "アカウントの削除手続き中のため、設定は閲覧のみです。編集するには削除をキャンセルしてください。",
+    "OVERLAPPING_HOURS": "同じ曜日に重なっている時間帯があります。時間を調整してもう一度お試しください。"
   },
   "dashboard": {
     "greeting": "こんにちは、{name}さん",
     "greetingFallback": "こんにちは",
     "setupTitle": "サロンの設定を始めましょう",
     "setupBody": "ワークスペースの作成と初期設定ガイドは次のフェーズで追加されます。",
-    "signedInAs": "{email} でログイン中"
+    "signedInAs": "{email} でログイン中",
+    "workspaceLine": "ワークスペース：{name}"
   },
   "admin": {
     "overviewTitle": "プラットフォーム概要",
@@ -116,5 +137,158 @@
   "dev": {
     "uiTitle": "UIコンポーネント",
     "sandbox": "サンドボックス"
+  },
+  "workspace": {
+    "businessName": "サロン名",
+    "businessNameHint": "お客様にはこの名前で表示されます。",
+    "description": "短い紹介文",
+    "descriptionHint": "任意。得意なデザイン、雰囲気、対応エリアなど。",
+    "address": "施術場所の住所",
+    "addressLine1": "住所",
+    "addressLine2": "建物名・部屋番号",
+    "postalCode": "郵便番号",
+    "city": "市区町村",
+    "region": "都道府県",
+    "country": "営業する国",
+    "timezone": "タイムゾーン",
+    "currency": "通貨",
+    "currencyHint": "メニューの料金に使います。",
+    "clientLanguage": "お客様向けの標準言語",
+    "clientLanguageHint": "お客様ごとに言語を設定することもできます。",
+    "saving": "保存中…",
+    "save": "保存",
+    "workingHours": "営業時間",
+    "hoursTimezone": "{timezone} の時刻で設定します。",
+    "intervalStart": "{day} 時間帯{n}の開始",
+    "intervalEnd": "{day} 時間帯{n}の終了",
+    "removeInterval": "{day}の時間帯{n}を削除",
+    "addInterval": "時間帯を追加",
+    "addIntervalFor": "{day}に時間帯を追加",
+    "closed": "定休日",
+    "minLead": "予約受付の締め切り",
+    "minLeadHint": "AIやお客様からの予約に適用されます。",
+    "maxLead": "何日先まで予約を受け付けるか",
+    "maxLeadHint": "1〜365日。",
+    "granularity": "予約枠の間隔",
+    "granularityHint": "例：15分なら 9:00、9:15、9:30…",
+    "hold": "承認待ち予約の仮押さえ時間",
+    "holdHint": "あなたの承認を待つ間、その時間枠を確保しておく時間です。",
+    "cancellationNotice": "キャンセル受付の期限（時間前）",
+    "rescheduleNotice": "日時変更の期限（時間前）",
+    "noticeHint": "0〜168時間。",
+    "autoConfirm": "新規のお客様の予約を自動で確定する",
+    "autoConfirmHint": "オフの場合、AIが受けた新規のお客様の予約はあなたの承認待ちになります。",
+    "noMinimum": "制限なし",
+    "minutes": "{count}分",
+    "hours": "{count}時間"
+  },
+  "onboarding": {
+    "title": "初期設定",
+    "stepsLabel": "設定のステップ",
+    "skip": "あとで設定する",
+    "saveAndContinue": "保存して次へ",
+    "stepOf": "ステップ {current} / {total}",
+    "unavailableBody": "このステップは今後のアップデートで利用できるようになります。今は何もする必要はありません。",
+    "goToNext": "次のステップへ",
+    "goToDashboard": "ホームへ",
+    "statusTitle": "ワークスペースの設定状況",
+    "statusProgress": "利用可能な {total} ステップのうち {done} ステップ完了。",
+    "continue": "設定を続ける",
+    "availableDone": "現在利用できるステップはすべて完了しました。次のステップは機能の公開にあわせて表示されます。",
+    "state": {
+      "completed": "完了",
+      "skipped": "あとで",
+      "pending": "未完了",
+      "unavailable": "近日公開"
+    },
+    "steps": {
+      "personal_info": {
+        "title": "あなたの情報",
+        "description": "表示名とシステムの言語。"
+      },
+      "business_info": {
+        "title": "サロン情報",
+        "description": "サロン名と短い紹介文。"
+      },
+      "regional_settings": {
+        "title": "国・言語・通貨・タイムゾーン",
+        "description": "料金、時刻、メッセージに使われます。"
+      },
+      "services": {
+        "title": "メニューと料金",
+        "description": "施術メニューとオプション。"
+      },
+      "working_hours": {
+        "title": "営業時間",
+        "description": "受付できる曜日と時間。"
+      },
+      "appointment_rules": {
+        "title": "予約ルール",
+        "description": "受付期限、確定方法、キャンセルポリシー。"
+      },
+      "ai_assistant": {
+        "title": "AIアシスタント",
+        "description": "話し方と、AIが自動で行えること。"
+      },
+      "channels": {
+        "title": "メッセージチャネル",
+        "description": "WhatsApp、Instagram、LINE。接続は任意です。"
+      },
+      "automations": {
+        "title": "自動化",
+        "description": "リマインダーや自動メッセージ。"
+      },
+      "subscription": {
+        "title": "ご契約プラン",
+        "description": "プランの選択。"
+      },
+      "test_conversation": {
+        "title": "テスト会話",
+        "description": "公開前にアシスタントを試す。"
+      },
+      "activation": {
+        "title": "公開",
+        "description": "受付を開始する。"
+      }
+    }
+  },
+  "account": {
+    "profileTitle": "プロフィール",
+    "uiLanguage": "システムの言語",
+    "uiLanguageHint": "あなたの画面だけに適用されます。お客様の言語は変わりません。",
+    "deleteTitle": "アカウントの削除",
+    "deleteBody": "削除を申請すると、ワークスペースは30日間閲覧のみになります。その後、アカウントとデータは完全に削除されます。期間中はキャンセルできます。",
+    "deleteButton": "アカウントを削除",
+    "deleteDialogTitle": "アカウントを削除しますか？",
+    "deleteDialogBody": "確認のため、アカウントのメールアドレスを入力してください。30日以内ならキャンセルできます。",
+    "confirmEmailLabel": "メールアドレス",
+    "deleteConfirm": "削除を申請",
+    "pendingBody": "{date} に削除される予定です。それまでワークスペースは閲覧のみです。",
+    "cancelDeletion": "削除をキャンセル",
+    "deleteLegalNote": "法令で保存が必要な記録は保持される場合があります（法務確認中）。",
+    "bannerBody": "アカウントは {date} に削除されます。",
+    "bannerLink": "削除をキャンセル"
+  },
+  "settings": {
+    "back": "設定",
+    "business": {
+      "title": "サロン",
+      "description": "サロン名、住所、国、通貨、タイムゾーン。",
+      "profileTitle": "サロン情報",
+      "regionalTitle": "地域",
+      "regionalDescription": "国、お客様向けの言語、通貨、タイムゾーン。"
+    },
+    "availability": {
+      "title": "営業時間",
+      "description": "営業する曜日と時間。"
+    },
+    "policies": {
+      "title": "予約ルール",
+      "description": "受付期限、確定方法、キャンセルと日時変更。"
+    },
+    "account": {
+      "title": "アカウント",
+      "description": "プロフィール、言語、アカウントの削除。"
+    }
   }
 }

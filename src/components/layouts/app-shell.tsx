@@ -11,11 +11,13 @@ import {
   Scissors,
 } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Badge } from "@/components/ui/badge";
 import { LanguageSwitcher } from "@/components/shared/language-switcher";
-import { Link } from "@/i18n/navigation";
 import { signOutAction } from "@/modules/auth";
+import { AccountDeletionBanner } from "@/modules/privacy";
+import { getWorkspaceContext } from "@/modules/workspaces";
+import { NavLink } from "./nav-link";
 
 type NavItem = { key: string; href?: string; icon: typeof Home };
 
@@ -28,7 +30,7 @@ const SIDEBAR: NavItem[] = [
   { key: "services", icon: Scissors },
   { key: "assistant", icon: Sparkles },
   { key: "finance", icon: Wallet },
-  { key: "settings", icon: Settings },
+  { key: "settings", href: "/app/settings", icon: Settings },
 ];
 
 const BOTTOM: NavItem[] = [
@@ -36,7 +38,7 @@ const BOTTOM: NavItem[] = [
   { key: "calendar", icon: CalendarDays },
   { key: "inbox", icon: MessageCircle },
   { key: "clients", icon: Users },
-  { key: "more", icon: Menu },
+  { key: "more", href: "/app/settings", icon: Menu },
 ];
 
 export async function AppShell({ children }: { children: ReactNode }) {
@@ -79,6 +81,9 @@ export async function AppShell({ children }: { children: ReactNode }) {
           </form>
         </header>
         <main id="main" className="flex-1 px-4 py-6 md:px-8">
+          <Suspense fallback={null}>
+            <WorkspaceBanners />
+          </Suspense>
           {children}
         </main>
       </div>
@@ -95,13 +100,14 @@ export async function AppShell({ children }: { children: ReactNode }) {
             </>
           );
           return href ? (
-            <Link
+            <NavLink
               key={key}
               href={href}
-              className="text-primary flex min-h-14 flex-col items-center justify-center gap-0.5"
+              className="text-muted-foreground flex min-h-14 flex-col items-center justify-center gap-0.5"
+              activeClassName="text-primary font-medium"
             >
               {content}
-            </Link>
+            </NavLink>
           ) : (
             <span
               key={key}
@@ -122,12 +128,13 @@ function NavEntry({ item, label, soon }: { item: NavItem; label: string; soon: s
   const Icon = item.icon;
   if (item.href) {
     return (
-      <Link
+      <NavLink
         href={item.href}
-        className="bg-muted text-foreground flex min-h-11 items-center gap-3 rounded-md px-3 text-sm font-medium"
+        className="text-foreground hover:bg-muted flex min-h-11 items-center gap-3 rounded-md px-3 text-sm"
+        activeClassName="bg-muted font-medium"
       >
         <Icon aria-hidden className="size-4" /> {label}
-      </Link>
+      </NavLink>
     );
   }
   return (
@@ -141,4 +148,11 @@ function NavEntry({ item, label, soon }: { item: NavItem; label: string; soon: s
       <Badge>{soon}</Badge>
     </span>
   );
+}
+
+/** Request-time notices (account deletion grace period). Rendered inside Suspense (cacheComponents). */
+async function WorkspaceBanners() {
+  const resolved = await getWorkspaceContext();
+  if (!resolved?.context) return null;
+  return <AccountDeletionBanner timeZone={resolved.context.workspace.timezone} />;
 }
