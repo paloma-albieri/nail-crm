@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight, Lock, Plus } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
 import { EmptyState } from "@/components/shared/state-panels";
@@ -32,6 +33,7 @@ export default function CalendarPage({ searchParams }: { searchParams: SearchPar
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const locale = await getLocale();
   const [ctx, t, params] = await Promise.all([requireWorkspace(locale), getTranslations(), searchParams]);
+  await io(); // the current time is request data (cacheComponents)
   const tz = ctx.workspace.timezone;
   const today = zonedDateKey(new Date(), tz);
   const view: View = VIEWS.includes(params.view as View) ? (params.view as View) : "day";

@@ -2,7 +2,7 @@
 -- The 50-way concurrency test (T-SCH-01) needs real parallel connections: tests/integration/scheduling.test.ts.
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(62);
+select plan(64);
 
 insert into auth.users (id, email, raw_user_meta_data, aud, role) values
   ('11111111-1111-1111-1111-111111111111', 'a@example.test', '{"ui_locale":"ja-JP"}', 'authenticated', 'authenticated'),
@@ -175,6 +175,10 @@ reset role;
 select is((select price_minor from public.services where id = pg_temp.id('svc')), 5000::bigint, 'A service untouched by B');
 select is((select full_name from public.clients where id = pg_temp.id('client')), 'Yui', 'A client untouched by B');
 select is((select count(*)::int from public.calendar_blocks), 1, 'A block untouched by B');
+
+-- Account deletion purge must be able to remove a workspace with appointments (cascades through deferred FKs).
+select lives_ok($$ delete from public.workspaces where id = pg_temp.id('wsA') $$, 'workspace with appointments can be deleted');
+select is((select count(*)::int from public.appointments where workspace_id = pg_temp.id('wsA')), 0, 'appointments removed with the workspace');
 
 select * from finish();
 rollback;

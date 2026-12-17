@@ -54,7 +54,7 @@ Entry: Phase 1 exit. Scope: workspace creation, membership, active-workspace res
 deletion request (grace), audit logging, Resend/SMTP on staging. Tests: T-TEN-01/02 for new tables, onboarding resume,
 deletion flow. Exit: two workspaces fully isolated end-to-end.
 
-## Phase 3 — Services & scheduling
+## Phase 3 — Services & scheduling — implemented 2026-12-17, see PROGRESS.md
 Entry: Phase 2. Scope: catalog + add-ons, availability rules, blocks, `book_appointment` & lifecycle RPCs, calendar UI
 (day/week/list), appointment detail, domain events outbox. Tests: T-SCH-01..04, state machine, DST/timezone, RLS.
 Exit: concurrency test green in CI; manual booking flow in both locales.

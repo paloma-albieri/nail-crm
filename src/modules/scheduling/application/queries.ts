@@ -108,7 +108,7 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
   const { data, error } = await supabase
     .from("appointments")
     .select(
-      `${LIST_COLUMNS}, notes, cancel_reason, source, rescheduled_from_id, full_items:appointment_items(item_type, service_id, addon_id, name_snapshot, price_minor, duration_minutes, position), history:appointment_status_history(from_status, to_status, created_at, actor_type, reason)`,
+      `${LIST_COLUMNS}, notes, cancel_reason, source, rescheduled_from_id, full_items:appointment_items(item_type, service_id, addon_id, name_snapshot, price_minor, duration_minutes, position), history:appointment_status_history(from_status, to_status, occurred_at, actor_type, reason)`,
     )
     .eq("workspace_id", ctx.workspace.id)
     .eq("id", id)
@@ -135,7 +135,7 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
     history: {
       from_status: AppointmentStatus | null;
       to_status: AppointmentStatus;
-      created_at: string;
+      occurred_at: string;
       actor_type: string;
       reason: string | null;
     }[];
@@ -157,8 +157,8 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
     serviceIds: row.full_items.flatMap((i) => (i.service_id ? [i.service_id] : [])),
     addonIds: row.full_items.flatMap((i) => (i.addon_id ? [i.addon_id] : [])),
     history: [...row.history]
-      .sort((a, b) => a.created_at.localeCompare(b.created_at))
-      .map((h) => ({ from: h.from_status, to: h.to_status, at: h.created_at, actor: h.actor_type, reason: h.reason })),
+      .sort((a, b) => a.occurred_at.localeCompare(b.occurred_at))
+      .map((h) => ({ from: h.from_status, to: h.to_status, at: h.occurred_at, actor: h.actor_type, reason: h.reason })),
   };
 }
 

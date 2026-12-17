@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useMemo, useState, useTransition } from "react";
+import { useMemo, useRef, useState, useTransition } from "react";
 import { withLocale, type FormActionData } from "@/components/shared/use-action-form";
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -34,7 +34,9 @@ export function BookingForm(props: {
   const locale = useLocale();
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
+  // One key per form instance, created on first submit so retries of the same intent replay (BR-035).
+  const keyRef = useRef<string | null>(null);
+  const idempotencyKey = () => (keyRef.current ??= crypto.randomUUID());
   const [clients, setClients] = useState(props.clients);
   const [clientId, setClientId] = useState(props.initialClientId ?? "");
   const [newClient, setNewClient] = useState<{ fullName: string; phone: string } | null>(null);
@@ -91,7 +93,7 @@ export function BookingForm(props: {
         startAt,
         notes,
         override,
-        idempotencyKey,
+        idempotencyKey: idempotencyKey(),
       });
       if (result.ok) {
         const data = result.data as FormActionData;
@@ -125,10 +127,8 @@ export function BookingForm(props: {
         </Alert>
       ) : null}
       <fieldset disabled={props.disabled} className="space-y-6">
-        <section className="space-y-2" aria-labelledby="client-label">
-          <Label id="client-label" htmlFor="clientId">
-            {t("scheduling.client")}
-          </Label>
+        <div className="space-y-2">
+          <Label htmlFor="clientId">{t("scheduling.client")}</Label>
           {newClient ? (
             <div className="border-border space-y-3 rounded-md border p-3">
               <div className="grid gap-3 sm:grid-cols-2">
@@ -189,7 +189,7 @@ export function BookingForm(props: {
             </div>
           )}
           {missing.includes("client") ? <p className="text-destructive text-sm">{t("validation.pickClient")}</p> : null}
-        </section>
+        </div>
 
         <fieldset className="space-y-1">
           <legend className="text-sm font-medium">{t("scheduling.services")}</legend>

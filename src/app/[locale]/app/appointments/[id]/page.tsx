@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
 import { Alert } from "@/components/ui/alert";
@@ -38,6 +39,7 @@ async function Content({ params, searchParams }: { params: Params; searchParams:
   ]);
   const appt = await getAppointment(ctx, id);
   if (!appt) notFound();
+  await io(); // the current time is request data (cacheComponents)
   const tz = ctx.workspace.timezone;
   const now = new Date();
   const date = zonedDateKey(new Date(appt.startAt), tz);

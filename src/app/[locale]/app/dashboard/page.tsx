@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import { CalendarPlus } from "lucide-react";
 import { Alert } from "@/components/ui/alert";
@@ -29,6 +30,7 @@ export default function DashboardPage({ searchParams }: { searchParams: SearchPa
 async function Dashboard({ searchParams }: { searchParams: SearchParams }) {
   const locale = await getLocale();
   const [ctx, t, params] = await Promise.all([requireWorkspace(locale), getTranslations(), searchParams]);
+  await io(); // the current time is request data (cacheComponents)
   const { user, workspace } = ctx;
   const today = zonedDateKey(new Date(), workspace.timezone);
   const appointments = await listAppointments(ctx, {

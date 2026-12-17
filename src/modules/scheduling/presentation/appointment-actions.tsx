@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { withLocale, type FormActionData } from "@/components/shared/use-action-form";
 import { Alert } from "@/components/ui/alert";
@@ -43,7 +43,9 @@ export function AppointmentActions(props: {
   const [rescheduling, setRescheduling] = useState(false);
   const [date, setDate] = useState(props.initialDate);
   const [startAt, setStartAt] = useState<string | null>(null);
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
+  // One key per form instance, created on first submit so retries of the same intent replay (BR-035).
+  const keyRef = useRef<string | null>(null);
+  const idempotencyKey = () => (keyRef.current ??= crypto.randomUUID());
 
   const run = (to: AppointmentStatus) =>
     start(async () => {
@@ -67,7 +69,7 @@ export function AppointmentActions(props: {
         startAt,
         expectedVersion: props.version,
         override,
-        idempotencyKey,
+        idempotencyKey: idempotencyKey(),
       });
       if (!r.ok) return setError(r.error.code);
       const data = r.data as FormActionData;

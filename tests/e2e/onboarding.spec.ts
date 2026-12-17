@@ -20,7 +20,9 @@ const copy = {
     overlap: "Este intervalo se sobrepõe a outro no mesmo dia.",
     autoConfirm: "Confirmar automaticamente clientes novas",
     done: /Você concluiu todas as etapas disponíveis/,
-    progress: "3 de 5 etapas disponíveis concluídas.",
+    progress: "3 de 6 etapas disponíveis concluídas.",
+    serviceName: "Nome em português",
+    servicePrice: "Preço (JPY)",
     saved: "Alterações salvas.",
     workspaceLine: (n: string) => `Espaço: ${n}`,
     deleteButton: "Excluir minha conta",
@@ -47,7 +49,9 @@ const copy = {
     overlap: "同じ曜日の別の時間帯と重なっています。",
     autoConfirm: "新規のお客様の予約を自動で確定する",
     done: /現在利用できるステップはすべて完了しました/,
-    progress: "利用可能な 5 ステップのうち 3 ステップ完了。",
+    progress: "利用可能な 6 ステップのうち 3 ステップ完了。",
+    serviceName: "日本語の名前",
+    servicePrice: "料金（JPY）",
     saved: "変更を保存しました。",
     workspaceLine: (n: string) => `ワークスペース：${n}`,
     deleteButton: "アカウントを削除",
@@ -87,13 +91,19 @@ for (const locale of ["pt-BR", "ja-JP"] as const) {
       await expect(page.getByLabel(c.currency)).toHaveValue("JPY");
     }
     await page.getByRole("button", { name: c.next }).click();
-    await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/working-hours$`));
+    await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/services$`));
 
     // Leave and resume from the dashboard
     await page.goto(`/${locale}/app/dashboard`);
     await expect(page.getByText(c.workspaceLine("Studio Ana"))).toBeVisible();
     await expect(page.getByText(c.progress)).toBeVisible();
     await page.getByRole("link", { name: c.continue }).click();
+    await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/services$`));
+
+    // Step 4: the first service (both locales ended up in JPY above)
+    await page.getByLabel(c.serviceName).fill("Gel");
+    await page.getByLabel(c.servicePrice).fill("6500");
+    await page.getByRole("button", { name: c.next }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/app/onboarding/working-hours$`));
 
     // Overlapping interval is rejected, then fixed
@@ -180,6 +190,14 @@ test("authenticated app pages have no serious accessibility violations", async (
     "/pt-BR/app/onboarding/regional-settings",
     "/pt-BR/app/onboarding/working-hours",
     "/pt-BR/app/onboarding/services",
+    "/pt-BR/app/services",
+    "/pt-BR/app/services/new",
+    "/pt-BR/app/clients",
+    "/pt-BR/app/clients/new",
+    "/pt-BR/app/calendar",
+    "/pt-BR/app/calendar?view=week",
+    "/pt-BR/app/calendar/blocks",
+    "/ja-JP/app/appointments/new",
     "/ja-JP/app/settings",
     "/ja-JP/app/settings/business",
     "/ja-JP/app/settings/policies",

@@ -1,8 +1,55 @@
 # Progress
 
+## 2026-12-17 — Phase 3 (Services & scheduling)
+
+**Status:** implemented and verified locally on branch `phase-3-services-scheduling`; awaiting review. Phase 4 **not started**.
+
+### What was implemented
+- Database (migrations `0900`–`1300`): minimal `clients`; `services`, `service_addons`, `service_addon_links`
+  (localised names, currency forced from the workspace, currency locked once a catalog exists); `calendar_blocks`;
+  `appointments` with an exclusion constraint on `[start_at, blocked_until)` where the status holds time;
+  `appointment_items` (snapshots), `appointment_status_history` (append-only), `domain_events` outbox.
+- RPCs: `book_appointment` (idempotency key, per-workspace advisory lock, client/service/add-on checks, working hours in
+  the workspace timezone, lead time, blocks, inline expiry of stale holds, audited overrides),
+  `transition_appointment` (state machine + optimistic version), `reschedule_appointment` (atomic cancel + rebook),
+  `create_calendar_block` (refuses periods with appointments), `expire_stale_holds` (service role).
+- Scheduling engine in TypeScript: pure slot search (granularity, buffers, busy time, lead time, DST gaps, Tokyo/Sao
+  Paulo day borders, injectable clock), state machine and totals that mirror SQL; DB errors mapped to stable codes.
+- Screens: services + add-ons, clients (search, create, edit, history), calendar day/week/list, new appointment with
+  suggested times or a typed time, appointment detail with actions, calendar blocks, today on the dashboard.
+- Onboarding step 4 (services) now works; it needs one active service to complete.
+- Fixed while testing: deleting a workspace with appointments failed on catalog FKs (would have broken the account
+  deletion purge); FKs are now deferred and a pgTAP test covers it.
+
+### Test results (real, local, 2026-12-17)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck | `pnpm typecheck` | pass |
+| Lint / format | `pnpm lint`, `pnpm format:check` | pass |
+| i18n | `pnpm i18n:check` | 404 keys, parity OK |
+| Unit | `pnpm test` | 96/96 |
+| DB (pgTAP) | `pnpm test:db` | 153/153 (identity 30 + workspace 59 + scheduling 64) |
+| Integration (Supabase) | `pnpm test:integration` | 17/17 (incl. 50 concurrent bookings → exactly 1) |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 44/44 |
+
+### Known limitations / deferred
+- No messages are sent to clients on booking/cancel (Phase 5 messaging + automations consume `domain_events`).
+- `expire_stale_holds()` and `purge_due_account_deletions()` are not scheduled yet (Phase 5 worker); bookings already
+  expire overlapping holds inline.
+- Calendar is an agenda list (no drag-and-drop time grid). Recurring blocks and validity ranges for working hours are
+  not in the UI yet.
+- Client records are minimal; identities, duplicates, memory and consent arrive in Phase 4.
+- Cancel/reject do not ask for a reason in the UI yet (the RPC accepts one).
+
+### Next recommended step
+Review Phase 3 and merge; then Phase 4 (CRM & Customer Memory Engine).
+
+---
+
 ## 2026-12-17 — Phase 2 (Workspace & onboarding)
 
-**Status:** implemented and verified locally on branch `phase-2-workspace-onboarding`; awaiting review. Phase 3 **not started**.
+**Status:** completed; CI green and merged to `main` (PR #7).
 
 ### What was implemented
 - Database (migrations `0300`–`0800`): `can_write_workspace()` guard (owner + workspace not suspended/pending deletion),

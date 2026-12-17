@@ -37,9 +37,11 @@ create table public.appointments (
   updated_at             timestamptz not null default now(),
   constraint appointments_workspace_id_id_key unique (workspace_id, id),
   constraint appointments_idempotency_key unique (workspace_id, idempotency_key),
-  constraint appointments_client_fk foreign key (workspace_id, client_id) references public.clients (workspace_id, id),
+  constraint appointments_client_fk foreign key (workspace_id, client_id) references public.clients (workspace_id, id)
+    deferrable initially deferred,
+  -- Deferred so deleting a workspace (account deletion, BR-111) can cascade through clients, catalog and appointments.
   constraint appointments_rescheduled_from_fk foreign key (workspace_id, rescheduled_from_id)
-    references public.appointments (workspace_id, id),
+    references public.appointments (workspace_id, id) deferrable initially deferred,
   constraint appointments_time_order check (end_at > start_at and blocked_until >= end_at),
   constraint appointments_hold_required check (
     status not in ('requested', 'pending_approval') or hold_expires_at is not null
@@ -72,8 +74,10 @@ create table public.appointment_items (
   position         integer not null,
   constraint appointment_items_appointment_fk foreign key (workspace_id, appointment_id)
     references public.appointments (workspace_id, id) on delete cascade,
-  constraint appointment_items_service_fk foreign key (workspace_id, service_id) references public.services (workspace_id, id),
-  constraint appointment_items_addon_fk foreign key (workspace_id, addon_id) references public.service_addons (workspace_id, id),
+  constraint appointment_items_service_fk foreign key (workspace_id, service_id) references public.services (workspace_id, id)
+    deferrable initially deferred,
+  constraint appointment_items_addon_fk foreign key (workspace_id, addon_id) references public.service_addons (workspace_id, id)
+    deferrable initially deferred,
   constraint appointment_items_type_match check (
     (item_type = 'service' and service_id is not null and addon_id is null)
     or (item_type = 'addon' and addon_id is not null and service_id is null)

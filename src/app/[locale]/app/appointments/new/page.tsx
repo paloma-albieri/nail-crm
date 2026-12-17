@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { io } from "next/cache";
 import { Suspense } from "react";
 import { PageFrame } from "@/components/layouts/page-frame";
 import { EmptyState } from "@/components/shared/state-panels";
@@ -31,6 +32,7 @@ export default function NewAppointmentPage({ searchParams }: { searchParams: Sea
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const locale = await getLocale();
   const [ctx, t, params] = await Promise.all([requireWorkspace(locale), getTranslations(), searchParams]);
+  await io(); // the current time is request data (cacheComponents)
   const [clients, services, addons] = await Promise.all([
     searchClients(ctx, "", 500),
     listServices(ctx),
