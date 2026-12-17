@@ -20,22 +20,6 @@ drawn in [`ERD.md`](ERD.md).
   expected.
 - All tables have RLS **enabled and forced**; no table is exposed without policies.
 
-> **Phase 3 implementation notes (2026-12-17).** Migrations `0900`–`1300`.
-> - `clients` is created minimal (name, preferred name/locale, E.164 phone unique per workspace, e-mail,
->   `extra_minutes_default`); Phase 4 extends it. No `service_categories`, no `professional_member_id` (solo MVP),
->   no `attendance_status` use yet.
-> - `services`/`service_addons` use `archived_at` (not `deleted_at`); currency is forced from the workspace by a trigger and
->   the workspace currency is locked once a catalog exists (hint `CURRENCY_LOCKED`, BR-011).
-> - `appointments` stores `blocked_until` (end + largest service buffer) and a generated `slot = [start_at, blocked_until)`
->   because `timestamptz + interval` is not immutable. The exclusion constraint is `(workspace_id, slot) where blocks_time`.
-> - FKs from appointments/items to clients and catalog are `deferrable initially deferred`, so deleting a workspace
->   (account deletion purge) cascades in one transaction.
-> - Writes to appointments only through `book_appointment`, `transition_appointment`, `reschedule_appointment`
->   (SECURITY DEFINER, `can_write_workspace()` check, P0001 + HINT codes). Overrides of working hours / lead time /
->   inactive service are explicit and audited (`appointment.rules_overridden`); calendar blocks are never overridden.
-> - Min lead time applies to AI/client bookings only; professional bookings must not be in the past (BR-036).
-> - `domain_events` is an outbox with no user grants; the Phase 5 worker will consume it.
-
 ## 2. Enums
 
 ```sql
@@ -82,6 +66,22 @@ create_appointment, reschedule_appointment, cancel_appointment, confirm_attendan
 > `client_id` FK is added in Phase 4. MVP: one workspace per professional (`create_workspace` enforces it).
 > Writes to onboarding, working hours and deletion go through SECURITY DEFINER functions that check
 > `can_write_workspace()`; `business_settings` and `workspaces` are updated directly under RLS + column grants.
+
+> **Phase 3 implementation notes (2026-12-17).** Migrations `0900`–`1300`.
+> - `clients` is created minimal (name, preferred name/locale, E.164 phone unique per workspace, e-mail,
+>   `extra_minutes_default`); Phase 4 extends it. No `service_categories`, no `professional_member_id` (solo MVP),
+>   no `attendance_status` use yet.
+> - `services`/`service_addons` use `archived_at` (not `deleted_at`); currency is forced from the workspace by a trigger and
+>   the workspace currency is locked once a catalog exists (hint `CURRENCY_LOCKED`, BR-011).
+> - `appointments` stores `blocked_until` (end + largest service buffer) and a generated `slot = [start_at, blocked_until)`
+>   because `timestamptz + interval` is not immutable. The exclusion constraint is `(workspace_id, slot) where blocks_time`.
+> - FKs from appointments/items to clients and catalog are `deferrable initially deferred`, so deleting a workspace
+>   (account deletion purge) cascades in one transaction.
+> - Writes to appointments only through `book_appointment`, `transition_appointment`, `reschedule_appointment`
+>   (SECURITY DEFINER, `can_write_workspace()` check, P0001 + HINT codes). Overrides of working hours / lead time /
+>   inactive service are explicit and audited (`appointment.rules_overridden`); calendar blocks are never overridden.
+> - Min lead time applies to AI/client bookings only; professional bookings must not be in the past (BR-036).
+> - `domain_events` is an outbox with no user grants; the Phase 5 worker will consume it.
 
 Notation: **bold** = not null. Only non-obvious columns are listed; all tables have `id`, timestamps.
 
