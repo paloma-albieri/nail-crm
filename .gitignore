@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+.pnpm-store/
+# next
+.next/
+out/
+# env (never commit real secrets)
+.env
+.env.*
+!.env.example
+# supabase
+supabase/.branches/
+supabase/.temp/
+# tests
+coverage/
+playwright-report/
+test-results/
+# misc
+.DS_Store
+*.log
+.vercel

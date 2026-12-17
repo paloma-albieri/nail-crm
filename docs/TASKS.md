@@ -1,0 +1,254 @@
+# Tasks
+
+Statuses: pending · in_progress · blocked · review · completed. A task is completed only with test evidence.
+
+## Phase 0
+
+```yaml
+- id: P0-01
+  title: Phase 0 documentation, architecture, ERD, risks and Phase 1 plan
+  domain: product
+  priority: P0
+  status: completed
+  dependencies: []
+  acceptance_criteria: ["Docs listed in Master Prompt §28 exist", "Architecture approved by product owner (D-01)"]
+  test_evidence: ["n/a — documentation phase", "Architecture approved by Paloma 2026-12-17 (D-01)"]
+```
+
+## Phase 1 — Project foundation
+
+```yaml
+- id: P1-01
+  title: Repository bootstrap (move Phase 0 docs, tooling files)
+  domain: platform
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: ['Repo contains docs, CLAUDE.md, .env.example, .gitignore, .nvmrc']
+  test_evidence: []
+- id: P1-02
+  title: Initialize Next.js 16.x (latest patched) with TypeScript strict
+  domain: platform
+  priority: P0
+  status: pending
+  dependencies: ['P1-01']
+  acceptance_criteria: ['pnpm build passes', 'strict flags enabled']
+  test_evidence: []
+- id: P1-03
+  title: ESLint, Prettier, module-boundary and no-literal-string rules
+  domain: platform
+  priority: P0
+  status: pending
+  dependencies: ['P1-02']
+  acceptance_criteria: ['pnpm lint clean', 'cross-module internal import fails lint']
+  test_evidence: []
+- id: P1-04
+  title: Tailwind v4 + shadcn/ui + accessible design tokens + fonts
+  domain: design-system
+  priority: P0
+  status: pending
+  dependencies: ['P1-02']
+  acceptance_criteria: ['tokens match DESIGN_SYSTEM §2', 'axe 0 serious issues on /dev/ui']
+  test_evidence: []
+- id: P1-05
+  title: Base UI components
+  domain: design-system
+  priority: P0
+  status: pending
+  dependencies: ['P1-04']
+  acceptance_criteria: ['components render in both locales', 'unit tests for variants']
+  test_evidence: []
+- id: P1-06
+  title: Public, app (sidebar + bottom nav) and admin shells
+  domain: design-system
+  priority: P0
+  status: pending
+  dependencies: ['P1-05', 'P1-07']
+  acceptance_criteria: ['mobile and desktop Playwright screenshots']
+  test_evidence: []
+- id: P1-07
+  title: next-intl with [locale] routing, pt-BR/ja-JP, Zod error map, money/date formatters
+  domain: i18n
+  priority: P0
+  status: pending
+  dependencies: ['P1-02']
+  acceptance_criteria: ['key parity check in CI', 'JPY/BRL/date formatting tests']
+  test_evidence: []
+- id: P1-08
+  title: Validated env config with production guards
+  domain: platform
+  priority: P0
+  status: pending
+  dependencies: ['P1-02']
+  acceptance_criteria: ['boot fails with invalid env', 'sandbox flags rejected in production']
+  test_evidence: []
+- id: P1-09
+  title: Supabase local init + extensions + shared trigger functions
+  domain: database
+  priority: P0
+  status: pending
+  dependencies: ['P1-01']
+  acceptance_criteria: ['supabase db reset OK']
+  test_evidence: []
+- id: P1-10
+  title: Core identity schema + RLS + pgTAP cross-tenant tests
+  domain: database
+  priority: P0
+  status: pending
+  dependencies: ['P1-09']
+  acceptance_criteria: ['supabase test db green', "user B cannot read A's rows"]
+  test_evidence: []
+- id: P1-11
+  title: Typed Supabase clients with server-only guard
+  domain: platform
+  priority: P0
+  status: pending
+  dependencies: ['P1-10']
+  acceptance_criteria: ['service client absent from client bundle']
+  test_evidence: []
+- id: P1-12
+  title: Auth flows: sign-up, verification, login, logout, reset, route protection, terms acceptance
+  domain: auth
+  priority: P0
+  status: pending
+  dependencies: ['P1-07', 'P1-11']
+  acceptance_criteria: ['E2E green in pt-BR and ja-JP on mobile and desktop']
+  test_evidence: []
+- id: P1-13
+  title: Test infrastructure (Vitest projects, Playwright, pgTAP, axe, helpers)
+  domain: qa
+  priority: P0
+  status: pending
+  dependencies: ['P1-02', 'P1-09']
+  acceptance_criteria: ['all suites runnable with one command each']
+  test_evidence: []
+- id: P1-14
+  title: GitHub Actions CI pipeline
+  domain: devops
+  priority: P0
+  status: pending
+  dependencies: ['P1-13']
+  acceptance_criteria: ['required checks green on PR']
+  test_evidence: []
+- id: P1-15
+  title: Logger with redaction, Sentry SDK, /api/health
+  domain: observability
+  priority: P0
+  status: pending
+  dependencies: ['P1-02']
+  acceptance_criteria: ['redaction unit test passes']
+  test_evidence: []
+- id: P1-16
+  title: Update docs and record evidence
+  domain: docs
+  priority: P0
+  status: pending
+  dependencies: ['P1-01..P1-15']
+  acceptance_criteria: ['PROGRESS/TASKS/CHANGELOG updated with real results']
+  test_evidence: []
+```
+
+## External track (start in parallel, owner: product owner)
+
+```yaml
+- id: EXT-01
+  title: Confirm legal entity that will own the product, contracts and Meta/Stripe accounts
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-02
+  title: Create Meta Business Portfolio and start Business Verification
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-03
+  title: Prepare Meta Tech Provider + App Review (WhatsApp, Instagram Advanced Access)
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-04
+  title: Engage privacy counsel in Brazil and Japan (PRIVACY.md ⚖ list)
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-05
+  title: Decide Stripe entity/market strategy with accountant (D-04)
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-06
+  title: Choose product name/domain (D-15)
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-07
+  title: Create LINE Official Account + Messaging API test channel
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+- id: EXT-08
+  title: Recruit native Japanese reviewer for UI and AI evaluations
+  domain: external
+  priority: P0
+  status: pending
+  dependencies: []
+  acceptance_criteria: []
+  test_evidence: []
+```
+
+## Backlog by phase (epics, prioritised)
+
+| Epic | Phase | Priority | Depends on |
+|---|---|---|---|
+| E2-1 Workspace creation & active workspace resolution | 2 | P0 | P1 |
+| E2-2 Business settings & policies | 2 | P0 | E2-1 |
+| E2-3 Onboarding framework (resumable) | 2 | P0 | E2-1 |
+| E2-4 Account deletion with grace period | 2 | P0 | E2-1 |
+| E3-1 Service catalog + add-ons | 3 | P0 | E2-1 |
+| E3-2 Availability rules & calendar blocks | 3 | P0 | E2-2 |
+| E3-3 Booking RPC + exclusion constraint + lifecycle | 3 | P0 | E3-1, E3-2 |
+| E3-4 Calendar UI (day/week/list) | 3 | P0 | E3-3 |
+| E3-5 Domain events outbox | 3 | P0 | E3-3 |
+| E4-1 Clients & identities | 4 | P0 | E2-1 |
+| E4-2 Duplicate suggestions & merge | 4 | P0 | E4-1 |
+| E4-3 Client memory + operational rules | 4 | P0 | E4-1, E3-3 |
+| E4-4 Context builder + leakage tests | 4 | P0 | E4-3 |
+| E4-5 Media + consents + export/deletion | 4 | P0 | E4-1 |
+| E5-1 Job tables + workers + cron | 5 | P0 | E3-5 |
+| E5-2 Webhook ingestion + sandbox adapter | 5 | P0 | E5-1 |
+| E5-3 LINE adapter | 5 | P0 | E5-2 |
+| E5-4 WhatsApp adapter + embedded signup | 5 | P0 | E5-2, EXT-03 |
+| E5-5 Instagram adapter | 5 | P0 | E5-2, EXT-03 |
+| E5-6 Unified inbox + takeover | 5 | P0 | E5-2 |
+| E5-7 Messaging Policy Engine | 5 | P0 | E5-2 |
+| E6-1 AI provider abstraction + eval harness | 6 | P0 | — (can start early) |
+| E6-2 Orchestrator + tools + permissions | 6 | P0 | E4-4, E5-6 |
+| E6-3 Approvals + handoff + output guard | 6 | P0 | E6-2 |
+| E6-4 Settings versions + playground | 6 | P0 | E6-2 |
+| E7-1 Automation rules + notification jobs | 7 | P0 | E5-7, E3-5 |
+| E8-1 Finance records & reports | 8 | P0 | E3-3 |
+| E8-2 Plans/entitlements/usage | 8 | P0 | E2-1 |
+| E8-3 Stripe adapter + lifecycle | 8 | P0 | E8-2, EXT-05 |
+| E9-1 Admin views + support grants | 9 | P0 | E8-2 |
+| E10-1 Hardening & beta | 10 | P0 | all |
