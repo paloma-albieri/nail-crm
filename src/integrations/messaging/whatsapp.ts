@@ -73,8 +73,18 @@ export async function sendWhatsApp(
       messaging_product: "whatsapp",
       recipient_type: "individual",
       to: req.to,
-      type: "text",
-      text: { body: req.text.slice(0, 4096) },
+      ...(req.template
+        ? {
+            type: "template",
+            template: {
+              name: req.template.name,
+              language: { code: req.template.language },
+              components: req.template.params.length
+                ? [{ type: "body", parameters: req.template.params.map((text) => ({ type: "text", text })) }]
+                : [],
+            },
+          }
+        : { type: "text", text: { body: req.text.slice(0, 4096) } }),
     }),
   });
   if (!res.ok) return httpFailure(res, "WA");

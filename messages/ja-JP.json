@@ -110,7 +110,9 @@
     "pickClient": "お客様を選んでください。",
     "pickTime": "時間を選んでください。",
     "identityTaken": "この連絡先はすでに別のお客様に紐づいています。",
-    "lineToken": "このアクセストークンはLINEに受け付けられませんでした。"
+    "lineToken": "このアクセストークンはLINEに受け付けられませんでした。",
+    "invalidTiming": "重複しない有効な時間を選んでください。",
+    "unknownVariable": "一覧にある変数だけを使ってください。"
   },
   "errors": {
     "INVALID_CREDENTIALS": "メールアドレスまたはパスワードが正しくありません。",
@@ -330,6 +332,10 @@
     "channels": {
       "title": "チャネル",
       "description": "WhatsApp、Instagram、LINEを接続します。"
+    },
+    "automations": {
+      "title": "自動メッセージ",
+      "description": "予約確定、リマインダーなどの自動メッセージ。"
     }
   },
   "services": {
@@ -753,7 +759,8 @@
       "message": "お客様のメッセージ",
       "send": "メッセージをシミュレーション"
     },
-    "authorAi": "AI"
+    "authorAi": "AI",
+    "authorAutomation": "自動"
   },
   "assistant": {
     "description": "AI受付アシスタント：お客様への返信、空き確認、ご予約を、あなたが決めたルールの範囲で行います。",
@@ -980,6 +987,141 @@
       "denied": "不可",
       "needs_approval": "承認待ち",
       "failed": "エラー"
+    }
+  },
+  "automationDefaults": {
+    "appointment_confirmation": "{client_name}様\n{business_name}のご予約が確定しました。\n日時：{date} {time}\nメニュー：{service_list}\n{reschedule_hint}",
+    "appointment_reminder": "{client_name}様\n{business_name}です。ご予約のお知らせです。\n日時：{date} {time}\nメニュー：{service_list}\n{reschedule_hint}",
+    "attendance_confirmation": "{client_name}様\n{date} {time}のご予約について、ご来店の確認をお願いいたします。「はい」とご返信いただくか、変更をご希望の場合はお知らせください。\n{business_name}",
+    "appointment_rescheduled": "{client_name}様\nご予約を{date} {time}に変更しました。\nメニュー：{service_list}\n{business_name}",
+    "appointment_cancelled": "{client_name}様\n{date} {time}のご予約をキャンセルいたしました。またのご予約をお待ちしております。\n{business_name}",
+    "post_appointment_followup": "{client_name}様\n先日は{business_name}にご来店いただき、ありがとうございました。仕上がりはいかがでしょうか。気になる点があればお気軽にご返信ください。",
+    "maintenance_reminder": "{client_name}様\n{business_name}です。そろそろメンテナンス（{service_list}）の時期です。ご都合のよい日時があればご返信ください。",
+    "rescheduleHint": "ご変更はこのメッセージにご返信ください。"
+  },
+  "automations": {
+    "intro": "自動メッセージはAIを使わず、定型文と決まったルールで送信します。接続済みのチャネルからのみ送信し、各チャネルのルールに従います。",
+    "setupWarning": "過去7日間に、設定不足のため{n}件の自動メッセージを送信できませんでした。",
+    "seeActivity": "詳細を見る",
+    "activityLink": "送信予定と履歴を見る",
+    "editMessage": "メッセージを編集",
+    "marketingNote": "宣伝とみなされる場合があります。宣伝メッセージの受信に同意したお客様にのみ送信します。",
+    "enabled": "有効",
+    "none": "なし",
+    "reminderN": "リマインダー{n}",
+    "timingLabel": {
+      "offset": "何時間前",
+      "delay": "何時間後"
+    },
+    "hours": "{n}時間",
+    "days": "{n}日",
+    "save": "保存",
+    "saving": "保存中…",
+    "rules": {
+      "appointment_confirmation": {
+        "title": "予約確定のお知らせ",
+        "description": "予約が確定したらすぐにお知らせします。",
+        "when": "確定時に送信します。"
+      },
+      "appointment_reminder": {
+        "title": "リマインダー",
+        "description": "予約の前にお知らせします。",
+        "when": "予約時刻を過ぎている場合は送信しません。"
+      },
+      "attendance_confirmation": {
+        "title": "来店確認",
+        "description": "ご来店いただけるか確認します。",
+        "when": "予約の前に送信します。"
+      },
+      "appointment_rescheduled": {
+        "title": "予約変更のお知らせ",
+        "description": "新しい日時をお知らせします。",
+        "when": "変更後すぐに送信します。"
+      },
+      "appointment_cancelled": {
+        "title": "予約キャンセルのお知らせ",
+        "description": "確定済みの予約がキャンセルされたことをお知らせします。",
+        "when": "キャンセル後すぐに送信します。"
+      },
+      "post_appointment_followup": {
+        "title": "施術後のフォロー",
+        "description": "ご来店のお礼と仕上がりの確認をします。",
+        "when": "施術完了後に送信します。"
+      },
+      "maintenance_reminder": {
+        "title": "メンテナンスのお知らせ",
+        "description": "メンテナンスの時期をお知らせします。",
+        "when": "各メニューのメンテナンス間隔を使います。"
+      }
+    },
+    "editor": {
+      "title": "自動メッセージ",
+      "description": "言語ごとに文面を編集できます。お客様にはそれぞれの言語で届きます。",
+      "locale": {
+        "pt-BR": "ポルトガル語",
+        "ja-JP": "日本語"
+      },
+      "default": "標準の文面",
+      "custom": "カスタマイズ済み",
+      "text": "文面",
+      "variablesHint": "下の変数を波かっこで囲んで使います。送信時に置き換えられます。",
+      "variables": "使える変数",
+      "save": "文面を保存",
+      "saving": "保存中…",
+      "reset": "標準の文面に戻す",
+      "resetTitle": "標準の文面に戻しますか？",
+      "resetBody": "この言語のカスタマイズした文面は標準の文面に置き換わります。",
+      "preview": "サンプルデータでのプレビュー",
+      "whatsappStatus": "WhatsAppテンプレート（24時間枠の外）：{status}",
+      "providerStatus": {
+        "not_submitted": "Meta未申請",
+        "pending": "Meta審査中",
+        "approved": "承認済み",
+        "rejected": "Metaにより却下"
+      }
+    },
+    "activity": {
+      "title": "自動送信",
+      "description": "送信予定と、各メッセージの結果です。",
+      "upcoming": "送信予定",
+      "noUpcoming": "予定されているメッセージはありません。",
+      "sendsAt": "{when}に送信",
+      "recent": "最近の履歴",
+      "noActivity": "まだ履歴はありません。"
+    },
+    "outcome": {
+      "sent": "送信済み",
+      "skipped": "未送信",
+      "cancelled": "取り消し",
+      "failed": "失敗（再試行します）",
+      "dead_letter": "失敗"
+    },
+    "reasons": {
+      "workspace_inactive": "アカウントが無効です",
+      "rule_disabled": "自動メッセージが無効です",
+      "rule_changed": "設定が変更されました",
+      "appointment_missing": "予約が存在しません",
+      "appointment_status_changed": "予約の状態が変わりました",
+      "appointment_rescheduled": "予約が変更されました",
+      "rescheduled": "予約が変更されました",
+      "appointment_cancelled": "予約がキャンセルされました",
+      "appointment_completed": "施術が完了しました",
+      "appointment_no_show": "お客様が来店されませんでした",
+      "appointment_rejected": "予約リクエストを断りました",
+      "appointment_expired": "仮予約の期限が切れました",
+      "too_late": "送信すべき時間を過ぎました",
+      "appointment_started": "予約時刻を過ぎています",
+      "consent_withdrawn": "お客様がメッセージの受信を希望していません",
+      "consent_required": "宣伝メッセージの受信同意がありません",
+      "ai_already_replied": "AIが会話の中ですでにお知らせしました",
+      "no_channel": "接続済みのチャネルにお客様との会話がありません",
+      "channel_not_connected": "チャネルが切断されています",
+      "opted_out": "お客様が配信停止を希望しました",
+      "window_closed": "チャネルの24時間枠の外です",
+      "no_proactive_on_channel": "Instagramでは24時間枠の外にメッセージを送れません",
+      "template_not_approved": "Meta承認済みのWhatsAppテンプレートがありません",
+      "quota_exceeded": "LINEのメッセージ上限に達しました",
+      "other": "技術的なエラー"
     }
   }
 }
