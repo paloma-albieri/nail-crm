@@ -87,3 +87,19 @@ templates require provider approval: status synced into `provider_status`; unapp
 Confirmation creates jobs; cancel cancels them; reschedule recalculates; duplicates impossible (dedupe key); past
 appointments never reminded; consent withdrawal → skipped; Instagram outside window → fallback or skipped + notify;
 template not approved → skipped; retries + dead letter.
+
+## 9. Phase 7 implementation notes (2026-12-18)
+
+- **Keys**: 7 rules; the two reminders are one rule with `timing.offsets_minutes` (default `[1440,120]`, up to 3).
+  Defaults: transactional on; attendance confirmation, follow-up and maintenance off.
+- **Scheduling** is a trigger on `domain_events` (same transaction as the change), not an asynchronous consumer.
+  A rescheduled appointment arrives as a new appointment with `rescheduled_from_id`.
+- **Revalidation** uses status + the stored `appointment_start_at` instead of the appointment version (attendance updates
+  bump the version without making a reminder stale). Tolerance: half the offset, max 60 min, never after the start.
+- **Sent** means queued on the outbound pipeline (`notif:{jobId}`); delivery is tracked on the message.
+- **Templates** are per (workspace, key, locale), not per channel. WhatsApp template parameters follow the order of
+  the variables in the workspace text; the WABA template must use the same order.
+- **AI duplicate rule**: when the AI made the change, the immediate notice waits 2 min and is skipped
+  (`ai_already_replied`) if the AI wrote to the client since.
+- Skipped jobs feed the activity page and a 7-day warning banner instead of `professional_notifications` (not built).
+

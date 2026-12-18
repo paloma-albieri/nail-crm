@@ -4,6 +4,18 @@ All notable changes to this project. Format based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added — 2026-12-18 (Phase 7)
+- Migrations 20261218000100–0300: automation rules, message templates, client opt-out, notification jobs, execution
+  logs, scheduling from appointment events, revalidation and worker functions, settings RPCs.
+- Automations module (rules, templates, rendering, channel choice, worker); WhatsApp template sends; LINE
+  follow/unfollow and stop/start keywords as opt-out.
+- Screens: Settings → Automations, message editor with preview, activity page.
+- Tests: pgTAP 07 (67), integration automations suite (5), unit automations suite (11), E2E automations flow.
+
+### Changed — 2026-12-18 (Phase 7)
+- Booking, status changes, rescheduling and AI approvals run the worker tick right after the response.
+- Inbox shows automation messages with an "Automação" label.
+
 ### Added — 2026-12-17 (Phase 6)
 - Migrations 2400–2600: versioned AI settings and knowledge entries; AI runs, actions, approvals, usage events and
   debounced AI turn jobs; worker functions for replies, drafts, handoff, booking, cancellation, quotes and memory

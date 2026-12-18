@@ -180,9 +180,10 @@ Notation: **bold** = not null. Only non-obvious columns are listed; all tables h
 
 | Table | Key columns | Constraints |
 |---|---|---|
-| `automation_rules` | **key** (7 MVP keys), **enabled**, **timing** jsonb, conditions jsonb, template_key | unique(workspace_id, key) |
-| `notification_jobs` | **automation_rule_id**, appointment_id, client_id, **dedupe_key**, **status**, **run_at**, attempts, channel_preference, outbound_job_id, skip_reason, **appointment_version** | unique(workspace_id, dedupe_key); idx(status, run_at) |
-| `automation_execution_logs` | **notification_job_id**, **outcome**, detail jsonb | append-only, retention 180 days |
+| `automation_rules` | **key** (enum, 7 keys), **enabled**, **timing** jsonb (validated per key), version | PK(workspace_id, key); seeded on workspace creation |
+| `message_templates` | **key**, **locale**, **body**, whatsapp_template_name, whatsapp_language, **provider_status** | unique(workspace_id, key, locale); only documented `{variables}`; status written by service role |
+| `notification_jobs` | **rule_key**, appointment_id, client_id, **dedupe_key**, **status**, **run_at**, **not_after**, appointment_version, **appointment_start_at**, attempts, skip_reason, message_id, channel | unique(workspace_id, dedupe_key); idx(run_at) where scheduled/failed |
+| `automation_execution_logs` | **notification_job_id**, rule_key, **outcome**, reason code, channel | append-only, codes only, retention 180 days |
 | `professional_notifications` | **user_id**, **kind**, payload jsonb, read_at | |
 
 ### 3.8 Finance & billing

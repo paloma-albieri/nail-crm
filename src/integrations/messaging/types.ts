@@ -32,6 +32,8 @@ export type SendRequest = {
   to: string;
   text: string;
   idempotencyKey: string;
+  /** WhatsApp only: an approved template (outside the 24 h window). Params follow the template's {{1}}, {{2}}… order. */
+  template?: { name: string; language: string; params: string[] } | undefined;
 };
 
 export type SendResult =

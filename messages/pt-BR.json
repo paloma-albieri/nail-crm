@@ -110,7 +110,9 @@
     "pickClient": "Escolha a cliente.",
     "pickTime": "Escolha um horário.",
     "identityTaken": "Este contato já está ligado a outra cliente.",
-    "lineToken": "O token de acesso não foi aceito pelo LINE."
+    "lineToken": "O token de acesso não foi aceito pelo LINE.",
+    "invalidTiming": "Escolha horários válidos e sem repetir.",
+    "unknownVariable": "Use só as variáveis da lista."
   },
   "errors": {
     "INVALID_CREDENTIALS": "E-mail ou senha incorretos.",
@@ -330,6 +332,10 @@
     "channels": {
       "title": "Canais",
       "description": "Conecte o seu WhatsApp, Instagram e LINE."
+    },
+    "automations": {
+      "title": "Automações",
+      "description": "Confirmações, lembretes e outras mensagens automáticas."
     }
   },
   "services": {
@@ -753,7 +759,8 @@
       "message": "Mensagem da cliente",
       "send": "Simular mensagem"
     },
-    "authorAi": "IA"
+    "authorAi": "IA",
+    "authorAutomation": "Automação"
   },
   "assistant": {
     "description": "Sua recepcionista virtual: responde clientes, consulta horários e agenda dentro das regras que você definir.",
@@ -980,6 +987,141 @@
       "denied": "negado",
       "needs_approval": "aguarda aprovação",
       "failed": "erro"
+    }
+  },
+  "automationDefaults": {
+    "appointment_confirmation": "Olá, {client_name}! Seu horário no {business_name} está confirmado: {date}, às {time} ({service_list}). {reschedule_hint}",
+    "appointment_reminder": "Olá, {client_name}! Lembrete do seu horário no {business_name}: {date}, às {time} ({service_list}). {reschedule_hint}",
+    "attendance_confirmation": "Olá, {client_name}! Você confirma presença no seu horário de {date}, às {time}, no {business_name}? Responda SIM para confirmar ou fale com a gente para remarcar.",
+    "appointment_rescheduled": "Olá, {client_name}! Seu horário no {business_name} foi remarcado para {date}, às {time} ({service_list}).",
+    "appointment_cancelled": "Olá, {client_name}. Seu horário de {date}, às {time}, no {business_name} foi cancelado. Se quiser marcar outro, é só responder.",
+    "post_appointment_followup": "Olá, {client_name}! Foi um prazer receber você no {business_name}. Como ficaram suas unhas? Se precisar de algo, é só responder.",
+    "maintenance_reminder": "Olá, {client_name}! Já está chegando a hora da manutenção ({service_list}). Quer que a gente encontre um horário no {business_name}?",
+    "rescheduleHint": "Para remarcar, é só responder esta mensagem."
+  },
+  "automations": {
+    "intro": "Mensagens automáticas usam textos prontos e regras fixas, sem IA. Elas só saem pelos canais conectados e respeitam as regras de cada canal.",
+    "setupWarning": "{n, plural, one {# mensagem automática não pôde ser enviada} other {# mensagens automáticas não puderam ser enviadas}} nos últimos 7 dias por falta de configuração.",
+    "seeActivity": "Ver detalhes",
+    "activityLink": "Ver próximos envios e histórico",
+    "editMessage": "Editar mensagem",
+    "marketingNote": "Pode ser considerada divulgação: só vai para clientes que autorizaram mensagens de divulgação.",
+    "enabled": "Ativada",
+    "none": "Nenhum",
+    "reminderN": "Lembrete {n}",
+    "timingLabel": {
+      "offset": "Quanto tempo antes",
+      "delay": "Quanto tempo depois"
+    },
+    "hours": "{n, plural, one {# hora} other {# horas}}",
+    "days": "{n, plural, one {# dia} other {# dias}}",
+    "save": "Salvar",
+    "saving": "Salvando…",
+    "rules": {
+      "appointment_confirmation": {
+        "title": "Confirmação do agendamento",
+        "description": "Avisa a cliente assim que o horário é confirmado.",
+        "when": "Enviada na hora da confirmação."
+      },
+      "appointment_reminder": {
+        "title": "Lembretes",
+        "description": "Lembra a cliente antes do horário.",
+        "when": "Nunca é enviado se o horário já tiver passado."
+      },
+      "attendance_confirmation": {
+        "title": "Confirmação de presença",
+        "description": "Pergunta se a cliente vai comparecer.",
+        "when": "Enviada antes do horário."
+      },
+      "appointment_rescheduled": {
+        "title": "Horário remarcado",
+        "description": "Avisa o novo dia e horário.",
+        "when": "Enviada assim que o horário é remarcado."
+      },
+      "appointment_cancelled": {
+        "title": "Horário cancelado",
+        "description": "Avisa que um horário confirmado foi cancelado.",
+        "when": "Enviada assim que o horário é cancelado."
+      },
+      "post_appointment_followup": {
+        "title": "Pós-atendimento",
+        "description": "Agradece a visita e pergunta como ficou.",
+        "when": "Enviada depois do atendimento concluído."
+      },
+      "maintenance_reminder": {
+        "title": "Lembrete de manutenção",
+        "description": "Lembra a cliente quando chega a hora da manutenção.",
+        "when": "Usa o intervalo de manutenção de cada serviço."
+      }
+    },
+    "editor": {
+      "title": "Mensagem automática",
+      "description": "Edite o texto em cada idioma. Cada cliente recebe no idioma dela.",
+      "locale": {
+        "pt-BR": "Português",
+        "ja-JP": "Japonês"
+      },
+      "default": "Texto padrão",
+      "custom": "Personalizado",
+      "text": "Texto",
+      "variablesHint": "Use as variáveis abaixo entre chaves. Elas são preenchidas no envio.",
+      "variables": "Variáveis disponíveis",
+      "save": "Salvar texto",
+      "saving": "Salvando…",
+      "reset": "Voltar ao texto padrão",
+      "resetTitle": "Voltar ao texto padrão?",
+      "resetBody": "O seu texto personalizado neste idioma será substituído pelo texto padrão.",
+      "preview": "Prévia com dados de exemplo",
+      "whatsappStatus": "Modelo do WhatsApp (fora da janela de 24 h): {status}",
+      "providerStatus": {
+        "not_submitted": "não enviado à Meta",
+        "pending": "em análise pela Meta",
+        "approved": "aprovado",
+        "rejected": "recusado pela Meta"
+      }
+    },
+    "activity": {
+      "title": "Envios automáticos",
+      "description": "O que está programado e o que aconteceu com cada mensagem.",
+      "upcoming": "Próximos envios",
+      "noUpcoming": "Nenhuma mensagem programada.",
+      "sendsAt": "envio em {when}",
+      "recent": "Histórico recente",
+      "noActivity": "Nada por aqui ainda."
+    },
+    "outcome": {
+      "sent": "Enviada",
+      "skipped": "Não enviada",
+      "cancelled": "Cancelada",
+      "failed": "Falhou, vai tentar de novo",
+      "dead_letter": "Falhou"
+    },
+    "reasons": {
+      "workspace_inactive": "Conta inativa",
+      "rule_disabled": "Automação desativada",
+      "rule_changed": "Configuração alterada",
+      "appointment_missing": "Agendamento não existe mais",
+      "appointment_status_changed": "O agendamento mudou de situação",
+      "appointment_rescheduled": "Horário remarcado",
+      "rescheduled": "Horário remarcado",
+      "appointment_cancelled": "Horário cancelado",
+      "appointment_completed": "Atendimento concluído",
+      "appointment_no_show": "Cliente não compareceu",
+      "appointment_rejected": "Pedido recusado",
+      "appointment_expired": "Reserva expirou",
+      "too_late": "Passou do horário certo de envio",
+      "appointment_started": "O horário já começou",
+      "consent_withdrawn": "A cliente pediu para não receber mensagens",
+      "consent_required": "Falta autorização para mensagens de divulgação",
+      "ai_already_replied": "A IA já avisou a cliente na conversa",
+      "no_channel": "A cliente não tem conversa em nenhum canal conectado",
+      "channel_not_connected": "Canal desconectado",
+      "opted_out": "A cliente pediu para parar de receber mensagens",
+      "window_closed": "Fora da janela de 24 h do canal",
+      "no_proactive_on_channel": "O Instagram não permite mensagens fora da janela de 24 h",
+      "template_not_approved": "Falta um modelo do WhatsApp aprovado pela Meta",
+      "quota_exceeded": "Cota de mensagens do LINE esgotada",
+      "other": "Erro técnico"
     }
   }
 }

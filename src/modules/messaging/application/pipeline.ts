@@ -8,6 +8,7 @@ import {
   type Channel,
   type HttpFetch,
   type NormalizedEvent,
+  type SendRequest,
   type SendResult,
 } from "@/integrations/messaging";
 import { runRegisteredJobs } from "@/lib/jobs";
@@ -89,8 +90,15 @@ export async function processWebhookEvents(db: Db, limit = 20): Promise<{ proces
           ...(event.errorCode ? { p_error_code: event.errorCode } : {}),
         });
         if (r.error) errorCode = `STATUS_${r.error.code}`;
+      } else if (event.kind === "follow" || event.kind === "unfollow") {
+        // LINE: an unfollow is an opt-out from proactive messages; following again lifts it.
+        const r = await db.rpc("set_identity_opt_out", {
+          p_connection_id: connectionId,
+          p_external_user_id: event.externalUserId,
+          p_opted_out: event.kind === "unfollow",
+        });
+        if (r.error) errorCode = `OPT_OUT_${r.error.code}`;
       }
-      // follow/unfollow feed the opt-out policy in Phase 7; nothing to store yet.
     } catch (e) {
       errorCode = e instanceof Error ? e.message.slice(0, 80) : "UNKNOWN";
     }
@@ -142,7 +150,7 @@ async function sendJob(
   deps: Senders,
 ): Promise<SendResult> {
   const [msg, conn, conv] = await Promise.all([
-    db.from("messages").select("body").eq("id", job.message_id).single(),
+    db.from("messages").select("body, content_type, media").eq("id", job.message_id).single(),
     db
       .from("channel_connections")
       .select("channel, status, external_account_id, credentials_ciphertext, credentials_key_id")
@@ -165,7 +173,10 @@ async function sendJob(
     to: identity.data.external_user_id,
     text: msg.data.body ?? "",
     idempotencyKey: job.idempotency_key,
+    template: msg.data.content_type === "template" ? templateOf(msg.data.media) : undefined,
   };
+  if (msg.data.content_type === "template" && (conn.data.channel !== "whatsapp" || !req.template))
+    return { ok: false, code: "TEMPLATE_INVALID", retryable: false };
   const version = getServerEnv().META_GRAPH_API_VERSION;
   switch (conn.data.channel) {
     case "sandbox":
@@ -179,6 +190,12 @@ async function sendJob(
     case "instagram":
       return sendInstagram(req, version, deps.fetcher);
   }
+}
+
+function templateOf(media: unknown): SendRequest["template"] {
+  const t = (media as { template?: { name?: unknown; language?: unknown; params?: unknown } } | null)?.template;
+  if (!t || typeof t.name !== "string" || typeof t.language !== "string" || !Array.isArray(t.params)) return undefined;
+  return { name: t.name, language: t.language, params: t.params.map(String) };
 }
 
 /**

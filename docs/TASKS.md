@@ -463,3 +463,46 @@ Statuses: pending · in_progress · blocked · review · completed. A task is co
   dependencies: ["OpenAI DPA + legal review (PRIVACY ⚖)", "Paloma's approval"]
 ```
 
+## Phase 7 — Automations (2026-12-18)
+
+```yaml
+- id: P7-01
+  title: automation_rules (seeded, validated timing) + message_templates (overrides, WhatsApp status service-only)
+  status: completed
+  test_evidence: ["pgTAP 07 (seed, timing checks, version conflict, unknown variables refused, RLS cross-tenant)"]
+- id: P7-02
+  title: notification_jobs + execution logs; scheduling from appointment events; invalidation on cancel/reschedule
+  status: completed
+  test_evidence: ["pgTAP 07 (confirm, approve, reschedule, cancel, complete, dedupe, never in the past, rule changes)"]
+- id: P7-03
+  title: Worker with execution-time revalidation, policy engine channel choice, retries and dead letter
+  status: completed
+  test_evidence: ["pgTAP 07 (consent, too late, retry/dead letter, opt-out)", "integration automations.test.ts"]
+- id: P7-04
+  title: Templates pt-BR/ja-JP, rendering in client locale + workspace timezone, WhatsApp template sends
+  status: completed
+  test_evidence: ["unit automations.test.ts", "integration WhatsApp template"]
+- id: P7-05
+  title: Settings → Automations, message editor with preview, activity page (pt-BR + ja-JP)
+  status: completed
+  test_evidence: ["E2E automations.spec (both locales, desktop + mobile, axe)"]
+- id: P7-06
+  title: Opt-out (LINE unfollow, stop/start keywords)
+  status: completed
+  test_evidence: ["pgTAP 07 (PARAR → opted out, enqueue refused)"]
+- id: P7-07
+  title: Sync WhatsApp template status from Meta; template submission helper
+  status: blocked
+  dependencies: ["approved Meta app (D-06)"]
+- id: P7-08
+  title: Parse attendance replies (yes/no) into attendance_status
+  status: todo
+- id: P7-09
+  title: Professional notifications (in-app/email) for skipped automations
+  status: todo
+- id: P7-10
+  title: Schedule worker cron and purge_automation_history
+  status: todo
+  dependencies: ["staging environment"]
+```
+

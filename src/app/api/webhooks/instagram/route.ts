@@ -1,5 +1,6 @@
-// Registers the AI job runner so it joins the messaging worker tick (see src/lib/jobs.ts).
+// Registers the AI and automation job runners (in this order) so they join the messaging worker tick (src/lib/jobs.ts).
 import "@/modules/ai";
+import "@/modules/automations";
 import { after } from "next/server";
 import { handleInstagramWebhook, metaVerificationChallenge, processAfterWebhook } from "@/modules/messaging";
 
