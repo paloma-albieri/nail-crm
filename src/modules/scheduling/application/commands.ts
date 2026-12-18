@@ -4,6 +4,7 @@ import { fail, ok, type ActionResult } from "@/lib/result";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { parseDateKey, zonedWallTimeToUtc } from "@/lib/time";
 import { toFieldErrors } from "@/lib/validation";
+import { kickWorkers } from "@/modules/messaging";
 import type { WorkspaceContext } from "@/modules/workspaces";
 import { schedulingErrorCode } from "../domain/errors";
 import { blockSchema, bookingSchema, rescheduleSchema, transitionSchema } from "../schemas";
@@ -35,6 +36,7 @@ export async function bookAppointment(ctx: WorkspaceContext, input: unknown): Pr
     p_override: v.override,
   });
   if (error || !data) return error ? rpcFail("book", error) : fail("INTERNAL");
+  kickWorkers(); // automation messages (confirmation, cancellation, …) go out now, not at the next cron tick
   return ok({ id: data.id });
 }
 
@@ -54,6 +56,7 @@ export async function transitionAppointment(
     ...(v.reason ? { p_reason: v.reason } : {}),
   });
   if (error || !data) return error ? rpcFail("transition", error) : fail("INTERNAL");
+  kickWorkers(); // automation messages (confirmation, cancellation, …) go out now, not at the next cron tick
   return ok({ version: data.version });
 }
 
@@ -75,6 +78,7 @@ export async function rescheduleAppointment(
     p_override: v.override,
   });
   if (error || !data) return error ? rpcFail("reschedule", error) : fail("INTERNAL");
+  kickWorkers(); // automation messages (confirmation, cancellation, …) go out now, not at the next cron tick
   return ok({ id: data.id });
 }
 

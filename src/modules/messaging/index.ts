@@ -18,7 +18,13 @@ export {
   type InboxFilter,
   type ThreadMessage,
 } from "./application/inbox";
-export { markConversationRead, sendMessage, setConversationResolved, simulateInbound } from "./application/commands";
+export {
+  kickWorkers,
+  markConversationRead,
+  sendMessage,
+  setConversationResolved,
+  simulateInbound,
+} from "./application/commands";
 export {
   processOutboundJobs,
   processWebhookEvents,

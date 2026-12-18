@@ -78,6 +78,15 @@ Opt-out keywords per locale (e.g. "PARAR", "停止") handled by the policy engin
 >   anonymised instead. Retention of anonymised appointment rows is ⚖ 5.
 > - A merge is reversible for 30 days; the snapshot keeps only ids, not personal data.
 
+> **Phase 7 (automations), 2026-12-18 — flagged for legal review (⚖ 2):**
+> - Transactional automations (confirmation, reminders, attendance, rescheduled, cancelled) are sent **unless the
+>   client withdrew** `messaging_transactional` (assumes contract performance as legal basis ⚖ 2). The follow-up is
+>   treated the same way; the maintenance reminder is treated as **marketing** and needs a `messaging_marketing` opt-in.
+>   Follow-up and maintenance are **off by default**.
+> - Opt-out per channel identity: LINE unfollow, or a whole message "stop/parar/sair/配信停止/停止" (lifted by
+>   "start/voltar/配信再開/再開" or a new LINE follow). Keyword list and wording need native/legal review.
+> - Execution logs keep codes only (no message text), 180 days; message texts live in `messages` like any other.
+
 1. Controller/processor allocation and DPA text (BR + JP).
 2. Legal basis for transactional reminders vs. consent.
 3. Handling of health-related information (allergies) and whether to support it at all in MVP.

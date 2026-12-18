@@ -15,7 +15,11 @@ import { runMessagingWorkers } from "./pipeline";
 const log = logger.child({ module: "messaging" });
 
 /** Delivers queued work right after the response; the cron worker is the safety net. */
-function kickWorkers() {
+/**
+ * Runs one worker tick after the response is sent (inbound → AI turns → automations → outbound). Used after user
+ * actions so replies and automation messages go out without waiting for the cron. Request scope only.
+ */
+export function kickWorkers() {
   after(async () => {
     try {
       await runMessagingWorkers(createSupabaseServiceClient(), "inline", {}, { inline: true });

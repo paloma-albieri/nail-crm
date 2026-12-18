@@ -49,9 +49,9 @@ async function Content() {
         {t("automations.activityLink")}
       </Link>
       {rules.map((rule) => (
-        <Card key={rule.key} className="space-y-3">
+        <Card key={rule.key} className="space-y-3" role="region" aria-labelledby={`rule-${rule.key}-title`}>
           <div className="space-y-1">
-            <CardTitle>{t(`automations.rules.${rule.key}.title`)}</CardTitle>
+            <CardTitle id={`rule-${rule.key}-title`}>{t(`automations.rules.${rule.key}.title`)}</CardTitle>
             <p className="text-muted-foreground text-sm">{t(`automations.rules.${rule.key}.description`)}</p>
             {AUTOMATION_PURPOSE[rule.key] === "marketing" ? (
               <p className="text-muted-foreground text-xs">{t("automations.marketingNote")}</p>

@@ -2,6 +2,7 @@ import "server-only";
 import { fail, ok, type ActionResult, type ErrorCode } from "@/lib/result";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { toFieldErrors } from "@/lib/validation";
+import { kickWorkers } from "@/modules/messaging";
 import { mapDbError, type WorkspaceContext } from "@/modules/workspaces";
 import type { Json, Tables } from "@/types/database";
 import { aiSettingsSchema, knowledgeSchema } from "../schemas";
@@ -242,6 +243,7 @@ export async function decideApproval(
   const db = await createSupabaseServerClient();
   const { error } = await db.rpc("decide_approval_request", { p_request_id: requestId, p_approve: approve });
   if (error) return fail(rpcError(error));
+  kickWorkers(); // the confirmation (or nothing, when rejected) goes out now
   return ok(null);
 }
 

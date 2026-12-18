@@ -1,5 +1,46 @@
 # Progress
 
+## 2026-12-18 — Phase 7 (Automations)
+
+**Status:** implemented and verified locally on branch `phase-7-automations`; awaiting review. Phase 8 **not started**.
+
+### What was implemented
+- Database (migrations `20261218000100`–`0300`): `automation_rules` (7 keys, seeded on workspace creation;
+  transactional on, follow-up/maintenance/attendance off), `message_templates` (workspace overrides per key and
+  locale; WhatsApp template name/status writable by the service role only), `notification_jobs` (dedupe key, run
+  window `run_at`..`not_after`), append-only `automation_execution_logs`, opt-out on `client_identities`.
+- Scheduling from appointment domain events in the same transaction: confirmed → confirmation + reminders (+ attendance);
+  rescheduled → old jobs cancelled, "rescheduled" notice + recalculated reminders; cancelled (from confirmed) → notice;
+  completed → follow-up + maintenance (service interval); no-show/rejected/expired → cancel. Reminders are never
+  scheduled in the past; changing or disabling a rule re-plans pending jobs.
+- Worker (`processNotificationJobs`, joins the messaging worker tick after the AI): DB revalidation (rule, status,
+  start time, tolerance, consent, AI already told the client), rendering in the client's locale and workspace timezone,
+  channel choice by the Messaging Policy Engine with fallback to another conversation, queue on the outbound pipeline
+  (`notif:{jobId}`), retries then dead letter. WhatsApp outside the window only with an approved template (sent as a
+  template); Instagram outside the window is skipped. Scheduling actions and approvals kick the worker right away.
+- Screens: Settings → Automations (rule on/off and timing), message editor per locale with live preview and reset,
+  activity page (upcoming sends, outcomes with translated reasons), setup warning banner, "Automação ·" label in the inbox.
+
+### Test results (real, local, 2026-12-18)
+| Suite | Command | Result |
+|---|---|---|
+| Typecheck / lint / format | `pnpm verify` | pass |
+| i18n | `pnpm i18n:check` | 893 keys, parity OK |
+| Unit | `pnpm test` | 164/164 (+11: timing rules, templates pt/ja, channel choice, WhatsApp template payload) |
+| DB (pgTAP) | `pnpm test:db` | 405/405 (+67 automations) |
+| Integration (Supabase) | `pnpm test:integration` | 45/45 (+5: confirmation, custom reminder, cancellation, Instagram skip, WhatsApp template) |
+| Build | `pnpm build` | pass |
+| E2E + axe (desktop + mobile, pt-BR + ja-JP) | `pnpm test:e2e` | 60/60 (+4 automations flow) |
+
+### Not done / blocked
+- **No real provider was called.** WhatsApp templates must be created and approved in each professional's WABA; the
+  status sync from Meta is not built (needs the approved Meta app). Until then WhatsApp reminders outside the 24 h
+  window are skipped with `template_not_approved` and the professional sees a warning.
+- Attendance confirmation asks the client but replies are not parsed yet (the professional or the AI handles them).
+- Worker cron still not scheduled (no hosted environment); `purge_automation_history` not scheduled either.
+- In-app/email notifications to the professional (`professional_notifications`) not built; skipped sends are shown in
+  the activity page and the warning banner instead.
+
 ## 2026-12-17 — Phase 6 (AI receptionist)
 
 **Status:** implemented and verified locally on branch `phase-6-ai-receptionist`, **sandbox-provider-first**; awaiting
