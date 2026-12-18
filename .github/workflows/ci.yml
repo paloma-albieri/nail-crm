@@ -23,7 +23,7 @@ jobs:
       # The e2e suite drives the inbox through the sandbox channel (never enabled in production).
       MESSAGING_SANDBOX_ENABLED: "true"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
