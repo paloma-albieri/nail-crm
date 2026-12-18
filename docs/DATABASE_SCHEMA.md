@@ -168,10 +168,10 @@ Notation: **bold** = not null. Only non-obvious columns are listed; all tables h
 
 | Table | Key columns | Constraints |
 |---|---|---|
-| `ai_settings` | **workspace_id** PK, **active_version_id**, playground_draft_version_id | |
-| `ai_setting_versions` | **version_number**, assistant_name, default_language, tone_preset, formality_level, emoji_frequency, greeting_message jsonb, business_description jsonb, communication_style, response_length, **autonomy_mode**, human_handoff_rules jsonb, **created_by**, **is_immutable** | unique(workspace_id, version_number); no UPDATE once immutable |
-| `ai_permissions` | **settings_version_id**, **action**, **permission** | PK(settings_version_id, action) |
-| `ai_runs` | conversation_id, **mode** (live/playground), **settings_version_id**, **provider**, **model**, input_tokens, output_tokens, latency_ms, **status**, error, prompt_hash | |
+| `ai_settings` | **workspace_id** PK, **active_version_id**, draft_version_id | |
+| `ai_setting_versions` | **version_number**, assistant_name, tone_preset, formality_level, emoji_frequency, greeting_message jsonb, business_description jsonb, response_length, **autonomy_mode**, **permissions** jsonb (action → permission, validated by `is_valid_ai_permissions`), human_handoff_rules jsonb, **created_by**, published_at | unique(workspace_id, version_number); guard trigger: no UPDATE once published. *Phase 6: permissions stored as jsonb on the version instead of a separate `ai_permissions` table (versions are immutable snapshots).* |
+| `ai_turn_jobs` | **conversation_id**, **status**, **run_after** (3 s debounce), attempts, locked_by, locked_until, last_error | partial unique(conversation_id) where scheduled; service role only |
+| `ai_runs` | conversation_id, **mode** (live/playground), **settings_version_id**, **provider**, **model**, input_tokens, output_tokens, latency_ms, **status** (running/replied/drafted/handed_off/skipped/dropped/failed), error code, draft_reply, handoff_reason, prompt_hash, context_memory_ids | |
 | `ai_actions` | **ai_run_id**, **tool_name**, **arguments** jsonb (redacted), **decision** (executed/denied/needs_approval/failed), result jsonb, **idempotency_key** | unique(workspace_id, idempotency_key) |
 | `approval_requests` | ai_action_id, conversation_id, **action**, **proposed_payload** jsonb, **status**, decided_by, decided_at, **expires_at** | |
 | `knowledge_entries` | **locale**, **question**, **answer**, tags text[], is_active | |

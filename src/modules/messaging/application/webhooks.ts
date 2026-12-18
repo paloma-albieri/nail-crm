@@ -109,7 +109,11 @@ export function metaVerificationChallenge(params: URLSearchParams): string | nul
 
 export async function processAfterWebhook() {
   try {
-    await runMessagingWorkers(createSupabaseServiceClient(), "webhook");
+    const db = createSupabaseServiceClient();
+    await runMessagingWorkers(db, "webhook");
+    // Second tick after the AI debounce window (3 s), so a burst of client messages gets one answer.
+    await new Promise((r) => setTimeout(r, 3_500));
+    await runMessagingWorkers(db, "webhook");
   } catch (e) {
     log.warn({ code: e instanceof Error ? e.message.slice(0, 60) : "UNKNOWN" }, "post-webhook processing failed");
   }

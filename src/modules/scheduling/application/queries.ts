@@ -1,4 +1,6 @@
 import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/types/database";
 import { getOperationalRules, parseRules, ruleExtraMinutes } from "@/modules/memory";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { addDaysToKey, startOfZonedDay } from "@/lib/time";
@@ -44,6 +46,9 @@ export type AppointmentDetail = AppointmentListItem & {
 
 export type CalendarBlock = { id: string; kind: string; startAt: string; endAt: string; reason: string | null };
 
+type Db = SupabaseClient<Database>;
+type WorkspaceRef = Pick<WorkspaceContext, "workspace">;
+
 const LIST_COLUMNS =
   "id, status, start_at, end_at, blocked_until, client_id, total_price_minor, currency, price_is_estimate, total_duration_minutes, hold_expires_at, version, client:clients(full_name, preferred_name), items:appointment_items(name_snapshot, position)";
 
@@ -85,11 +90,11 @@ function toListItem(r: ListRow): AppointmentListItem {
 
 /** Appointments overlapping [from, to). Cancelled/expired rows are included only when asked (history views). */
 export async function listAppointments(
-  ctx: WorkspaceContext,
+  ctx: WorkspaceRef,
   range: { from: Date; to: Date },
-  opts: { includeInactive?: boolean } = {},
+  opts: { includeInactive?: boolean; db?: Db | undefined } = {},
 ): Promise<AppointmentListItem[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = opts.db ?? (await createSupabaseServerClient());
   let query = supabase
     .from("appointments")
     .select(LIST_COLUMNS)
@@ -164,10 +169,11 @@ export async function getAppointment(ctx: WorkspaceContext, id: string): Promise
 }
 
 export async function listCalendarBlocks(
-  ctx: WorkspaceContext,
+  ctx: WorkspaceRef,
   range: { from: Date; to: Date },
+  db?: Db,
 ): Promise<CalendarBlock[]> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = db ?? (await createSupabaseServerClient());
   const { data, error } = await supabase
     .from("calendar_blocks")
     .select("id, kind, period, reason")
@@ -198,7 +204,7 @@ export function parseRange(literal: string): [string, string] {
  * (with buffer, ignoring expired holds) + calendar blocks. The professional's own booking may still override rules.
  */
 export async function getAvailableSlots(
-  ctx: WorkspaceContext,
+  ctx: WorkspaceRef,
   q: {
     date: string;
     serviceIds: string[];
@@ -207,8 +213,10 @@ export async function getAvailableSlots(
     excludeAppointmentId: string | null;
   },
   now: Date = new Date(),
+  /** Workers pass their own client; AI/client bookings pass the workspace min lead time (BR-036). */
+  opts: { db?: Db | undefined; applyMinLead?: boolean } = {},
 ): Promise<{ slots: string[]; durationMinutes: number; bufferMinutes: number }> {
-  const supabase = await createSupabaseServerClient();
+  const supabase = opts.db ?? (await createSupabaseServerClient());
   const tz = ctx.workspace.timezone;
   const from = startOfZonedDay(q.date, tz);
   const to = startOfZonedDay(addDaysToKey(q.date, 1), tz);
@@ -216,8 +224,8 @@ export async function getAvailableSlots(
   const window = { from: new Date(from.getTime() - 12 * 3_600_000), to: new Date(to.getTime() + 12 * 3_600_000) };
 
   const [settings, rules, services, addons, client, appts, blocks, memoryRules] = await Promise.all([
-    getBusinessSettings(ctx),
-    getAvailabilityRules(ctx),
+    getBusinessSettings(ctx, opts.db),
+    getAvailabilityRules(ctx, opts.db),
     supabase
       .from("services")
       .select("id, duration_minutes, buffer_minutes, price_minor, requires_manual_quote")
@@ -238,9 +246,9 @@ export async function getAvailableSlots(
           .eq("id", q.clientId)
           .maybeSingle()
       : Promise.resolve({ data: null, error: null }),
-    listAppointments(ctx, window),
-    listCalendarBlocks(ctx, window),
-    q.clientId ? getOperationalRules(ctx.workspace.id, q.clientId) : Promise.resolve([]),
+    listAppointments(ctx, window, { db: opts.db }),
+    listCalendarBlocks(ctx, window, opts.db),
+    q.clientId ? getOperationalRules(ctx.workspace.id, q.clientId, opts.db) : Promise.resolve([]),
   ]);
   if (services.error || addons.error || client.error) throw new Error("failed to load slot inputs");
   const totals = computeBookingTotals(
@@ -275,7 +283,7 @@ export async function getAvailableSlots(
     granularityMinutes: settings.slotGranularityMinutes,
     now,
     // The professional books for herself: lead time applies to AI/client bookings (BR-036), so only "not in the past".
-    minLeadMinutes: 0,
+    minLeadMinutes: opts.applyMinLead ? settings.minLeadMinutes : 0,
     maxLeadDays: settings.maxLeadDays,
   });
   return {

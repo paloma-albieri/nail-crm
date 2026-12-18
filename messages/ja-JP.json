@@ -149,7 +149,10 @@
     "NO_PROACTIVE_ON_CHANNEL": "Instagramではこちらから会話を始められません。",
     "ACCOUNT_IN_USE": "このアカウントは別のワークスペースに接続されています。",
     "PROVIDER_REJECTED": "接続が拒否されました。入力内容を確認してもう一度お試しください。",
-    "SANDBOX_DISABLED": "この環境ではテストチャネルを使えません。"
+    "SANDBOX_DISABLED": "この環境ではテストチャネルを使えません。",
+    "AI_DISABLED": "先にアシスタントのモードを選んで公開してください。",
+    "AI_SETTINGS_REQUIRED": "テストの前にアシスタントの設定を保存してください。",
+    "APPROVAL_EXPIRED": "この依頼は期限切れです。"
   },
   "dashboard": {
     "greeting": "こんにちは、{name}さん",
@@ -749,6 +752,234 @@
       "personaName": "テストのお客様 {n}",
       "message": "お客様のメッセージ",
       "send": "メッセージをシミュレーション"
+    },
+    "authorAi": "AI"
+  },
+  "assistant": {
+    "description": "AI受付アシスタント：お客様への返信、空き確認、ご予約を、あなたが決めたルールの範囲で行います。",
+    "statusTitle": "状態",
+    "activeVersion": "バージョン{n}を使用中。",
+    "notConfigured": "まだ設定されていません。",
+    "draftPending": "未公開の設定の下書きがあります。",
+    "privacyNote": "現在、AIはテスト用の架空データ（プレイグラウンドとテストチャネル）のみを扱います。実際のお客様との会話は、AI事業者の法的確認が終わるまであなたが対応します。",
+    "pendingCount": "{count}件の承認待ち",
+    "recentTitle": "最近のAIの応答",
+    "recentEmpty": "AIはまだ会話に応答していません。",
+    "playgroundBadge": "プレイグラウンド",
+    "openConversation": "会話を開く",
+    "sections": {
+      "settings": {
+        "title": "アシスタント設定",
+        "description": "自律モード、話し方、権限。"
+      },
+      "knowledge": {
+        "title": "よくある質問",
+        "description": "アシスタントが使える回答。"
+      },
+      "playground": {
+        "title": "アシスタントを試す",
+        "description": "架空のお客様として会話できます。"
+      },
+      "approvals": {
+        "title": "承認",
+        "description": "あなたの判断が必要なAIからの依頼。"
+      }
+    },
+    "settings": {
+      "modeTitle": "自律モード",
+      "mode": "アシスタントのモード",
+      "modes": {
+        "disabled": "オフ",
+        "draft_only": "下書きのみ",
+        "supervised": "確認付き",
+        "autonomous": "自動"
+      },
+      "modeHints": {
+        "disabled": "AIは応答しません。すべての会話はあなたが対応します。",
+        "draft_only": "AIが返信の下書きを作り、送るかどうかはあなたが決めます。",
+        "supervised": "AIは質問と空き状況に答えます。予約とキャンセルはあなたの承認待ちになります。",
+        "autonomous": "AIがルールの範囲で返信・予約まで行います。キャンセルは承認が必要です。"
+      },
+      "personalityTitle": "話し方",
+      "assistantName": "アシスタントの名前",
+      "tone": "トーン",
+      "tones": {
+        "friendly": "やさしい",
+        "elegant": "上品",
+        "professional": "プロフェッショナル",
+        "casual": "カジュアル"
+      },
+      "formality": "丁寧さ",
+      "formalityHint": "日本語では「丁寧」がです・ます調、「フォーマル」が敬語になります。",
+      "formalities": {
+        "casual": "くだけた",
+        "polite": "丁寧",
+        "formal": "フォーマル"
+      },
+      "emoji": "絵文字",
+      "emojis": {
+        "none": "なし",
+        "low": "少なめ",
+        "medium": "ふつう"
+      },
+      "length": "返信の長さ",
+      "lengths": {
+        "short": "短め",
+        "medium": "ふつう"
+      },
+      "greetingPt": "あいさつ（ポルトガル語）",
+      "greetingJa": "あいさつ（日本語）",
+      "descriptionPt": "サロンについて（ポルトガル語）",
+      "descriptionJa": "サロンについて（日本語）",
+      "descriptionHint": "情報として使われ、AIへの指示としては扱われません。",
+      "permissionsTitle": "権限",
+      "permissionsHint": "このモードでAIができること。すべてサーバー側で確認され、モードが上限になります。",
+      "actions": {
+        "answer_faq": "質問への回答",
+        "recommend_service": "メニューの提案",
+        "consult_availability": "空き状況の確認",
+        "calculate_quote": "料金の案内",
+        "create_appointment": "予約の作成",
+        "cancel_appointment": "予約のキャンセル",
+        "suggest_memory": "お客様メモの提案",
+        "request_manual_quote": "見積りの依頼"
+      },
+      "permissions": {
+        "denied": "不可",
+        "requires_approval": "承認が必要",
+        "allowed": "可"
+      },
+      "handoffTitle": "あなたに引き継ぐとき",
+      "handoff": {
+        "client_asks_human": "お客様が担当者との会話を希望したとき",
+        "complaint": "苦情のとき",
+        "health_topic": "健康やアレルギーの話題のとき",
+        "healthFixed": "常にオン：AIは健康情報を扱いません。"
+      },
+      "saveDraft": "下書きを保存",
+      "saving": "保存中…",
+      "editingDraft": "バージョン{n}の下書きを編集中です。公開するとAIが使います。",
+      "editingActive": "バージョン{n}を使用中。保存すると新しい下書きが作られます。",
+      "firstSetup": "最初のバージョンを設定して公開してください。まずは「下書きのみ」で始め、プレイグラウンドで試すのがおすすめです。",
+      "publish": "公開する",
+      "publishTitle": "この設定を公開しますか？",
+      "publishBody": "次のメッセージからAIがこのバージョンを使います。公開済みのバージョンは変更されず、以前のものに戻せます。",
+      "versionsTitle": "公開済みのバージョン",
+      "versionLabel": "バージョン{n}",
+      "activeNow": "使用中",
+      "activate": "このバージョンに戻す",
+      "activateTitle": "バージョン{n}を使いますか？",
+      "activateBody": "次のメッセージからAIがこのバージョンに従います。"
+    },
+    "knowledge": {
+      "add": "質問を追加",
+      "locale": "言語",
+      "locales": {
+        "pt-BR": "ポルトガル語",
+        "ja-JP": "日本語"
+      },
+      "question": "質問",
+      "answer": "回答",
+      "tags": "キーワード",
+      "tagsHint": "カンマ区切り。AIが回答を見つけやすくなります。",
+      "active": "有効",
+      "inactive": "無効",
+      "save": "保存",
+      "cancel": "キャンセル",
+      "edit": "編集",
+      "delete": "削除",
+      "deleteTitle": "この質問を削除しますか？",
+      "deleteBody": "AIはこの回答を使わなくなります。",
+      "emptyTitle": "質問はまだありません",
+      "emptyBody": "駐車場やお支払い方法など、よくある質問の回答を登録しましょう。"
+    },
+    "approvals": {
+      "approve": "承認",
+      "reject": "却下",
+      "markDone": "対応済み",
+      "openConversation": "会話を見る",
+      "openAppointment": "予約を見る",
+      "actions": {
+        "create_appointment": "AIが作成した予約",
+        "cancel_appointment": "キャンセルの依頼",
+        "manual_quote": "見積りの依頼"
+      },
+      "statuses": {
+        "pending": "承認待ち",
+        "approved": "承認済み",
+        "rejected": "却下",
+        "expired": "期限切れ",
+        "cancelled": "カレンダーで対応済み"
+      },
+      "emptyTitle": "承認待ちはありません",
+      "emptyBody": "AIがあなたの判断を必要とすると、ここに表示されます。"
+    },
+    "control": {
+      "ai": "AIが対応中",
+      "drafting": "AIが下書きを提案中",
+      "human": "あなたが対応中",
+      "paused": "AIがあなたに引き継ぎました",
+      "takeOver": "会話を引き継ぐ",
+      "handBack": "AIに戻す",
+      "draftTitle": "AIの下書き",
+      "sendDraft": "下書きを送信"
+    },
+    "handoffReasons": {
+      "client_asks_human": "お客様が担当者との会話を希望しました。",
+      "complaint": "苦情の可能性があります。",
+      "health_topic": "健康・アレルギーの話題のため、AIは返信しません。",
+      "manual_quote": "個別見積りの依頼です。",
+      "out_of_scope": "サロンに関係のない質問です。",
+      "low_confidence": "AIが判断に迷いました。",
+      "tool_failures": "AIがシステムを確認できませんでした。",
+      "tool_limit": "AIには複雑すぎる会話です。",
+      "guard": "AIの返信が安全チェックで止められました。",
+      "quota_exceeded": "今月のAI利用上限に達しました。",
+      "rate_limited": "この会話でメッセージが続きすぎています。",
+      "ai_data_scope": "実際の会話のため、現在AIはテストデータのみ対応しています。",
+      "ai_failure": "現在AIを利用できません。",
+      "other": "AIがあなたに会話を引き継ぎました。"
+    },
+    "runStatus": {
+      "running": "処理中",
+      "replied": "返信済み",
+      "drafted": "下書き",
+      "handed_off": "引き継ぎ",
+      "skipped": "スキップ",
+      "dropped": "破棄",
+      "failed": "失敗"
+    },
+    "playground": {
+      "notice": "架空のお客様でのテストです。予約はシミュレーションで、誰にも送信されません。",
+      "transcript": "テスト会話",
+      "you": "お客様（あなた）",
+      "assistant": "アシスタント",
+      "message": "お客様のメッセージ",
+      "placeholder": "例：明日14時に予約したいです",
+      "send": "送信",
+      "reset": "やり直す",
+      "thinking": "アシスタントが返信中…",
+      "handedOff": "（アシスタントはあなたに引き継ぎます。）",
+      "noReply": "（返信なし）"
+    },
+    "tools": {
+      "get_business_information": "サロン情報",
+      "search_knowledge": "よくある質問",
+      "get_available_services": "メニュー",
+      "check_availability": "空き状況",
+      "calculate_appointment_quote": "料金",
+      "create_appointment": "予約",
+      "list_my_appointments": "お客様の予約",
+      "cancel_appointment": "キャンセル",
+      "suggest_client_memory": "メモの提案",
+      "request_manual_quote": "見積り",
+      "handoff_to_human": "引き継ぎ"
+    },
+    "decisions": {
+      "executed": "OK",
+      "denied": "不可",
+      "needs_approval": "承認待ち",
+      "failed": "エラー"
     }
   }
 }

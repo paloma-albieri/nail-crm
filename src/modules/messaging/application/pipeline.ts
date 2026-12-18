@@ -10,6 +10,7 @@ import {
   type NormalizedEvent,
   type SendResult,
 } from "@/integrations/messaging";
+import { runRegisteredJobs } from "@/lib/jobs";
 import { logger } from "@/lib/logger";
 import type { Database } from "@/types/database";
 import { openCredentials } from "./credentials";
@@ -180,9 +181,18 @@ async function sendJob(
   }
 }
 
-/** One worker tick: inbound first (so replies see fresh windows), then outbound. */
-export async function runMessagingWorkers(db: Db, workerId: string, deps: Senders = {}) {
+/**
+ * One worker tick: inbound first (so replies see fresh windows), then registered jobs (AI turns), then outbound.
+ * `inline` ticks run right after a user action and do not wait for debounce windows.
+ */
+export async function runMessagingWorkers(
+  db: Db,
+  workerId: string,
+  deps: Senders = {},
+  opts: { inline?: boolean } = {},
+) {
   const inbound = await processWebhookEvents(db);
+  const produced = await runRegisteredJobs(db, workerId, { inline: opts.inline ?? false });
   const outbound = await processOutboundJobs(db, workerId, deps);
-  return { inbound, outbound };
+  return { inbound, produced, outbound };
 }

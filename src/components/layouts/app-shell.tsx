@@ -28,7 +28,7 @@ const SIDEBAR: NavItem[] = [
   { key: "inbox", href: "/app/inbox", icon: MessageCircle },
   { key: "clients", href: "/app/clients", icon: Users },
   { key: "services", href: "/app/services", icon: Scissors },
-  { key: "assistant", icon: Sparkles },
+  { key: "assistant", href: "/app/assistant", icon: Sparkles },
   { key: "finance", icon: Wallet },
   { key: "settings", href: "/app/settings", icon: Settings },
 ];

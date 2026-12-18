@@ -31,7 +31,7 @@ clients; Nail CRM provides tools (notices, consent records, export, deletion). �
 |---|---|---|---|---|
 | Supabase | DB, auth, storage | All | Region decision D-03 (Tokyo / São Paulo / other) | ⚖ DPA |
 | Vercel | Hosting/compute | Transient | Region choice | ⚖ DPA |
-| OpenAI | AI responses | Authorised context + conversation snippets | International (US) | ⚖ DPA, retention settings, **approval required** before sending real data |
+| OpenAI | AI responses | Authorised context + conversation snippets | International (US) | **Approved by Paloma 2026-12-17 for synthetic/fictional data only (dev/test)**, enforced by `AI_DATA_SCOPE=synthetic` (only playground runs and sandbox-channel conversations reach an external provider). ⚖ DPA, retention settings and legal review required before real client data |
 | Meta (WhatsApp/Instagram) | Messaging | Messages | International | Client already uses the platform; Meta terms |
 | LY Corporation (LINE) | Messaging | Messages | JP | LINE terms |
 | Stripe | SaaS billing | Professional billing data | International | DPA |

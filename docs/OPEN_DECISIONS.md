@@ -12,7 +12,7 @@
 | D-08 | Paid infra plans (Supabase Pro + PITR, Vercel Pro, Sentry) | | Approve staging on paid tiers when Phase 1 starts; production later | Phase 1 |
 | D-09 | If Instagram App Review lags, launch beta without Instagram? | wait / launch with WA + LINE | Launch beta with available channels; Instagram flagged "coming soon" | Phase 5 |
 | D-10 | Support for health/allergy information (restricted memory) in MVP | support with consent / exclude | **APPROVED by Paloma on 2026-12-17**: restricted, professional-only, needs `sensitive_data` consent, AI never sees it; legal review pending (PRIVACY ⚖ 3) | Phase 4 (legal) |
-| D-11 | Default AI autonomy for new workspaces | supervised / draft_only | **supervised** (safe default, still useful) | Phase 6 |
+| D-11 | Default AI autonomy for new workspaces | supervised / draft_only | **supervised** (safe default, still useful). Phase 6 build: AI starts **off** until the professional publishes; the first-setup form suggests `draft_only`. Still open | Phase 6 |
 | D-12 | Plan prices and entitlements | proposed values | Build unit-economics model first; keep proposed values as unpublished seeds | Phase 8 |
 | D-13 | Visual identity (fonts, adjusted tokens) | proposed tokens / brand work | Approve adjusted accessible tokens as interim | Phase 1 |
 | D-14 | Calendar UI: custom vs. library | custom / FullCalendar / other | Custom (mobile-first, no license risk) | Phase 3 |

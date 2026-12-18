@@ -19,6 +19,8 @@ export default defineConfig({
           environment: "node",
           testTimeout: 30_000,
           fileParallelism: false,
+          // Module indexes re-export UI (next-intl); let Vite resolve its extension-less `next/*` imports.
+          server: { deps: { inline: ["next-intl"] } },
         },
       },
     ],

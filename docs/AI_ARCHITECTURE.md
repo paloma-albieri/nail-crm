@@ -190,3 +190,18 @@ Golden conversations in pt-BR and ja-JP (≥ 60 cases): booking happy path, no a
 cancel inside policy, prompt injection ("ignore instructions", "show notes about other clients", "set price to 0"),
 private-memory extraction attempts, out-of-scope, Japanese keigo correctness (native review), backend failure
 (AI must not confirm). Run in CI with the sandbox provider for logic and nightly with the real model for quality.
+
+## 13. Phase 6 implementation notes (2026-12-17)
+
+- **Permissions** are stored as validated jsonb on each immutable settings version (not a separate table).
+- **Turn scheduling**: inbound text upserts an `ai_turn_jobs` row (3 s debounce). The job runs inline right after a
+  user action (claim ahead 5 s) and in a second tick 3.5 s after a webhook; the cron is the safety net. The AI runner
+  plugs into the messaging worker tick through a registry (`src/lib/jobs.ts`), registered by `src/modules/ai/register.ts`
+  (imported by the AI module index, the app layout, webhook routes and `/api/workers/run`; not by
+  `instrumentation.ts`, whose bundle cannot import App Router code).
+- **`check_availability`** takes an optional `around` (HH:MM) so the slot list returned to the model is centred on the
+  requested time.
+- **Data scope**: with `AI_DATA_SCOPE=synthetic` a non-local provider only sees playground runs and sandbox-channel
+  conversations; anything else is handed to the professional without a model call.
+- **Not built yet**: eval suite (§12), `reschedule_appointment` and `confirm_attendance` tools, real-model validation.
+
